@@ -1,0 +1,12 @@
+{
+  "credentials": {
+    "username": "admin",
+    "password": "admin123"
+  },
+  "statistics": {
+    "totalInvitations": 0,
+    "confirmedAttendance": 0,
+    "pendingResponses": 0,
+    "declinedInvitations": 0
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "secretCodes": {
+    "FAM123": {
+      "guestName": "Familia García",
+      "type": "family",
+      "hasCompanion": true
+    },
+    "AMG456": {
+      "guestName": "Carlos Rodríguez",
+      "type": "friend",
+      "hasCompanion": true
+    },
+    "C2Z011": {
+      "guestName": "Jhon Doe",
+      "type": "friend",
+      "hasCompanion": false
+    }
+  },
+  "confirmedGuests": []
+}

@@ -1,0 +1,111 @@
+{
+  "couple": {
+    "names": "Cony & Tito",
+    "welcomeMessage": "Con mucha alegría y el cariño de quienes nos rodean, queremos invitarte a celebrar nuestra unión y este nuevo capítulo en nuestras vidas.",
+    "story": "Nos conocimos hace 5 años en un café y desde entonces nuestras vidas cambiaron para siempre. Hoy queremos compartir nuestra felicidad con ustedes en este día tan especial.",
+    "mainImage": "https://h3ctordev-assets.s3.sa-east-1.amazonaws.com/assets-public/6.jpg",
+    "invitationImage": "https://h3ctordev-assets.s3.sa-east-1.amazonaws.com/assets-public/1.jpg"
+  },
+  "event": {
+    "date": "2025-04-25T19:00:00",
+    "ceremony": {
+      "time": "2025-04-25T19:00:00",
+      "venue": {
+        "mapsUrl": "https://maps.app.goo.gl/DydT4Ky2rEJJg7rk9",
+        "mapsCodePlus": "Almacruz+Hotel+y+Centro+de+Convenciones",
+        "name": "Hotel Almacruz",
+        "address": "San Antonio 65, Santiago",
+        "coordinates": {
+          "lat": "-33.4420586",
+          "lng": "-70.6475677"
+        }
+      }
+    },
+    "reception": {
+      "time": "2025-04-25T20:30:00",
+      "venue": {
+        "mapsUrl": "https://maps.app.goo.gl/DydT4Ky2rEJJg7rk9",
+        "mapsCodePlus": "Almacruz+Hotel+y+Centro+de+Convenciones",
+        "name": "Hotel Almacruz",
+        "address": "San Antonio 65, Santiago",
+        "coordinates": {
+          "lat": "-33.4420586",
+          "lng": "-70.6475677"
+        }
+      }
+    },
+    "schedule": [
+      {
+        "time": "18:30",
+        "title": "Recepción de Invitados",
+        "description": "Llegada y acomodación de los invitados"
+      },
+      {
+        "time": "19:00",
+        "title": "Ceremonia",
+        "description": "Ceremonia de matrimonio"
+      },
+      {
+        "time": "20:00",
+        "title": "Cóctel",
+        "description": "Aperitivos y bebidas"
+      },
+      {
+        "time": "20:30",
+        "title": "Cena",
+        "description": "Cena de celebración"
+      },
+      {
+        "time": "22:00",
+        "title": "Fiesta",
+        "description": "Baile y celebración"
+      }
+    ],
+    "dressCode": {
+      "women": "Vestido largo o midi en tonos pasteles o neutros. Evitar blanco y sus variaciones.",
+      "men": "Traje formal oscuro con corbata. Se sugiere negro, azul marino o gris oscuro."
+    },
+    "hotels": [
+      {
+        "name": "Hotel Boutique",
+        "address": "Calle Principal 456",
+        "phone": "+56 2 2123 4567",
+        "website": "https://hotel-boutique.com",
+        "coordinates": {
+          "lat": -33.4569,
+          "lng": -70.6483
+        },
+        "priceRange": "$150 - $250 USD por noche"
+      },
+      {
+        "name": "Grand Hotel",
+        "address": "Avenida Central 789",
+        "phone": "+56 2 2765 4321",
+        "website": "https://grand-hotel.com",
+        "coordinates": {
+          "lat": -33.4580,
+          "lng": -70.6490
+        },
+        "priceRange": "$200 - $350 USD por noche"
+      }
+    ],
+    "giftRegistries": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/wedding/registry",
+        "logo": "/images/amazon-logo.png"
+      },
+      {
+        "name": "Liverpool",
+        "url": "https://www.liverpool.com.mx/tienda/home",
+        "logo": "/images/liverpool-logo.png"
+      }
+    ],
+    "bankInfo": {
+      "bankName": "Banco Santander",
+      "accountHolder": "Constanza & Alberto",
+      "accountNumber": "1234567890",
+      "clabe": "0123456789012345678"
+    }
+  }
+}

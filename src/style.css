@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Montserrat:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #565C44;
+  --color-secondary: #A7A997;
+  --color-accent: #A86A42;
+  --color-background: #D8D4C2;
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  body {
+    @apply antialiased;
+    background-color: var(--color-background);
+    font-family: 'Cormorant Garamond', serif;
+    color: #4A4A4A;
+    letter-spacing: 0.025em;
+  }
+}
+
+@layer components {
+  .font-playfair {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-script {
+    font-family: 'Great Vibes', cursive;
+  }
+
+  .font-serif {
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .font-sans {
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .btn-calendar {
+    @apply inline-flex items-center justify-center px-6 py-3 border border-primary-200 rounded-lg text-base font-medium transition-all duration-200 transform hover:scale-105 bg-white/80 text-primary-700 hover:bg-white;
+  }
+
+  .section-title {
+    @apply text-4xl font-script text-center mb-12 text-primary-800;
+  }
+
+  .invitation-section {
+    @apply relative py-16 overflow-hidden;
+  }
+
+  .invitation-title {
+    @apply text-4xl md:text-5xl font-script text-center mb-12 text-primary-800;
+  }
+
+  .invitation-subtitle {
+    @apply text-2xl font-script text-center mb-6 text-primary-700;
+  }
+
+  .invitation-text {
+    @apply text-lg font-serif text-primary-700 leading-relaxed;
+  }
+
+  .invitation-card {
+    @apply bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm border border-primary-100 p-8;
+  }
+
+  .calendar-button {
+    @apply flex items-center justify-center px-6 py-3 rounded-lg text-sm font-medium transition-all duration-200;
+    @apply bg-gradient-to-r from-primary-50 to-primary-100 hover:from-primary-100 hover:to-primary-200;
+    @apply border border-primary-200 shadow-sm hover:shadow;
+    @apply transform hover:scale-105;
+  }
+
+  .timeline-dot {
+    @apply absolute w-4 h-4 bg-accent-200 rounded-full border-4 border-white shadow-sm;
+    @apply transform -translate-x-1/2;
+  }
+
+  .timeline-line {
+    @apply absolute w-px bg-primary-200;
+    @apply transform -translate-x-1/2;
+    height: calc(100% - 2rem);
+    top: 1rem;
+    left: 50%;
+  }
+
+  .dress-code-card {
+    @apply bg-white/80 backdrop-blur-sm p-8 rounded-2xl shadow-sm border border-primary-100;
+    @apply transform transition-transform duration-300 hover:scale-[1.02];
+  }
+
+  .color-swatch {
+    @apply w-16 h-16 rounded-full border-4 border-white shadow-sm;
+    @apply transform transition-transform duration-300 hover:scale-110;
+  }
+}
+
+@layer utilities {
+  .decorative-border {
+    @apply relative;
+  }
+
+  .decorative-border::before,
+  .decorative-border::after {
+    content: '';
+    @apply absolute w-12 h-12 opacity-20;
+    background-image: url('/images/floral-corner-1.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+
+  .decorative-border::before {
+    @apply top-0 left-0;
+  }
+
+  .decorative-border::after {
+    @apply bottom-0 right-0 transform rotate-180;
+  }
+}
