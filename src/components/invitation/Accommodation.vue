@@ -17,7 +17,7 @@ const props = defineProps<{
 </script>
 
 <template>
-  <section class="py-16 bg-gray-50">
+  <section class="py-16 bg-background-50">
     <div class="max-w-4xl mx-auto px-4">
       <h2 class="text-3xl font-playfair text-center mb-12">Hospedaje</h2>
 

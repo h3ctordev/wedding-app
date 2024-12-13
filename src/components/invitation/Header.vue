@@ -17,7 +17,7 @@ const formattedDate = computed(() => {
 </script>
 
 <template>
-  <header class="relative min-h-screen bg-gradient-to-b from-gray-50 to-white flex items-center justify-center py-24">
+  <header class="relative min-h-screen bg-gradient-to-b from-background-50 to-background flex items-center justify-center py-24">
     <div class="max-w-4xl mx-auto px-4 text-center">
       <!-- Names -->
       <div class="mb-12">

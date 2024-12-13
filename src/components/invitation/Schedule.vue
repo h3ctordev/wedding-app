@@ -11,7 +11,7 @@ defineProps<{
 </script>
 
 <template>
-  <section class="py-12 bg-white relative overflow-hidden">
+  <section class="py-12 bg-background relative overflow-hidden">
     <div class="max-w-4xl mx-auto px-4">
       <h2 class="text-4xl font-script text-center mb-12 text-gray-800">Itinerario</h2>
 

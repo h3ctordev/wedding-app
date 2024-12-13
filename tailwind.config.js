@@ -7,7 +7,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: '#D8D4C2',
+        background: {
+          50: '#f8f7f3',   // Tono muy claro
+          100: '#f0eeea',  // Muy claro
+          200: '#e6e4de',  // Claro
+          300: '#dcd9d1',  // Suave
+          400: '#d2cfc5',  // Medio claro
+          500: '#d8d4c2',  // Color Base Background
+          600: '#c4c0ae',  // Oscuro
+          700: '#aaa797',  // Más oscuro
+          800: '#918d80',  // Muy oscuro
+          900: '#797469',  // Tono más oscuro
+        },
         primary: {
           50: '#f2f3ee',   // Tono muy claro
           100: '#e0e3d4',  // Muy claro

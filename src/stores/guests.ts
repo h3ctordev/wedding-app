@@ -1,64 +1,86 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
-import guestsData from '../mockups/guests-data.json'
-
-interface Guest {
-  code: string
-  guestName: string
-  type: string
-  maxGuests: number
-  status?: 'pending' | 'confirmed' | 'declined'
-  companions?: string[]
-  dietaryRestrictions?: string
-}
+import type { Guest, GuestStatus } from '@/types/guest'
+import guestsData from '@/mockups/guests-data.json'
+import { generateGuestCode } from '@/utils/guest'
 
 export const useGuestsStore = defineStore('guests', () => {
-  const guests = ref<Record<string, Guest>>(guestsData.secretCodes)
-  const confirmedGuests = ref(guestsData.confirmedGuests)
+  const guests = ref<Guest[]>(guestsData.guests)
 
-  const totalGuests = computed(() => Object.keys(guests.value).length)
-  const confirmedCount = computed(() => confirmedGuests.value.length)
-  const pendingCount = computed(() => {
-    return Object.values(guests.value).filter(guest => guest.status === 'pending').length
-  })
-  const declinedCount = computed(() => {
-    return Object.values(guests.value).filter(guest => guest.status === 'declined').length
-  })
-  const dietaryRestrictionsCount = computed(() => {
-    return Object.values(guests.value).filter(guest => guest.dietaryRestrictions).length
-  })
+  // Getters
+  const totalGuests = computed(() => guests.value.length)
+  
+  const confirmedCount = computed(() => 
+    guests.value.filter(guest => guest.status === 'confirmed').length
+  )
+  
+  const pendingCount = computed(() => 
+    guests.value.filter(guest => guest.status === 'pending').length
+  )
+  
+  const declinedCount = computed(() => 
+    guests.value.filter(guest => guest.status === 'declined').length
+  )
+  
+  const dietaryRestrictionsCount = computed(() => 
+    guests.value.filter(guest => guest.dietaryRestrictions).length
+  )
 
-  const addGuest = (guest: Omit<Guest, 'code'>) => {
-    const code = generateCode()
-    guests.value[code] = { ...guest, code }
+  // Actions
+  const findGuestByCode = (code: string): Guest | undefined => {
+    return guests.value.find(guest => guest.code === code)
+  }
+
+  const addGuest = (guestData: Omit<Guest, 'id' | 'code' | 'createdAt' | 'updatedAt'>) => {
+    const now = new Date().toISOString()
+    const newGuest: Guest = {
+      id: crypto.randomUUID(),
+      code: generateGuestCode(),
+      createdAt: now,
+      updatedAt: now,
+      ...guestData
+    }
+    guests.value.push(newGuest)
+    return newGuest
   }
 
   const updateGuest = (code: string, data: Partial<Guest>) => {
-    if (guests.value[code]) {
-      guests.value[code] = { ...guests.value[code], ...data }
+    const index = guests.value.findIndex(guest => guest.code === code)
+    if (index !== -1) {
+      guests.value[index] = {
+        ...guests.value[index],
+        ...data,
+        updatedAt: new Date().toISOString()
+      }
+      return guests.value[index]
     }
+    return undefined
+  }
+
+  const updateGuestStatus = (code: string, status: GuestStatus) => {
+    return updateGuest(code, { status })
   }
 
   const removeGuest = (code: string) => {
-    delete guests.value[code]
-  }
-
-  const generateCode = () => {
-    const prefix = Math.random().toString(36).substring(2, 5).toUpperCase()
-    const numbers = Math.random().toString().substring(2, 5)
-    return `${prefix}${numbers}`
+    const index = guests.value.findIndex(guest => guest.code === code)
+    if (index !== -1) {
+      guests.value.splice(index, 1)
+      return true
+    }
+    return false
   }
 
   return {
     guests,
-    confirmedGuests,
     totalGuests,
     confirmedCount,
     pendingCount,
     declinedCount,
     dietaryRestrictionsCount,
+    findGuestByCode,
     addGuest,
     updateGuest,
+    updateGuestStatus,
     removeGuest
   }
 })

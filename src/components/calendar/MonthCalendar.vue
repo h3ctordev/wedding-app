@@ -21,7 +21,7 @@ const isEventDay = (date: Date) => {
 </script>
 
 <template>
-  <div class="bg-white rounded-lg shadow-sm p-4 max-w-sm mx-auto">
+  <div class="bg-background rounded-lg shadow-sm p-4 max-w-sm mx-auto">
     <div class="text-center mb-4">
       <h3 class="text-lg font-medium text-gray-900">
         {{ format(eventDate, 'MMMM yyyy', { locale: es }) }}
@@ -54,7 +54,7 @@ const isEventDay = (date: Date) => {
         <span
           class="inline-flex items-center justify-center w-8 h-8 rounded-full text-sm"
           :class="{
-            'bg-pink-100 text-pink-700 font-semibold': isEventDay(day),
+            'bg-accent-100 text-accent-700 font-semibold': isEventDay(day),
             'text-gray-900': !isEventDay(day)
           }"
         >

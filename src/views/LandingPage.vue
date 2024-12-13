@@ -32,7 +32,7 @@ const goToSecretCode = () => {
 
         <button 
           @click="goToSecretCode"
-          class="bg-white/20 backdrop-blur-sm text-white px-8 py-3 rounded-full text-lg font-medium hover:bg-white/30 transition-colors border border-white/50"
+          class="bg-background/20 backdrop-blur-sm text-white px-8 py-3 rounded-full text-lg font-medium hover:bg-background/30 transition-colors border border-background/50"
         >
           Confirmar Asistencia
         </button>
@@ -40,7 +40,7 @@ const goToSecretCode = () => {
     </section>
 
     <!-- Secret Code Section -->
-    <section id="code-section" class="py-20 bg-white">
+    <section id="code-section" class="py-20 bg-background">
       <div class="max-w-md mx-auto px-4">
         <h2 class="text-3xl md:text-4xl font-playfair text-center mb-8">Confirma tu Asistencia</h2>
         <div class="bg-gray-50 p-8 rounded-lg shadow-lg">
@@ -49,7 +49,7 @@ const goToSecretCode = () => {
           </p>
           <router-link
             to="/codigo"
-            class="block w-full bg-pink-500 text-white text-center py-3 rounded-lg hover:bg-pink-600 transition-colors"
+            class="block w-full bg-accent-500 text-white text-center py-3 rounded-lg hover:bg-accent-600 transition-colors"
           >
             Ingresar Código
           </router-link>

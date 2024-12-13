@@ -8,7 +8,7 @@ defineProps<{
 </script>
 
 <template>
-  <section class="py-16 bg-white relative overflow-hidden">
+  <section class="py-16 bg-backgorund relative overflow-hidden">
     <div class="max-w-4xl mx-auto px-4">
       <h2 class="text-3xl font-script text-center mb-12">Código de Vestimenta</h2>
 

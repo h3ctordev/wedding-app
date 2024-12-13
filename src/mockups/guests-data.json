@@ -1,20 +1,37 @@
 {
-  "secretCodes": {
-    "FAM123": {
-      "guestName": "Familia García",
+  "guests": [
+    {
+      "id": "1",
+      "code": "FAM123",
+      "name": "Familia García",
       "type": "family",
-      "hasCompanion": true
+      "maxGuests": 4,
+      "hasCompanion": true,
+      "status": "pending",
+      "createdAt": "2024-03-15T10:00:00Z",
+      "updatedAt": "2024-03-15T10:00:00Z"
     },
-    "AMG456": {
-      "guestName": "Carlos Rodríguez",
+    {
+      "id": "2",
+      "code": "AMG456",
+      "name": "Carlos Rodríguez",
       "type": "friend",
-      "hasCompanion": true
+      "maxGuests": 2,
+      "hasCompanion": true,
+      "status": "pending",
+      "createdAt": "2024-03-15T10:00:00Z",
+      "updatedAt": "2024-03-15T10:00:00Z"
     },
-    "C2Z011": {
-      "guestName": "Jhon Doe",
+    {
+      "id": "3",
+      "code": "C2Z011",
+      "name": "John Doe",
       "type": "friend",
-      "hasCompanion": false
+      "maxGuests": 1,
+      "hasCompanion": false,
+      "status": "pending",
+      "createdAt": "2024-03-15T10:00:00Z",
+      "updatedAt": "2024-03-15T10:00:00Z"
     }
-  },
-  "confirmedGuests": []
+  ]
 }

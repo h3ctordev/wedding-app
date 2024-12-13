@@ -9,25 +9,18 @@
 
 ## 📑 Tabla de Contenidos
 
-- [Invitaciones Digitales para Matrimonio 🤵👰](#invitaciones-digitales-para-matrimonio-)
-  - [📑 Tabla de Contenidos](#-tabla-de-contenidos)
-  - [📝 Descripción](#-descripción)
-  - [✨ Características](#-características)
-    - [Portal del Invitado](#portal-del-invitado)
-    - [Panel Administrativo](#panel-administrativo)
-  - [🏗 Arquitectura](#-arquitectura)
-  - [📋 Requisitos](#-requisitos)
-  - [🚀 Instalación](#-instalación)
-  - [⚙️ Configuración](#️-configuración)
-    - [Variables de Entorno](#variables-de-entorno)
-    - [Personalización](#personalización)
-  - [🎯 Uso](#-uso)
-  - [📂 Estructura del Proyecto](#-estructura-del-proyecto)
-  - [💡 Mejores Prácticas](#-mejores-prácticas)
-  - [🤝 Contribución](#-contribución)
-    - [Guía de Estilo](#guía-de-estilo)
-  - [📄 Licencia](#-licencia)
-  - [📞 Contacto](#-contacto)
+- [Descripción](#-descripción)
+- [Características](#-características)
+- [Arquitectura](#-arquitectura)
+- [Requisitos](#-requisitos)
+- [Instalación](#-instalación)
+- [Configuración](#-configuración)
+- [Uso](#-uso)
+- [Estructura del Proyecto](#-estructura-del-proyecto)
+- [Mejores Prácticas](#-mejores-prácticas)
+- [Contribución](#-contribución)
+- [Licencia](#-licencia)
+- [Contacto](#-contacto)
 
 ## 📝 Descripción
 
