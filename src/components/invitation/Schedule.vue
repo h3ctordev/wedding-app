@@ -20,10 +20,10 @@ defineProps<{
     </div>
 
     <!-- Decorative Elements -->
-    <div class="absolute top-0 left-0 w-64 h-64 opacity-5">
+    <div class="absolute top-0 left-0 w-48 h-48 opacity-20 -z-10">
       <img src="/images/floral-corner-1.svg" alt="" class="w-full h-full" />
     </div>
-    <div class="absolute bottom-0 right-0 w-64 h-64 opacity-5 transform rotate-180">
+    <div class="absolute bottom-0 right-0 w-48 h-48 opacity-20 rotate-180 -z-10">
       <img src="/images/floral-corner-1.svg" alt="" class="w-full h-full" />
     </div>
   </section>

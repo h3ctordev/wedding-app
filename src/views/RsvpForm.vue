@@ -5,6 +5,8 @@ import { useGuestsStore } from '@/stores/guests'
 import type { Guest } from '@/types/guest'
 import RsvpFormComponent from '@/components/rsvp/RsvpForm.vue'
 import RsvpSuccess from '@/components/rsvp/RsvpSuccess.vue'
+import Button from '@/components/common/Button.vue'
+import LinkButton from '@/components/common/LinkButton.vue'
 
 const router = useRouter()
 const route = useRoute()
@@ -59,9 +61,11 @@ const returnToInvitation = () => {
   <div v-if="guestInfo" class="min-h-screen bg-background py-12 px-4">
     <div class="max-w-2xl mx-auto">
       <!-- Return Button -->
-      <button
+      <Button
         @click="returnToInvitation"
-        class="mb-6 inline-flex items-center text-gray-600 hover:text-pink-600 transition-colors group"
+        variant="outline"
+        size="sm"
+        class="mb-6"
       >
         <svg 
           class="w-5 h-5 mr-2 transform group-hover:-translate-x-1 transition-transform" 
@@ -72,7 +76,7 @@ const returnToInvitation = () => {
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
         </svg>
         Volver a la invitación
-      </button>
+      </Button>
 
       <div class="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
         <template v-if="!submitted">
@@ -95,9 +99,3 @@ const returnToInvitation = () => {
     </div>
   </div>
 </template>
-
-<style scoped>
-.font-script {
-  font-family: 'Great Vibes', cursive;
-}
-</style>

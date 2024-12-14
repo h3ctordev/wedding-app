@@ -1,58 +1,146 @@
-<script setup lang="ts">
-const props = defineProps<{
-  registries: Array<{
-    name: string
-    url: string
-    logo: string
-  }>
-  bankInfo?: {
-    bankName: string
-    accountHolder: string
-    accountNumber: string
-    clabe: string
-  }
-}>()
-</script>
-
 <template>
   <section class="py-16 bg-background">
     <div class="max-w-4xl mx-auto px-4">
-      <h2 class="text-3xl font-playfair text-center mb-12">Mesa de Regalos</h2>
+      <h2 class="text-3xl font-script text-center mb-12">Mesa de Regalos</h2>
 
-      <!-- Gift Registries -->
-      <div class="grid gap-6 md:grid-cols-2 mb-12">
-        <a
-          v-for="registry in registries"
-          :key="registry.name"
-          :href="registry.url"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="bg-gray-50 p-6 rounded-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
-        >
-          <img
-            :src="registry.logo"
-            :alt="registry.name"
-            class="h-12 object-contain"
-          />
-        </a>
-      </div>
+      <!-- Gift Registry Options -->
+      <div class="grid gap-8 md:grid-cols-2 mb-12">
+        <!-- Gift List -->
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 border border-accent-100 text-center">
+          <div class="mb-6">
+            <svg class="w-12 h-12 mx-auto text-accent-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 11.25v8.25a1.5 1.5 0 0 1-1.5 1.5H5.25a1.5 1.5 0 0 1-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 1 0 9.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1 1 14.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z" />
+            </svg>
 
-      <!-- Bank Information -->
-      <div v-if="bankInfo" class="bg-gray-50 p-6 rounded-lg">
-        <div class="flex items-center mb-6">
-          <svg class="h-6 w-6 text-gray-400 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
-          </svg>
-          <h3 class="text-xl font-medium">Datos Bancarios</h3>
+            <h3 class="text-xl font-serif mt-4 mb-2">Lista de Regalos</h3>
+            <p class="text-gray-600 mb-6">Encuentra el regalo perfecto para nosotros</p>
+            
+            <div class="space-y-4">
+              <Button
+                @click="openGiftList"
+                variant="primary"
+                fullWidth
+              >
+                <svg class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+                Ver Lista de Regalos
+              </Button>
+              
+              <Button
+                @click="shareGiftList"
+                variant="outline"
+                fullWidth
+              >
+                <svg class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                </svg>
+                Compartir Lista
+              </Button>
+            </div>
+          </div>
+
         </div>
 
-        <div class="space-y-3 text-gray-600">
-          <p><span class="font-medium">Banco:</span> {{ bankInfo.bankName }}</p>
-          <p><span class="font-medium">Titular:</span> {{ bankInfo.accountHolder }}</p>
-          <p><span class="font-medium">Número de cuenta:</span> {{ bankInfo.accountNumber }}</p>
-          <p><span class="font-medium">CLABE:</span> {{ bankInfo.clabe }}</p>
+        <!-- Bank Transfer -->
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 border border-accent-100 text-center">
+          <div class="mb-6">
+            <svg class="w-12 h-12 mx-auto text-accent-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+            </svg>
+            <h3 class="text-xl font-serif mt-4 mb-2">Transferencia Bancaria</h3>
+            <p class="text-gray-600 mb-6">Si prefieres hacer una transferencia</p>
+
+            <div class="space-y-4">
+              <Button
+                @click="showBankDetails"
+                variant="primary"
+                fullWidth
+              >
+                <svg class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 9a2 2 0 10-4 0v5a2 2 0 01-2 2h6m-6-4h4m8 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Ver Datos Bancarios
+              </Button>
+
+              <Button
+                @click="copyBankDetails"
+                variant="outline"
+                fullWidth
+              >
+                <svg class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2" />
+                </svg>
+                Copiar Datos
+              </Button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
+
+    <!-- Bank Details Modal -->
+    <BankDetailsModal
+      v-if="showingBankDetails"
+      :bank-info="bankInfo"
+      @close="showingBankDetails = false"
+    />
   </section>
 </template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import Button from '../common/Button.vue'
+import QRCode from '../common/QRCode.vue'
+import BankDetailsModal from './BankDetailsModal.vue'
+import { copyToClipboard } from '@/utils/clipboard'
+
+const props = defineProps<{
+  bankInfo: {
+    bankName: string
+    accountHolder: string
+    rut: string
+    accountType: string
+    accountNumber: string
+  },
+  giftListUrl: string
+}>()
+
+const showingBankDetails = ref(false)
+
+const openGiftList = () => {
+  window.open(props.giftListUrl, '_blank')
+}
+
+const shareGiftList = async () => {
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: 'Lista de Regalos - Cony & Tito',
+        text: '¡Mira nuestra lista de regalos!',
+        url: props.giftListUrl
+      })
+    } catch (error) {
+      console.error('Error sharing:', error)
+    }
+  } else {
+    copyToClipboard(props.giftListUrl)
+  }
+}
+
+const showBankDetails = () => {
+  showingBankDetails.value = true
+}
+
+const copyBankDetails = () => {
+  const details = `
+    Banco: ${props.bankInfo.bankName}
+    Titular: ${props.bankInfo.accountHolder}
+    RUT: ${props.bankInfo.rut}
+    Tipo de Cuenta: ${props.bankInfo.accountType}
+    Número de Cuenta: ${props.bankInfo.accountNumber}
+  `.trim()
+  
+  copyToClipboard(details)
+}
+</script>

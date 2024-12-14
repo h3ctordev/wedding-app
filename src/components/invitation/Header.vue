@@ -33,7 +33,7 @@ const formattedDate = computed(() => {
         <img
           :src="invitationImage"
           :alt="names"
-          class="relative w-full h-[600px] object-cover rounded-lg transform -rotate-2 transition-transform duration-500 hover:rotate-0"
+          class="rounded-lg transform -rotate-2 transition-transform duration-500 hover:rotate-0"
         />
       </div>
 

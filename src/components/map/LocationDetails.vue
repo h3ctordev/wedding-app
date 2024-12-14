@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import type { Location } from '@/types/location'
 import { useMapStore } from '@/stores/map'
+import Button from '@/components/common/Button.vue'
 
 const props = defineProps<{
   location: Location
@@ -26,11 +27,10 @@ const openDirections = () => {
   <div class="text-center space-y-2">
     <h3 class="text-lg font-medium text-gray-900">{{ location.name }}</h3>
     <p class="text-gray-600">{{ location.address }}</p>
-    <button
+    <Button
       @click="openDirections"
-      class="inline-flex items-center px-6 py-2 border border-transparent rounded-lg shadow-sm text-base font-medium text-white bg-gradient-to-r from-pink-500 to-pink-600 hover:from-pink-600 hover:to-pink-700 transform hover:scale-[1.02] transition-all duration-200"
+      variant="primary"
       type="button"
-      rel="noopener noreferrer"
     >
       <svg class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path 
@@ -47,6 +47,6 @@ const openDirections = () => {
         />
       </svg>
       Cómo llegar
-    </button>
+    </Button>
   </div>
 </template>

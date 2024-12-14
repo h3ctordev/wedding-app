@@ -37,6 +37,7 @@ const handleMapError = (error) => {
         @error="handleMapError"
         fetchpriority="low"
       >
+        <p>Tu navegador no soporta iframes.</p>
       </iframe>
     </template>
 

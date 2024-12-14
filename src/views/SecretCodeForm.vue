@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useGuestsStore } from '@/stores/guests'
 import { validateGuestCode } from '@/utils/guest'
+import Button from '@/components/common/Button.vue'
 
 const router = useRouter()
 const guestsStore = useGuestsStore()
@@ -52,19 +53,21 @@ const validateCode = async () => {
             type="text"
             placeholder="Código de invitación"
             maxlength="6"
-            class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-accent-200 focus:border-accent-400 outline-none transition-colors uppercase"
+            class="w-full px-4 py-3 rounded-full border border-gray-300 focus:ring-2 focus:ring-accent-200 focus:border-accent-400 outline-none transition-colors uppercase"
             :class="{ 'border-red-300': error }"
           />
           <p v-if="error" class="mt-2 text-red-600 text-sm">{{ error }}</p>
         </div>
         
-        <button
+        <Button
           type="submit"
           :disabled="isLoading || !secretCode"
-          class="w-full bg-accent-500 text-white py-3 rounded-lg font-medium hover:bg-accent-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          :loading="isLoading"
+          variant="primary"
+          fullWidth
         >
-          {{ isLoading ? 'Verificando...' : 'Continuar' }}
-        </button>
+          Continuar
+        </Button>
       </form>
     </div>
   </div>

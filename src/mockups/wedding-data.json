@@ -62,8 +62,24 @@
       }
     ],
     "dressCode": {
-      "women": "Vestido largo o midi en tonos pasteles o neutros. Evitar blanco y sus variaciones.",
-      "men": "Traje formal oscuro con corbata. Se sugiere negro, azul marino o gris oscuro."
+      "styles": [
+        {
+          "name": "Elegante Formal",
+          "description": "Atuendos elegantes y sofisticados que reflejen la formalidad de la ocasión",
+          "icon": "M20.384 19.368L16 21.056V16l-4-3-4 3v5.056l-4.384-1.688A1.5 1.5 0 012 17.5V5a1.5 1.5 0 011.5-1.5h17A1.5 1.5 0 0122 5v12.5a1.5 1.5 0 01-1.616 1.868z",
+          "examples": [
+            "Trajes formales",
+            "Vestidos largos",
+            "Conjuntos de dos piezas",
+            "Smokings"
+          ]
+        }
+      ],
+      "notes": [
+        "Se sugiere evitar el color blanco y sus variaciones",
+        "Considerar el clima",
+        "El calzado debe ser cómodo"
+      ]
     },
     "hotels": [
       {
@@ -89,23 +105,13 @@
         "priceRange": "$200 - $350 USD por noche"
       }
     ],
-    "giftRegistries": [
-      {
-        "name": "Amazon",
-        "url": "https://www.amazon.com/wedding/registry",
-        "logo": "/images/amazon-logo.png"
-      },
-      {
-        "name": "Liverpool",
-        "url": "https://www.liverpool.com.mx/tienda/home",
-        "logo": "/images/liverpool-logo.png"
-      }
-    ],
+    "giftListUrl": "https://milistadenovios.cl/lista/conytito",
     "bankInfo": {
-      "bankName": "Banco Santander",
-      "accountHolder": "Constanza & Alberto",
-      "accountNumber": "1234567890",
-      "clabe": "0123456789012345678"
+      "bankName": "Banco de Chile",
+      "accountHolder": "Héctor Bustos",
+      "rut": "17.739.005-4",
+      "accountType": "Cuenta Vista",
+      "accountNumber": "47420346"
     }
   }
 }
