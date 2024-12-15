@@ -21,7 +21,7 @@ const isEventDay = (date: Date) => {
 </script>
 
 <template>
-  <div class="bg-background rounded-lg shadow-sm p-4 max-w-sm mx-auto">
+  <div class="transition-all duration-300 group-hover:transform group-hover:scale-[1.02] p-4 bg-white/50 backdrop-blur-sm rounded-lg shadow-sm p-4 max-w-sm mx-auto">
     <div class="text-center mb-4">
       <h3 class="text-lg font-medium text-gray-900">
         {{ format(eventDate, 'MMMM yyyy', { locale: es }) }}

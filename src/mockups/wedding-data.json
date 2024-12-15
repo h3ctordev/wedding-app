@@ -64,8 +64,8 @@
     "dressCode": {
       "styles": [
         {
-          "name": "Elegante Formal",
-          "description": "Atuendos elegantes y sofisticados que reflejen la formalidad de la ocasión",
+          "name": "Formal",
+          "description": "Vestimenta que reflejen la formalidad de la ocasión",
           "icon": "M20.384 19.368L16 21.056V16l-4-3-4 3v5.056l-4.384-1.688A1.5 1.5 0 012 17.5V5a1.5 1.5 0 011.5-1.5h17A1.5 1.5 0 0122 5v12.5a1.5 1.5 0 01-1.616 1.868z",
           "examples": [
             "Trajes formales",
@@ -83,26 +83,16 @@
     },
     "hotels": [
       {
-        "name": "Hotel Boutique",
-        "address": "Calle Principal 456",
-        "phone": "+56 2 2123 4567",
-        "website": "https://hotel-boutique.com",
+        "name": "Hotel Almacruz",
+        "address": "San Antonio 65, Santiago",
+        "phone": "56 9 9369 0096",
+        "website": "https://reserva.almacruz.cl/",
+        "mapsCodePlus": "Almacruz+Hotel+y+Centro+de+Convenciones",
         "coordinates": {
-          "lat": -33.4569,
-          "lng": -70.6483
+          "lat": "-33.4420586",
+          "lng": "-70.6475677"
         },
-        "priceRange": "$150 - $250 USD por noche"
-      },
-      {
-        "name": "Grand Hotel",
-        "address": "Avenida Central 789",
-        "phone": "+56 2 2765 4321",
-        "website": "https://grand-hotel.com",
-        "coordinates": {
-          "lat": -33.4580,
-          "lng": -70.6490
-        },
-        "priceRange": "$200 - $350 USD por noche"
+        "priceRange": "preguntar por precio especial por ser invitado de la celebración."
       }
     ],
     "giftListUrl": "https://milistadenovios.cl/lista/conytito",

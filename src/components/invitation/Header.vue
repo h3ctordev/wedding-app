@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, onMounted } from 'vue'
 import { format } from 'date-fns'
 import { es } from 'date-fns/locale'
 import CountdownTimer from '../CountdownTimer.vue'
@@ -13,6 +13,31 @@ const props = defineProps<{
 
 const formattedDate = computed(() => {
   return format(new Date(props.date), "d 'de' MMMM 'de' yyyy", { locale: es })
+})
+
+const imageRotated = ref(false)
+const imageContainer = ref<HTMLElement | null>(null)
+
+onMounted(() => {
+  if (!imageContainer.value) return
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          imageRotated.value = false
+        } else {
+          imageRotated.value = true
+        }
+      })
+    },
+    {
+      threshold: 0.7,
+      rootMargin: '-20% 0px'
+    }
+  )
+
+  observer.observe(imageContainer.value)
 })
 </script>
 
@@ -28,12 +53,20 @@ const formattedDate = computed(() => {
       </div>
 
       <!-- Main Image -->
-      <div class="relative mb-16 max-w-lg mx-auto">
+      <div 
+        ref="imageContainer"
+        class="relative mb-16 max-w-lg mx-auto"
+      >
         <div class="absolute inset-0 border-[3px] border-gray-200/50 rounded-lg transform rotate-3"></div>
         <img
           :src="invitationImage"
           :alt="names"
-          class="rounded-lg transform -rotate-2 transition-transform duration-500 hover:rotate-0"
+          class="rounded-lg transform transition-transform duration-700"
+          :class="[
+            'rotate-0',
+            'hover:-rotate-6 md:hover:-rotate-6',
+            { '-rotate-6': imageRotated }
+          ]"
         />
       </div>
 
@@ -63,9 +96,3 @@ const formattedDate = computed(() => {
     </div>
   </header>
 </template>
-
-<style scoped>
-.font-script {
-  font-family: 'Great Vibes', cursive;
-}
-</style>
