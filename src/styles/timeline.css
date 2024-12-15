@@ -1,39 +1,32 @@
 @layer components {
   .timeline-item {
     @apply relative group;
-    @apply flex md:grid md:grid-cols-2 gap-4 items-center;
+    @apply flex items-start gap-4 md:gap-6;
   }
 
-  .timeline-dot {
-    @apply relative w-10 h-10 rounded-full;
+  .timeline-icon {
+    @apply flex-shrink-0 w-12 h-12 rounded-full;
     @apply bg-gradient-to-br from-accent-100 to-accent-200;
     @apply border-[3px] border-white shadow-md;
     @apply flex items-center justify-center;
     @apply transition-all duration-300;
     @apply group-hover:scale-110 group-hover:shadow-lg;
-    @apply hidden md:block;
   }
 
   .timeline-content {
-    @apply w-full transition-all duration-300;
-    @apply bg-white/50 backdrop-blur-sm rounded-2xl shadow-sm;
-    @apply border border-accent-100/20;
-    @apply group-hover:transform group-hover:scale-[1.02];
+    @apply flex-1 pt-1;
   }
 
   .timeline-time {
     @apply text-xl font-script text-accent-600;
-    @apply flex items-center;
-    @apply justify-start md:justify-end;
+    @apply flex items-center gap-2;
   }
 
   .timeline-title {
     @apply text-lg font-serif font-medium text-gray-800;
-    @apply text-left md:text-right;
   }
 
   .timeline-description {
     @apply text-sm font-serif text-gray-600 leading-relaxed;
-    @apply text-left md:text-right;
   }
 }

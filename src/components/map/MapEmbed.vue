@@ -15,7 +15,7 @@ const embedUrl = computed(() => {
   return mapStore.getEmbedUrl(props.location.mapsCodePlus);
 });
 
-const handleMapError = (error) => {
+const handleMapError = () => {
   hasEmbedError.value = true;
   mapStore.handleMapError();
 };

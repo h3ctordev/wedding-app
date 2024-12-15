@@ -87,10 +87,9 @@
         "address": "San Antonio 65, Santiago",
         "phone": "56 9 9369 0096",
         "website": "https://reserva.almacruz.cl/",
-        "mapsCodePlus": "Almacruz+Hotel+y+Centro+de+Convenciones",
         "coordinates": {
-          "lat": "-33.4420586",
-          "lng": "-70.6475677"
+          "lat": -33.4420586,
+          "lng": -70.6475677
         },
         "priceRange": "preguntar por precio especial por ser invitado de la celebración."
       }
