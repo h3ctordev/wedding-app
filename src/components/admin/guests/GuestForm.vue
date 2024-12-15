@@ -1,0 +1,181 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+import { useGuestsStore } from '@/stores/guests'
+import { useToast } from '@/composables/useToast'
+import Button from '@/components/common/Button.vue'
+import type { Guest } from '@/types/guest'
+
+const props = defineProps<{
+  guest?: Guest
+  isEdit?: boolean
+}>()
+
+const emit = defineEmits<{
+  (e: 'submit'): void
+  (e: 'cancel'): void
+}>()
+
+const guestsStore = useGuestsStore()
+const { addToast } = useToast()
+
+const form = ref({
+  name: props.guest?.name || '',
+  email: props.guest?.email || '',
+  phone: props.guest?.phone || '',
+  type: props.guest?.type || 'individual',
+  maxGuests: props.guest?.maxGuests || 1,
+  hasCompanion: props.guest?.hasCompanion || false,
+  dietaryRestrictions: props.guest?.dietaryRestrictions || '',
+  additionalNotes: props.guest?.additionalNotes || ''
+})
+
+const isSubmitting = ref(false)
+
+const handleSubmit = async () => {
+  isSubmitting.value = true
+  
+  try {
+    if (props.isEdit && props.guest) {
+      await guestsStore.updateGuest(props.guest.code, {
+        ...form.value,
+        updatedAt: new Date().toISOString()
+      })
+      addToast('Invitado actualizado correctamente', 'success')
+    } else {
+      await guestsStore.addGuest({
+        ...form.value,
+        status: 'pending'
+      })
+      addToast('Invitado agregado correctamente', 'success')
+    }
+    
+    emit('submit')
+  } catch (error) {
+    addToast('Error al guardar el invitado', 'error')
+  } finally {
+    isSubmitting.value = false
+  }
+}
+</script>
+
+<template>
+  <form @submit.prevent="handleSubmit" class="space-y-6">
+    <!-- Basic Information -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          Nombre
+        </label>
+        <input
+          v-model="form.name"
+          type="text"
+          required
+          class="w-full px-4 py-2 rounded-full border border-gray-300 focus:ring-2 focus:ring-accent-200 focus:border-accent-300"
+        />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          Email
+        </label>
+        <input
+          v-model="form.email"
+          type="email"
+          class="w-full px-4 py-2 rounded-full border border-gray-300 focus:ring-2 focus:ring-accent-200 focus:border-accent-300"
+        />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          Teléfono
+        </label>
+        <input
+          v-model="form.phone"
+          type="tel"
+          class="w-full px-4 py-2 rounded-full border border-gray-300 focus:ring-2 focus:ring-accent-200 focus:border-accent-300"
+        />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          Tipo de Invitado
+        </label>
+        <select
+          v-model="form.type"
+          class="w-full px-4 py-2 rounded-full border border-gray-300 focus:ring-2 focus:ring-accent-200 focus:border-accent-300"
+        >
+          <option value="individual">Individual</option>
+          <option value="family">Familia</option>
+          <option value="friend">Amigo</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Additional Information -->
+    <div class="space-y-4">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          Máximo de Invitados
+        </label>
+        <input
+          v-model.number="form.maxGuests"
+          type="number"
+          min="1"
+          required
+          class="w-full px-4 py-2 rounded-full border border-gray-300 focus:ring-2 focus:ring-accent-200 focus:border-accent-300"
+        />
+      </div>
+
+      <div>
+        <label class="flex items-center space-x-2">
+          <input
+            v-model="form.hasCompanion"
+            type="checkbox"
+            class="rounded border-gray-300 text-accent-600 focus:ring-accent-500"
+          />
+          <span class="text-sm text-gray-700">Permite acompañante</span>
+        </label>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          Restricciones Alimentarias
+        </label>
+        <textarea
+          v-model="form.dietaryRestrictions"
+          rows="3"
+          class="w-full px-4 py-2 rounded-2xl border border-gray-300 focus:ring-2 focus:ring-accent-200 focus:border-accent-300"
+        ></textarea>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          Notas Adicionales
+        </label>
+        <textarea
+          v-model="form.additionalNotes"
+          rows="3"
+          class="w-full px-4 py-2 rounded-2xl border border-gray-300 focus:ring-2 focus:ring-accent-200 focus:border-accent-300"
+        ></textarea>
+      </div>
+    </div>
+
+    <!-- Form Actions -->
+    <div class="flex justify-end space-x-4">
+      <Button
+        type="button"
+        variant="outline"
+        @click="$emit('cancel')"
+      >
+        Cancelar
+      </Button>
+      <Button
+        type="submit"
+        variant="primary"
+        :loading="isSubmitting"
+      >
+        {{ isEdit ? 'Actualizar' : 'Guardar' }}
+      </Button>
+    </div>
+  </form>
+</template>

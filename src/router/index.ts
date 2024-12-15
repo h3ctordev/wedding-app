@@ -56,6 +56,18 @@ const router = createRouter({
       name: 'add-guest',
       component: AddGuest,
       meta: { requiresAuth: true }
+    },
+    {
+      path: '/admin/guests/:code/edit',
+      name: 'edit-guest',
+      component: () => import('../views/admin/EditGuest.vue'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/admin/wedding',
+      name: 'wedding-data',
+      component: () => import('../views/admin/WeddingData.vue'),
+      meta: { requiresAuth: true }
     }
   ]
 })

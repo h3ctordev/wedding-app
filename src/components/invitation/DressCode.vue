@@ -121,7 +121,7 @@ defineProps<{
 
       <!-- Additional Notes -->
       <div class="bg-white/50 backdrop-blur-sm rounded-2xl p-6 border border-accent-100">
-        <h4 class="text-lg font-serif text-center mb-4 text-gray-700">Notas Importantes</h4>
+        <h4 class="text-lg font-serif text-center mb-4 text-gray-700">Recordar</h4>
         <ul class="space-y-2">
           <li 
             v-for="(note, index) in dressCode.notes" 

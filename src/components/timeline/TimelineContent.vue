@@ -17,13 +17,13 @@ defineProps<{
   >
     <!-- Time -->
     <div 
-      class="flex items-center mb-2 text-accent-600"
+      class="flex items-center mb-2 text-accent-600 "
       :class="[
         'justify-start',
         position === 'right' ? '' : 'md:justify-end'
       ]"
     >
-      <span class="text-xl font-script">{{ time }}</span>
+      <span class="text-xl font-script font-black">{{ time }}</span>
     </div>
 
     <!-- Title & Description -->

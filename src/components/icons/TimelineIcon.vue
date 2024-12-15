@@ -9,7 +9,7 @@ defineProps<{
   <svg 
     :class="class" 
     fill="none" 
-    viewBox="0 0 24 24" 
+    viewBox="0 0 20 20" 
     stroke="currentColor"
   >
     <path 
