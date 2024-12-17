@@ -1,15 +1,26 @@
+```vue
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { useGuestsStore } from '../../stores/guests'
+import { useGuestsStore } from '@/stores/guests'
+import { useToast } from '@/composables/useToast'
+import AdminHeader from '@/components/admin/AdminHeader.vue'
+import AdminBreadcrumbs from '@/components/admin/AdminBreadcrumbs.vue'
+import Button from '@/components/common/Button.vue'
 
 const router = useRouter()
 const guestsStore = useGuestsStore()
+const { addToast } = useToast()
 
 const form = ref({
-  guestName: '',
+  name: '',
+  email: '',
+  phone: '',
   type: 'individual',
   maxGuests: 1,
+  hasCompanion: false,
+  dietaryRestrictions: '',
+  additionalNotes: ''
 })
 
 const isSubmitting = ref(false)
@@ -18,87 +29,169 @@ const handleSubmit = async () => {
   isSubmitting.value = true
   
   try {
-    guestsStore.addGuest({
-      guestName: form.value.guestName,
-      type: form.value.type,
-      maxGuests: form.value.maxGuests,
+    await guestsStore.addGuest({
+      ...form.value,
       status: 'pending'
     })
     
+    addToast('Invitado agregado correctamente', 'success')
     router.push('/admin/guests')
   } catch (error) {
-    console.error('Error adding guest:', error)
+    addToast('Error al agregar invitado', 'error')
   } finally {
     isSubmitting.value = false
   }
 }
+
+const handleCancel = () => {
+  router.push('/admin/guests')
+}
 </script>
 
 <template>
-  <div class="min-h-screen bg-gray-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div class="mb-8">
-        <h1 class="text-2xl font-semibold text-gray-900">Agregar Invitado</h1>
+  <div class="min-h-screen bg-background">
+    <AdminHeader />
+
+    <main class="py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Breadcrumbs -->
+        <div class="mb-6">
+          <AdminBreadcrumbs />
+        </div>
+
+        <!-- Form Container -->
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 border border-accent-100">
+          <h2 class="text-2xl font-script text-accent-600 mb-6">
+            Agregar Invitado
+          </h2>
+
+          <form @submit.prevent="handleSubmit" class="space-y-6">
+            <!-- Basic Information -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">
+                  Nombre
+                </label>
+                <input
+                  v-model="form.name"
+                  type="text"
+                  required
+                  class="w-full px-4 py-2 rounded-full border border-gray-300 focus:ring-2 focus:ring-accent-200 focus:border-accent-300"
+                  placeholder="Nombre del invitado"
+                />
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">
+                  Email
+                </label>
+                <input
+                  v-model="form.email"
+                  type="email"
+                  class="w-full px-4 py-2 rounded-full border border-gray-300 focus:ring-2 focus:ring-accent-200 focus:border-accent-300"
+                  placeholder="correo@ejemplo.com"
+                />
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">
+                  Teléfono
+                </label>
+                <input
+                  v-model="form.phone"
+                  type="tel"
+                  class="w-full px-4 py-2 rounded-full border border-gray-300 focus:ring-2 focus:ring-accent-200 focus:border-accent-300"
+                  placeholder="+56 9 1234 5678"
+                />
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">
+                  Tipo de Invitado
+                </label>
+                <select
+                  v-model="form.type"
+                  class="w-full px-4 py-2 rounded-full border border-gray-300 focus:ring-2 focus:ring-accent-200 focus:border-accent-300"
+                >
+                  <option value="individual">Individual</option>
+                  <option value="family">Familia</option>
+                  <option value="friend">Amigo</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Additional Information -->
+            <div class="space-y-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">
+                  Máximo de Invitados
+                </label>
+                <input
+                  v-model.number="form.maxGuests"
+                  type="number"
+                  min="1"
+                  required
+                  class="w-full px-4 py-2 rounded-full border border-gray-300 focus:ring-2 focus:ring-accent-200 focus:border-accent-300"
+                />
+              </div>
+
+              <div>
+                <label class="flex items-center space-x-2">
+                  <input
+                    v-model="form.hasCompanion"
+                    type="checkbox"
+                    class="rounded border-gray-300 text-accent-600 focus:ring-accent-500"
+                  />
+                  <span class="text-sm text-gray-700">Permite acompañante</span>
+                </label>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">
+                  Restricciones Alimentarias
+                </label>
+                <textarea
+                  v-model="form.dietaryRestrictions"
+                  rows="3"
+                  class="w-full px-4 py-2 rounded-2xl border border-gray-300 focus:ring-2 focus:ring-accent-200 focus:border-accent-300"
+                  placeholder="Alergias, restricciones o preferencias alimentarias"
+                ></textarea>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">
+                  Notas Adicionales
+                </label>
+                <textarea
+                  v-model="form.additionalNotes"
+                  rows="3"
+                  class="w-full px-4 py-2 rounded-2xl border border-gray-300 focus:ring-2 focus:ring-accent-200 focus:border-accent-300"
+                  placeholder="Información adicional relevante"
+                ></textarea>
+              </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="flex justify-end space-x-4">
+              <Button
+                type="button"
+                variant="outline"
+                @click="handleCancel"
+              >
+                Cancelar
+              </Button>
+              <Button
+                type="submit"
+                variant="primary"
+                :loading="isSubmitting"
+              >
+                Guardar
+              </Button>
+            </div>
+          </form>
+        </div>
       </div>
-
-      <div class="bg-white rounded-lg shadow p-6">
-        <form @submit.prevent="handleSubmit" class="space-y-6">
-          <div>
-            <label class="block text-sm font-medium text-gray-700">
-              Nombre del Invitado
-            </label>
-            <input
-              v-model="form.guestName"
-              type="text"
-              required
-              class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-pink-500 focus:ring-pink-500"
-            />
-          </div>
-
-          <div>
-            <label class="block text-sm font-medium text-gray-700">
-              Tipo de Invitado
-            </label>
-            <select
-              v-model="form.type"
-              class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-pink-500 focus:ring-pink-500"
-            >
-              <option value="individual">Individual</option>
-              <option value="family">Familia</option>
-              <option value="friend">Amigo</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="block text-sm font-medium text-gray-700">
-              Máximo de Invitados
-            </label>
-            <input
-              v-model.number="form.maxGuests"
-              type="number"
-              min="1"
-              required
-              class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-pink-500 focus:ring-pink-500"
-            />
-          </div>
-
-          <div class="flex justify-end space-x-4">
-            <router-link
-              to="/admin/guests"
-              class="px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50"
-            >
-              Cancelar
-            </router-link>
-            <button
-              type="submit"
-              :disabled="isSubmitting"
-              class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-pink-600 hover:bg-pink-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pink-500"
-            >
-              {{ isSubmitting ? 'Guardando...' : 'Guardar' }}
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
+    </main>
   </div>
 </template>
+```
