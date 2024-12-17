@@ -1,71 +1,71 @@
 export interface WeddingData {
   couple: {
-    names: string;
-    welcomeMessage: string;
-    story: string;
-    mainImage: string;
-    invitationImage: string;
-  };
+    names: string
+    welcomeMessage: string
+    story: string
+    mainImage: string
+    invitationImage: string
+  }
   event: {
-    date: string;
+    date: string
     ceremony: {
-      time: string;
+      time: string
       venue: {
-        name: string;
-        address: string;
+        name: string
+        address: string
         coordinates: {
-          lat: number;
-          lng: number;
-        };
-        mapsUrl?: string;
-        mapsCodePlus?: string;
-      };
-    };
+          lat: number
+          lng: number
+        }
+        mapsUrl?: string
+        mapsCodePlus?: string
+      }
+    }
     reception: {
-      time: string;
+      time: string
       venue: {
-        name: string;
-        address: string;
+        name: string
+        address: string
         coordinates: {
-          lat: number;
-          lng: number;
-        };
-        mapsUrl?: string;
-        mapsCodePlus?: string;
-      };
-    };
+          lat: number
+          lng: number
+        }
+        mapsUrl?: string
+        mapsCodePlus?: string
+      }
+    }
     schedule: Array<{
-      time: string;
-      title: string;
-      description: string;
-    }>;
+      time: string
+      title: string
+      description: string
+    }>
     dressCode: {
       styles: Array<{
-        name: string;
-        description: string;
-        icon: string;
-        examples: string[];
-      }>;
-      notes: string[];
-    };
+        name: string
+        description: string
+        icon: string
+        examples: string[]
+      }>
+      notes: string[]
+    }
     hotels: Array<{
-      name: string;
-      address: string;
-      phone: string;
-      website: string;
+      name: string
+      address: string
+      phone: string
+      website: string
       coordinates: {
-        lat: number;
-        lng: number;
-      };
-      priceRange: string;
-    }>;
-    giftListUrl: string;
+        lat: number
+        lng: number
+      }
+      priceRange: string
+    }>
+    giftListUrl: string
     bankInfo: {
-      bankName: string;
-      accountHolder: string;
-      rut: string;
-      accountType: string;
-      accountNumber: string;
-    };
-  };
+      bankName: string
+      accountHolder: string
+      rut: string
+      accountType: string
+      accountNumber: string
+    }
+  }
 }
