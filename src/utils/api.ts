@@ -1,21 +1,21 @@
-import { useToast } from '@/composables/useToast'
+import { useToast } from "@/composables/useToast";
 
 interface ApiConfig {
-  baseURL: string
-  headers?: Record<string, string>
-  timeout?: number
+  baseURL: string;
+  headers?: Record<string, string>;
+  timeout?: number;
 }
 
 interface ApiResponse<T = any> {
-  data: T
-  status: number
-  headers: Record<string, string>
+  data: T;
+  status: number;
+  headers: Record<string, string>;
 }
 
 interface ApiError {
-  message: string
-  status?: number
-  code?: string
+  message: string;
+  status?: number;
+  code?: string;
 }
 
 class ApiClient {
@@ -157,13 +157,19 @@ class ApiClient {
     return this.handleResponse<T>(response);
   }
 }
+
+const Authorization = localStorage.getItem("authToken")
+  ? `Bearer ${localStorage.getItem("authToken")}`
+  : null;
+
 // Create and export a default instance
 export const api = new ApiClient({
-  baseURL: import.meta.env.VITE_API_URL || '/api'
-})
+  baseURL: import.meta.env.VITE_API_URL || "/api",
+  ...(Authorization && { headers: { Authorization } }),
+});
 
 // Export the class for custom instances
-export { ApiClient }
+export { ApiClient };
 
 // Export types
-export type { ApiConfig, ApiResponse, ApiError }
+export type { ApiConfig, ApiResponse, ApiError };
