@@ -1,26 +1,33 @@
 # Invitaciones Digitales para Matrimonio 🤵👰
 
-[![Calidad de Código](https://img.shields.io/badge/calidad-A+-success.svg)](https://github.com/tu-usuario/invitaciones-matrimonio)
-[![Estado del Proyecto](https://img.shields.io/badge/estado-activo-success.svg)](https://github.com/tu-usuario/invitaciones-matrimonio)
-[![Versión](https://img.shields.io/badge/versión-1.0.0-blue.svg)](https://github.com/tu-usuario/invitaciones-matrimonio/releases)
+[![Calidad de Código](https://img.shields.io/badge/calidad-A+-success.svg)](https://github.com/h3ctordev/invitaciones-matrimonio)
+[![Estado del Proyecto](https://img.shields.io/badge/estado-activo-success.svg)](https://github.com/h3ctordev/invitaciones-matrimonio)
+[![Versión](https://img.shields.io/badge/versión-1.0.0-blue.svg)](https://github.com/h3ctordev/invitaciones-matrimonio/releases)
 [![Licencia](https://img.shields.io/badge/licencia-MIT-green.svg)](LICENSE.md)
+[![Netlify Status](https://api.netlify.com/api/v1/badges/95412b92-e7b4-4ccf-8697-c52dcfe01100/deploy-status)](https://app.netlify.com/sites/conytito/deploys)
 
 > Plataforma web moderna para la gestión de invitaciones digitales de matrimonio, desarrollada con Vue 3, TypeScript y Tailwind CSS.
 
+
 ## 📑 Tabla de Contenidos
 
-- [Descripción](#-descripción)
-- [Características](#-características)
-- [Arquitectura](#-arquitectura)
-- [Requisitos](#-requisitos)
-- [Instalación](#-instalación)
-- [Configuración](#-configuración)
-- [Uso](#-uso)
-- [Estructura del Proyecto](#-estructura-del-proyecto)
-- [Mejores Prácticas](#-mejores-prácticas)
-- [Contribución](#-contribución)
-- [Licencia](#-licencia)
-- [Contacto](#-contacto)
+- [Invitaciones Digitales para Matrimonio 🤵👰](#invitaciones-digitales-para-matrimonio-)
+  - [📑 Tabla de Contenidos](#-tabla-de-contenidos)
+  - [📝 Descripción](#-descripción)
+  - [✨ Características](#-características)
+    - [Portal del Invitado](#portal-del-invitado)
+    - [Panel Administrativo](#panel-administrativo)
+  - [🏗️ Arquitectura](#️-arquitectura)
+  - [📋 Requisitos](#-requisitos)
+  - [⚙️ Instalación](#️-instalación)
+  - [⚙️ Configuración](#️-configuración)
+    - [Variables de Entorno](#variables-de-entorno)
+  - [🎯 Uso](#-uso)
+  - [📂 Estructura del Proyecto](#-estructura-del-proyecto)
+  - [💡 Mejores Prácticas](#-mejores-prácticas)
+  - [🤝 Contribución](#-contribución)
+    - [Guía de Estilo](#guía-de-estilo)
+  - [📞 Contacto](#-contacto)
 
 ## 📝 Descripción
 
@@ -48,29 +55,24 @@ Sistema integral para la gestión de invitaciones digitales de matrimonio que pe
 - Generación de códigos de invitación
 - Seguimiento de confirmaciones
 - Gestión de restricciones alimentarias
+- Actualización de datos del evento
+- Actualización de datos de la pareja
 
-## 🏗 Arquitectura
+## 🏗️ Arquitectura
 
-```mermaid
-graph TD
-    A[Frontend Vue 3] --> B[Vue Router]
-    A --> C[Pinia Store]
-    C --> D[Auth Store]
-    C --> E[Guest Store]
-    C --> F[Map Store]
-    A --> G[API Integration]
-    G --> H[Google Maps]
-    G --> I[Calendar Services]
-```
+La aplicación está desarrollada utilizando las siguientes tecnologías:
+- **Frontend**: Vue 3, TypeScript, Tailwind CSS
+- **Backend**: Node.js, NestJS, MongoDB
+- **Autenticación**: JWT (JSON Web Tokens)
+- **Despliegue**: Netlify
 
 ## 📋 Requisitos
 
-- Node.js >= 18.x
-- npm >= 9.x
-- Cuenta en Google Cloud Platform
-- Navegador moderno con soporte para ES6+
+- Node.js >= 14.x
+- npm >= 6.x
+- MongoDB
 
-## 🚀 Instalación
+## ⚙️ Instalación
 
 ```bash
 # Clonar repositorio
@@ -91,19 +93,10 @@ npm run dev
 
 ### Variables de Entorno
 ```env
-VITE_GOOGLE_MAPS_API_KEY=tu_api_key
+VITE_API_URL=http://your-api-url.com
+VITE_API_TIMEOUT=30000
 ```
 
-### Personalización
-Modificar `src/mockups/wedding-data.json`:
-```json
-{
-  "couple": {
-    "names": "Nombres",
-    "welcomeMessage": "Mensaje"
-  }
-}
-```
 
 ## 🎯 Uso
 
@@ -127,13 +120,24 @@ Modificar `src/mockups/wedding-data.json`:
 ## 📂 Estructura del Proyecto
 
 ```
-src/
-├── components/     # Componentes reutilizables
-├── stores/        # Estado global con Pinia
-├── views/         # Páginas de la aplicación
-├── utils/         # Funciones utilitarias
-├── types/         # Definiciones TypeScript
-└── mockups/       # Datos de ejemplo
+├── src
+│   ├── assets
+│   ├── components
+│   ├── composables
+│   ├── layouts
+│   ├── pages
+│   ├── router
+│   ├── services
+│   ├── stores
+│   ├── styles
+│   ├── utils
+│   └── views
+├── public
+├── .env
+├── .gitignore
+├── index.html
+├── package.json
+└── README.md
 ```
 
 ## 💡 Mejores Prácticas
@@ -173,9 +177,6 @@ src/
 - ESLint para linting
 - Commits semánticos
 
-## 📄 Licencia
-
-Este proyecto está bajo la Licencia MIT - ver [LICENSE.md](LICENSE.md)
 
 ## 📞 Contacto
  
