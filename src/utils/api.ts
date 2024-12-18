@@ -35,8 +35,8 @@ class ApiClient {
 
   constructor(config: ApiConfig) {
     this.axiosInstance = axios.create({
-      baseURL: config.baseURL,
-      timeout: config.timeout || 10000,
+      baseURL: config?.baseURL || import.meta.env.VITE_API_URL,
+      timeout: config?.timeout || import.meta.env?.VITE_API_TIMEOUT || 30000,
       headers: {
         "Content-Type": "application/json",
         ...config.headers,
