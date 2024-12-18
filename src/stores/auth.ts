@@ -1,10 +1,12 @@
 import { defineStore } from "pinia";
 import { ref } from "vue";
-import { api } from "@/utils/api"; // Asegúrate de importar tu cliente API
+import ApiClient from "@/utils/api"; // Importa tu cliente API
 
 interface User {
   username: string;
 }
+
+const api = new ApiClient({ baseURL: import.meta.env.VITE_API_URL as string }); // Configura la URL base de tu API
 
 export const useAuthStore = defineStore("auth", () => {
   const isAuthenticated = ref(false);
@@ -15,7 +17,6 @@ export const useAuthStore = defineStore("auth", () => {
   const login = async (username: string, password: string) => {
     isLoading.value = true;
     error.value = null;
-
     try {
       const response = await api.post<{ token: string }>("/admins/login", {
         username,
@@ -24,7 +25,6 @@ export const useAuthStore = defineStore("auth", () => {
 
       if (response.data.token) {
         isAuthenticated.value = true;
-        user.value = { username };
         // Guardar el token en el almacenamiento local o en una cookie
         localStorage.setItem("authToken", response.data.token);
         return true;
