@@ -3,7 +3,6 @@ import { ref, computed } from "vue";
 import { GuestService } from "@/services/guests";
 import { generateGuestCode } from "@/utils/guest";
 import type { Guest, GuestStatus } from "@/types/guest";
-import { fi, gu } from "date-fns/locale";
 
 export const useGuestsStore = defineStore("guests", () => {
   const guests = ref<Guest[]>([]);
@@ -32,6 +31,7 @@ export const useGuestsStore = defineStore("guests", () => {
 
     try {
       const data = await GuestService.getAll();
+      console.log({ data });
       guests.value = data;
     } catch (err) {
       error.value = "Error fetching guests";
@@ -41,20 +41,8 @@ export const useGuestsStore = defineStore("guests", () => {
     }
   };
 
-  const findGuestByCode = async (code: string): Promise<Guest | null> => {
-    isLoading.value = true;
-    error.value = null;
-
-    try {
-      const guest = await GuestService.getByCode(code);
-      console.log(guest);
-      return guest;
-    } catch (err) {
-      error.value = "Error finding guest";
-      throw err;
-    } finally {
-      isLoading.value = false;
-    }
+  const findGuestByCode = (code: string): Guest | undefined => {
+    return guests.value.find((guest) => guest.code === code);
   };
 
   const addGuest = async (
@@ -108,24 +96,6 @@ export const useGuestsStore = defineStore("guests", () => {
     }
   };
 
-  const updateGuestRsvp = async (code: string, data: Partial<Guest>) => {
-    isLoading.value = true;
-    error.value = null;
-    console.log(code);
-    console.log({ data });
-    try {
-      const updatedGuest = await GuestService.updateRsvp(code, {
-        ...data,
-      });
-      return updatedGuest;
-    } catch (err) {
-      error.value = "Error updating guest";
-      throw err;
-    } finally {
-      isLoading.value = false;
-    }
-  };
-
   const updateGuestStatus = async (code: string, status: GuestStatus) => {
     return updateGuest(code, { status });
   };
@@ -164,7 +134,6 @@ export const useGuestsStore = defineStore("guests", () => {
     findGuestByCode,
     addGuest,
     updateGuest,
-    updateGuestRsvp,
     updateGuestStatus,
     removeGuest,
   };
