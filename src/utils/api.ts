@@ -1,15 +1,22 @@
+import axios from "axios";
+import type {
+  AxiosInstance,
+  AxiosRequestConfig,
+  AxiosResponse,
+  AxiosResponseHeaders,
+} from "axios";
 import { useToast } from "@/composables/useToast";
 
 interface ApiConfig {
   baseURL: string;
-  headers?: Record<string, string>;
+  headers?: AxiosResponseHeaders;
   timeout?: number;
 }
 
 interface ApiResponse<T = any> {
   data: T;
   status: number;
-  headers: Record<string, string>;
+  headers: Record<string, string | number | boolean>;
 }
 
 interface ApiError {
@@ -19,7 +26,7 @@ interface ApiError {
 }
 
 class ApiClient {
-  private config: ApiConfig;
+  private axiosInstance: AxiosInstance;
   private addToast: (
     message: string,
     type?: "success" | "error" | "info",
@@ -27,149 +34,118 @@ class ApiClient {
   ) => void;
 
   constructor(config: ApiConfig) {
-    this.config = {
-      timeout: 10000,
+    this.axiosInstance = axios.create({
+      baseURL: config.baseURL,
+      timeout: config.timeout || 10000,
       headers: {
         "Content-Type": "application/json",
+        ...config.headers,
       },
-      ...config,
-    };
+    });
     const { addToast } = useToast();
     this.addToast = addToast;
+
+    // Interceptor para agregar el token de autenticación a cada solicitud
+    this.axiosInstance.interceptors.request.use((config) => {
+      const token = localStorage.getItem("authToken");
+      if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
+      }
+      return config;
+    });
   }
 
-  private async handleResponse<T>(response: Response): Promise<ApiResponse<T>> {
-    if (!response.ok) {
-      throw await this.handleError(response);
-    }
-
-    const data = await response.json();
-
+  private async handleResponse<T>(
+    response: AxiosResponse<T>
+  ): Promise<ApiResponse<T>> {
     return {
-      data,
+      data: response.data,
       status: response.status,
-      headers: Object.fromEntries(response.headers.entries()),
+      headers: response.headers as Record<string, string | number | boolean>,
     };
   }
 
-  private async handleError(response: Response): Promise<ApiError> {
-    let errorData: any;
+  private async handleError(error: any): Promise<ApiError> {
+    const response = error.response || {};
+    const errorData = response.data || {
+      message: "An unexpected error occurred",
+    };
 
-    try {
-      errorData = await response.json();
-    } catch {
-      errorData = {
-        message: "An unexpected error occurred",
-      };
-    }
-
-    const error: ApiError = {
+    const apiError: ApiError = {
       message: errorData.message || "An unexpected error occurred",
       status: response.status,
       code: errorData.code,
     };
 
     // Show error toast
-    this.addToast(error.message, "error");
+    this.addToast(apiError.message, "error");
 
-    return error;
+    return apiError;
   }
 
-  private getFullUrl(endpoint: string): string {
-    return `${this.config.baseURL}${endpoint}`;
-  }
-
-  private async fetchWithTimeout(
+  public async get<T>(
     url: string,
-    options: RequestInit
-  ): Promise<Response> {
-    const controller = new AbortController();
-    const id = setTimeout(() => controller.abort(), this.config.timeout);
-
-    try {
-      const response = await fetch(url, {
-        ...options,
-        signal: controller.signal,
-      });
-      clearTimeout(id);
-      return response;
-    } catch (error) {
-      clearTimeout(id);
-      throw error;
-    }
-  }
-
-  async get<T = any>(
-    endpoint: string,
-    params?: Record<string, string>
+    config?: AxiosRequestConfig
   ): Promise<ApiResponse<T>> {
-    const url = new URL(this.getFullUrl(endpoint));
-    if (params) {
-      Object.entries(params).forEach(([key, value]) => {
-        url.searchParams.append(key, value);
-      });
+    try {
+      const response = await this.axiosInstance.get<T>(url, config);
+      return this.handleResponse(response);
+    } catch (error) {
+      throw await this.handleError(error);
     }
-
-    const response = await this.fetchWithTimeout(url.toString(), {
-      method: "GET",
-      headers: this.config.headers,
-    });
-
-    return this.handleResponse<T>(response);
   }
 
-  async post<T = any>(endpoint: string, data?: any): Promise<ApiResponse<T>> {
-    const response = await this.fetchWithTimeout(this.getFullUrl(endpoint), {
-      method: "POST",
-      headers: this.config.headers,
-      body: data ? JSON.stringify(data) : undefined,
-    });
-
-    return this.handleResponse<T>(response);
+  public async post<T>(
+    url: string,
+    data?: any,
+    config?: AxiosRequestConfig
+  ): Promise<ApiResponse<T>> {
+    try {
+      console.log({ url, data, config });
+      const response = await this.axiosInstance.post<T>(url, data, config);
+      return this.handleResponse(response);
+    } catch (error) {
+      throw await this.handleError(error);
+    }
   }
 
-  async put<T = any>(endpoint: string, data?: any): Promise<ApiResponse<T>> {
-    const response = await this.fetchWithTimeout(this.getFullUrl(endpoint), {
-      method: "PUT",
-      headers: this.config.headers,
-      body: data ? JSON.stringify(data) : undefined,
-    });
-
-    return this.handleResponse<T>(response);
+  public async put<T>(
+    url: string,
+    data?: any,
+    config?: AxiosRequestConfig
+  ): Promise<ApiResponse<T>> {
+    try {
+      const response = await this.axiosInstance.put<T>(url, data, config);
+      return this.handleResponse(response);
+    } catch (error) {
+      throw await this.handleError(error);
+    }
   }
 
-  async delete<T = any>(endpoint: string): Promise<ApiResponse<T>> {
-    const response = await this.fetchWithTimeout(this.getFullUrl(endpoint), {
-      method: "DELETE",
-      headers: this.config.headers,
-    });
-
-    return this.handleResponse<T>(response);
+  public async patch<T>(
+    url: string,
+    data?: any,
+    config?: AxiosRequestConfig
+  ): Promise<ApiResponse<T>> {
+    try {
+      const response = await this.axiosInstance.patch<T>(url, data, config);
+      return this.handleResponse(response);
+    } catch (error) {
+      throw await this.handleError(error);
+    }
   }
 
-  async patch<T = any>(endpoint: string, data?: any): Promise<ApiResponse<T>> {
-    const response = await this.fetchWithTimeout(this.getFullUrl(endpoint), {
-      method: "PATCH",
-      headers: this.config.headers,
-      body: data ? JSON.stringify(data) : undefined,
-    });
-
-    return this.handleResponse<T>(response);
+  public async delete<T>(
+    url: string,
+    config?: AxiosRequestConfig
+  ): Promise<ApiResponse<T>> {
+    try {
+      const response = await this.axiosInstance.delete<T>(url, config);
+      return this.handleResponse(response);
+    } catch (error) {
+      throw await this.handleError(error);
+    }
   }
 }
 
-const Authorization = localStorage.getItem("authToken")
-  ? `Bearer ${localStorage.getItem("authToken")}`
-  : null;
-
-// Create and export a default instance
-export const api = new ApiClient({
-  baseURL: import.meta.env.VITE_API_URL || "/api",
-  ...(Authorization && { headers: { Authorization } }),
-});
-
-// Export the class for custom instances
-export { ApiClient };
-
-// Export types
-export type { ApiConfig, ApiResponse, ApiError };
+export default ApiClient;

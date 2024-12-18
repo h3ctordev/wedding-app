@@ -1,40 +1,42 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { useRouter } from 'vue-router'
-import { useAuthStore } from '@/stores/auth'
-import Button from '@/components/common/Button.vue'
-import { useToast } from '@/composables/useToast'
+import { ref } from "vue";
+import { useRouter } from "vue-router";
+import { useAuthStore } from "@/stores/auth";
+import Button from "@/components/common/Button.vue";
+import { useToast } from "@/composables/useToast";
 
-const router = useRouter()
-const authStore = useAuthStore()
-const { addToast } = useToast()
+const router = useRouter();
+const authStore = useAuthStore();
+const { addToast } = useToast();
 
-const username = ref('')
-const password = ref('')
-const showPassword = ref(false)
-const isLoading = ref(false)
+const username = ref("");
+const password = ref("");
+const showPassword = ref(false);
+const isLoading = ref(false);
 
 const handleLogin = async () => {
-  isLoading.value = true
+  isLoading.value = true;
 
   try {
-    const success = await authStore.login(username.value, password.value)
+    const success = await authStore.login(username.value, password.value);
+
     if (success) {
-      router.push('/admin/dashboard')
-      addToast('Inicio de sesión exitoso', 'success')
+      router.push("/admin/dashboard");
+      addToast("Inicio de sesión exitoso", "success");
     } else {
-      addToast('Credenciales inválidas', 'error')
+      addToast("Credenciales inválidas", "error");
     }
   } catch (e) {
-    addToast('Error al iniciar sesión', 'error')
+    console.error(e);
+    addToast("Error al iniciar sesión", "error");
   } finally {
-    isLoading.value = false
+    isLoading.value = false;
   }
-}
+};
 
 const togglePasswordVisibility = () => {
-  showPassword.value = !showPassword.value
-}
+  showPassword.value = !showPassword.value;
+};
 </script>
 
 <template>
@@ -49,7 +51,9 @@ const togglePasswordVisibility = () => {
         </p>
       </div>
 
-      <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg p-8 border border-accent-100">
+      <div
+        class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg p-8 border border-accent-100"
+      >
         <form @submit.prevent="handleLogin" class="space-y-6">
           <!-- Username Field -->
           <div>

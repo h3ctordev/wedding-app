@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted } from "vue";
+import { onBeforeMount } from "vue";
 import { useGuestsStore } from "@/stores/guests";
 import AdminHeader from "@/components/admin/AdminHeader.vue";
 import StatsCard from "@/components/admin/StatsCard.vue";
@@ -7,7 +7,7 @@ import ActionCard from "@/components/admin/ActionCard.vue";
 
 const guestsStore = useGuestsStore();
 
-onMounted(async () => {
+onBeforeMount(async () => {
   await guestsStore.fetchGuests();
 });
 
