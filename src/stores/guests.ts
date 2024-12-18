@@ -41,8 +41,20 @@ export const useGuestsStore = defineStore("guests", () => {
     }
   };
 
-  const findGuestByCode = (code: string): Guest | undefined => {
-    return guests.value.find((guest) => guest.code === code);
+  const findGuestByCode = async (code: string): Promise<Guest | null> => {
+    isLoading.value = true;
+    error.value = null;
+
+    try {
+      const guest = await GuestService.getByCode(code);
+      console.log(guest);
+      return guest;
+    } catch (err) {
+      error.value = "Error finding guest";
+      throw err;
+    } finally {
+      isLoading.value = false;
+    }
   };
 
   const addGuest = async (
