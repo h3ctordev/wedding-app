@@ -101,7 +101,6 @@ class ApiClient {
     config?: AxiosRequestConfig
   ): Promise<ApiResponse<T>> {
     try {
-      console.log({ url, data, config });
       const response = await this.axiosInstance.post<T>(url, data, config);
       return this.handleResponse(response);
     } catch (error) {

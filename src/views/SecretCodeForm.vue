@@ -24,8 +24,6 @@ const validateCode = async () => {
     }
 
     const guest = await guestsStore.findGuestByCode(code);
-    console.log({ code });
-    console.log({ guest });
     if (guest) {
       await router.push(`/invitacion/${code}`);
     } else {
