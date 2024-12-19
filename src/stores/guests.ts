@@ -31,7 +31,6 @@ export const useGuestsStore = defineStore("guests", () => {
 
     try {
       const data = await GuestService.getAll();
-      console.log({ data });
       guests.value = data;
     } catch (err) {
       error.value = "Error fetching guests";
@@ -47,7 +46,6 @@ export const useGuestsStore = defineStore("guests", () => {
 
     try {
       const guest = await GuestService.getByCode(code);
-      console.log(guest);
       return guest;
     } catch (err) {
       error.value = "Error finding guest";
@@ -89,10 +87,7 @@ export const useGuestsStore = defineStore("guests", () => {
     error.value = null;
 
     try {
-      const updatedGuest = await GuestService.update(code, {
-        ...data,
-        updatedAt: new Date().toISOString(),
-      });
+      const updatedGuest = await GuestService.update(code, data);
 
       const index = guests.value.findIndex((g) => g.code === code);
       if (index !== -1) {
@@ -101,7 +96,7 @@ export const useGuestsStore = defineStore("guests", () => {
 
       return updatedGuest;
     } catch (err) {
-      error.value = "Error updating guest";
+      error.value = "Error al actualizar el invitado";
       throw err;
     } finally {
       isLoading.value = false;
