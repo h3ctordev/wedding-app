@@ -1,43 +1,44 @@
 <script setup lang="ts">
-import MapIntegration from '@/components/map/MapIntegration.vue'
-import MonthCalendar from '@/components/calendar/MonthCalendar.vue'
-import AddToCalendar from '@/components/calendar/AddToCalendar.vue'
-import type { CalendarEvent } from '@/types/calendar'
+import MapIntegration from "@/components/map/MapIntegration.vue";
+import MonthCalendar from "@/components/calendar/MonthCalendar.vue";
+import AddToCalendar from "@/components/calendar/AddToCalendar.vue";
+import type { CalendarEvent } from "@/types/calendar";
 
 const props = defineProps<{
   ceremony: {
-    time: string
+    time: string;
     venue: {
-      name: string
-      address: string
+      name: string;
+      address: string;
       coordinates: {
-        lat: number
-        lng: number
-      }
-    }
-  }
+        lat: number;
+        lng: number;
+      };
+    };
+  };
   reception: {
-    time: string
+    time: string;
     venue: {
-      name: string
-      address: string
+      name: string;
+      address: string;
       coordinates: {
-        lat: number
-        lng: number
-      }
-    }
-  }
-}>()
+        lat: number;
+        lng: number;
+      };
+    };
+  };
+}>();
 
 const calendarEvent: CalendarEvent = {
-  title: 'Matimonio Cony y Tito',
+  title: "Matimonio Cony y Tito",
   description: `Ceremonia y Recepción en ${props.ceremony.venue.name}`,
   location: props.ceremony.venue.address,
   startDate: props.ceremony.time,
-  endDate: new Date(new Date(props.ceremony.time).getTime() + 6 * 60 * 60 * 1000).toISOString()
-}
-const { ceremony , reception} = props
-console.log({ ceremony , reception})
+  endDate: new Date(
+    new Date(props.ceremony.time).getTime() + 6 * 60 * 60 * 1000
+  ).toISOString(),
+};
+const { ceremony, reception } = props;
 </script>
 
 <template>
@@ -46,12 +47,29 @@ console.log({ ceremony , reception})
       <h2 class="text-3xl font-script text-center mb-8">Detalles del Evento</h2>
 
       <!-- Venue Details -->
-      <div class="bg-gradient-to-br from-white to-gray-50 p-6 rounded-2xl shadow-sm border border-gray-100 mb-8">
+      <div
+        class="bg-gradient-to-br from-white to-gray-50 p-6 rounded-2xl shadow-sm border border-gray-100 mb-8"
+      >
         <div class="text-center mb-6">
           <div class="flex items-center justify-center mb-4">
-            <svg class="w-8 h-8 text-accent-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            <svg
+              class="w-8 h-8 text-accent-400"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+              />
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+              />
             </svg>
           </div>
           <h3 class="text-2xl font-script mb-2">{{ ceremony.venue.name }}</h3>
@@ -62,12 +80,29 @@ console.log({ ceremony , reception})
           <!-- Ceremony -->
           <div class="text-center">
             <div class="flex items-center justify-center mb-4">
-              <svg class="w-6 h-6 text-accent-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              <svg
+                class="w-6 h-6 text-accent-400"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
               </svg>
               <span class="ml-2 font-serif text-gray-800">Ceremonia</span>
             </div>
-            <p class="text-xl font-script text-gray-700">{{ new Date(ceremony.time).toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' }) }}</p>
+            <p class="text-xl font-script text-gray-700">
+              {{
+                new Date(ceremony.time).toLocaleTimeString("es", {
+                  hour: "2-digit",
+                  minute: "2-digit",
+                })
+              }}
+            </p>
           </div>
         </div>
 
@@ -90,7 +125,9 @@ console.log({ ceremony , reception})
     <div class="absolute top-0 left-0 w-40 h-40 opacity-20 -z-10">
       <img src="/images/floral-corner-1.svg" alt="" class="w-full h-full" />
     </div>
-    <div class="absolute bottom-0 right-0 w-40 h-40 opacity-20 rotate-180 -z-10">
+    <div
+      class="absolute bottom-0 right-0 w-40 h-40 opacity-20 rotate-180 -z-10"
+    >
       <img src="/images/floral-corner-1.svg" alt="" class="w-full h-full" />
     </div>
   </section>
@@ -98,6 +135,6 @@ console.log({ ceremony , reception})
 
 <style scoped>
 .font-script {
-  font-family: 'Great Vibes', cursive;
+  font-family: "Great Vibes", cursive;
 }
 </style>

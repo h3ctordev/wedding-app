@@ -5,8 +5,13 @@ const api = new ApiClient({ baseURL: import.meta.env.VITE_API_URL as string });
 
 export const GuestService = {
   async getAll(): Promise<Guest[]> {
-    const response = await api.get<Guest[]>("/guests");
-    return response.data;
+    try {
+      const response = await api.get<Guest[]>("/guests");
+      return response.data;
+    } catch (error) {
+      console.error(error);
+      throw error;
+    }
   },
 
   async getByCode(code: string): Promise<Guest> {
@@ -22,8 +27,12 @@ export const GuestService = {
   },
 
   async update(code: string, guest: Partial<Guest>): Promise<Guest> {
-    const response = await api.put<Guest>(`/guests/${code}`, guest);
-    return response.data;
+    try {
+      const response = await api.patch<Guest>(`/guests/${code}`, guest);
+      return response.data;
+    } catch (error) {
+      throw error;
+    }
   },
 
   async delete(code: string): Promise<void> {

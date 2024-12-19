@@ -1,53 +1,54 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import AdminHeader from '@/components/admin/AdminHeader.vue'
-import AdminBreadcrumbs from '@/components/admin/AdminBreadcrumbs.vue'
-import GuestTable from '@/components/admin/guests/GuestTable.vue'
-import GuestFilters from '@/components/admin/guests/GuestFilters.vue'
-import GuestActions from '@/components/admin/guests/GuestActions.vue'
-import ConfirmDialog from '@/components/common/ConfirmDialog.vue'
-import { useGuestsStore } from '@/stores/guests'
-import { useToast } from '@/composables/useToast'
-import type { Guest } from '@/types/guest'
+import { ref } from "vue";
+import AdminHeader from "@/components/admin/AdminHeader.vue";
+import AdminBreadcrumbs from "@/components/admin/AdminBreadcrumbs.vue";
+import GuestTable from "@/components/admin/guests/GuestTable.vue";
+import GuestFilters from "@/components/admin/guests/GuestFilters.vue";
+import GuestActions from "@/components/admin/guests/GuestActions.vue";
+import ConfirmDialog from "@/components/common/ConfirmDialog.vue";
+import { useGuestsStore } from "@/stores/guests";
+import { useToast } from "@/composables/useToast";
+import type { Guest } from "@/types/guest";
 
-const guestsStore = useGuestsStore()
-const { addToast } = useToast()
+const guestsStore = useGuestsStore();
+const { addToast } = useToast();
 
-const searchQuery = ref('')
-const selectedStatus = ref('all')
-const showDeleteConfirm = ref(false)
-const guestToDelete = ref<Guest | null>(null)
+const searchQuery = ref("");
+const selectedStatus = ref("all");
+const selectedType = ref("all");
+const showDeleteConfirm = ref(false);
+const guestToDelete = ref<Guest | null>(null);
 
 const handleDeleteGuest = (guest: Guest) => {
-  guestToDelete.value = guest
-  showDeleteConfirm.value = true
-}
+  guestToDelete.value = guest;
+  showDeleteConfirm.value = true;
+};
 
 const confirmDelete = async () => {
-  if (!guestToDelete.value) return
-  
+  if (!guestToDelete.value) return;
+
   try {
-    await guestsStore.removeGuest(guestToDelete.value.code)
-    addToast('Invitado eliminado correctamente', 'success')
+    await guestsStore.removeGuest(guestToDelete.value.code);
+    addToast("Invitado eliminado correctamente", "success");
   } catch (error) {
-    addToast('Error al eliminar invitado', 'error')
+    addToast("Error al eliminar invitado", "error");
   } finally {
-    showDeleteConfirm.value = false
-    guestToDelete.value = null
+    showDeleteConfirm.value = false;
+    guestToDelete.value = null;
   }
-}
+};
 
 const handleExport = () => {
-  const data = JSON.stringify(guestsStore.guests, null, 2)
-  const blob = new Blob([data], { type: 'application/json' })
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = 'invitados.json'
-  a.click()
-  URL.revokeObjectURL(url)
-  addToast('Lista de invitados exportada correctamente', 'success')
-}
+  const data = JSON.stringify(guestsStore.guests, null, 2);
+  const blob = new Blob([data], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "invitados.json";
+  a.click();
+  URL.revokeObjectURL(url);
+  addToast("Lista de invitados exportada correctamente", "success");
+};
 </script>
 
 <template>
@@ -62,20 +63,20 @@ const handleExport = () => {
         </div>
 
         <!-- Actions -->
-        <GuestActions
-          @export="handleExport"
-        />
+        <GuestActions @export="handleExport" />
 
         <!-- Filters -->
         <GuestFilters
           v-model:search="searchQuery"
           v-model:status="selectedStatus"
+          v-model:type="selectedType"
         />
 
         <!-- Guest Table -->
         <GuestTable
           :search-query="searchQuery"
           :selected-status="selectedStatus"
+          :selected-type="selectedType"
           @delete="handleDeleteGuest"
         />
 

@@ -1,9 +1,11 @@
+import { useToast } from "@/composables/useToast";
 export const copyToClipboard = async (text: string) => {
   try {
-    await navigator.clipboard.writeText(text)
+    const { addToast } = useToast();
+    await navigator.clipboard.writeText(text);
     // You could add a toast notification here
-    console.log('Copied to clipboard')
+    addToast("Copiado en papelera", "success");
   } catch (err) {
-    console.error('Failed to copy text: ', err)
+    console.error("Failed to copy text: ", err);
   }
-}
+};
