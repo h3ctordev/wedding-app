@@ -24,6 +24,18 @@ export const useGuestsStore = defineStore("guests", () => {
     () => guests.value.filter((guest) => guest.dietaryRestrictions).length
   );
 
+  const guestsByTypeCount = computed(() => {
+    const types = ["family", "friend"];
+    const result = types.reduce(
+      (acc: { [key: string]: number }, type: string) => {
+        acc[type] = guests.value.filter((guest) => guest.type === type).length;
+        return acc;
+      },
+      {}
+    );
+    return `${result.family}   /   ${result.friend} `;
+  });
+
   // Actions
   const fetchGuests = async () => {
     isLoading.value = true;
@@ -135,6 +147,7 @@ export const useGuestsStore = defineStore("guests", () => {
     pendingCount,
     declinedCount,
     dietaryRestrictionsCount,
+    guestsByTypeCount,
 
     // Actions
     fetchGuests,

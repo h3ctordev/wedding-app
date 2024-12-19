@@ -9,6 +9,7 @@ import AdminLogin from "../views/admin/AdminLogin.vue";
 import AdminDashboard from "../views/admin/AdminDashboard.vue";
 import GuestList from "../views/admin/GuestList.vue";
 import AddGuest from "../views/admin/AddGuest.vue";
+import NotFound from "@/views/NotFound.vue";
 import type { RouteRecordRaw } from "vue-router";
 
 const routes: RouteRecordRaw[] = [
@@ -79,6 +80,7 @@ const routes: RouteRecordRaw[] = [
     component: () => import("../views/admin/WeddingData.vue"),
     meta: { requiresAuth: true },
   },
+  { path: "/:pathMatch(.*)*", name: "not-found", component: NotFound },
 ];
 
 const router = createRouter({

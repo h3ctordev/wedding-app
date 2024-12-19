@@ -57,7 +57,8 @@ onMounted(async () => {
                 'Teléfono',
                 'Estado',
                 'Preferencias',
-                'Acompañantes',
+                'Notas',
+                'Compañia',
                 'Acciones',
               ]"
               :key="header"
@@ -97,7 +98,10 @@ onMounted(async () => {
               {{ guest.dietaryRestrictions || "-" }}
             </td>
             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-              {{ guest.companions?.length || 0 }}/{{ guest.maxGuests }}
+              {{ guest.additionalNotes || "-" }}
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+              {{ guest.companionName || "-" }}
             </td>
             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
               <div class="flex space-x-2">
