@@ -58,7 +58,15 @@ const goToSecretCode = () => {
       class="relative h-screen flex items-center justify-center bg-cover bg-center"
       :style="{ backgroundImage: `url(${weddingData.couple.mainImage})` }"
     >
-      <div class="absolute inset-0 bg-black/40 z-10"></div>
+      <div class="absolute inset-0 bg-black/40 z-10">
+        <div class="flex justify-center m-12">
+          <img
+            src="@/assets/cony&tito.png"
+            alt="Logo"
+            class="h-24 lg:h-36 w-auto"
+          />
+        </div>
+      </div>
       <div class="relative z-20 text-center text-white px-4">
         <h1 class="text-6xl md:text-8xl font-serif mb-6 font-playfair">
           {{ weddingData.couple.names }}
