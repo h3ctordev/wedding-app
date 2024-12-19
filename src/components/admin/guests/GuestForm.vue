@@ -1,61 +1,60 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { useGuestsStore } from '@/stores/guests'
-import { useToast } from '@/composables/useToast'
-import Button from '@/components/common/Button.vue'
-import type { Guest } from '@/types/guest'
+import { ref } from "vue";
+import { useGuestsStore } from "@/stores/guests";
+import { useToast } from "@/composables/useToast";
+import Button from "@/components/common/Button.vue";
+import type { Guest } from "@/types/guest";
 
 const props = defineProps<{
-  guest?: Guest
-  isEdit?: boolean
-}>()
+  guest?: Guest;
+  isEdit?: boolean;
+}>();
 
 const emit = defineEmits<{
-  (e: 'submit'): void
-  (e: 'cancel'): void
-}>()
+  (e: "submit"): void;
+  (e: "cancel"): void;
+}>();
 
-const guestsStore = useGuestsStore()
-const { addToast } = useToast()
+const guestsStore = useGuestsStore();
+const { addToast } = useToast();
 
 const form = ref({
-  name: props.guest?.name || '',
-  email: props.guest?.email || '',
-  phone: props.guest?.phone || '',
-  type: props.guest?.type || 'individual',
+  name: props.guest?.name || "",
+  email: props.guest?.email || "",
+  phone: props.guest?.phone || "",
+  type: props.guest?.type || "individual",
   maxGuests: props.guest?.maxGuests || 1,
   hasCompanion: props.guest?.hasCompanion || false,
-  dietaryRestrictions: props.guest?.dietaryRestrictions || '',
-  additionalNotes: props.guest?.additionalNotes || ''
-})
+  dietaryRestrictions: props.guest?.dietaryRestrictions || "",
+  additionalNotes: props.guest?.additionalNotes || "",
+});
 
-const isSubmitting = ref(false)
+const isSubmitting = ref(false);
 
 const handleSubmit = async () => {
-  isSubmitting.value = true
-  
+  isSubmitting.value = true;
+
   try {
     if (props.isEdit && props.guest) {
       await guestsStore.updateGuest(props.guest.code, {
         ...form.value,
-        updatedAt: new Date().toISOString()
-      })
-      addToast('Invitado actualizado correctamente', 'success')
+      });
+      addToast("Invitado actualizado correctamente", "success");
     } else {
       await guestsStore.addGuest({
         ...form.value,
-        status: 'pending'
-      })
-      addToast('Invitado agregado correctamente', 'success')
+        status: "pending",
+      });
+      addToast("Invitado agregado correctamente", "success");
     }
-    
-    emit('submit')
+
+    emit("submit");
   } catch (error) {
-    addToast('Error al guardar el invitado', 'error')
+    addToast("Error al guardar el invitado", "error");
   } finally {
-    isSubmitting.value = false
+    isSubmitting.value = false;
   }
-}
+};
 </script>
 
 <template>
@@ -162,19 +161,11 @@ const handleSubmit = async () => {
 
     <!-- Form Actions -->
     <div class="flex justify-end space-x-4">
-      <Button
-        type="button"
-        variant="outline"
-        @click="$emit('cancel')"
-      >
+      <Button type="button" variant="outline" @click="$emit('cancel')">
         Cancelar
       </Button>
-      <Button
-        type="submit"
-        variant="primary"
-        :loading="isSubmitting"
-      >
-        {{ isEdit ? 'Actualizar' : 'Guardar' }}
+      <Button type="submit" variant="primary" :loading="isSubmitting">
+        {{ isEdit ? "Actualizar" : "Guardar" }}
       </Button>
     </div>
   </form>
