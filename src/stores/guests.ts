@@ -10,7 +10,15 @@ export const useGuestsStore = defineStore("guests", () => {
 
   // Getters
   const totalGuests = computed(() => guests.value.length);
-  // const guestCompanionsCount = computed(() => guests.value.filter((guest) => guest.companions && guest).length);
+  const guestCompanionsCount = computed(
+    () =>
+      guests.value.filter(
+        (guest) =>
+          guest.hasCompanion &&
+          (guest.companionName?.length ?? 0) > 0 &&
+          guest.allowedCompanion
+      ).length
+  );
   const confirmedCount = computed(
     () => guests.value.filter((guest) => guest.status === "confirmed").length
   );
@@ -23,6 +31,22 @@ export const useGuestsStore = defineStore("guests", () => {
   const dietaryRestrictionsCount = computed(
     () => guests.value.filter((guest) => guest.dietaryRestrictions).length
   );
+
+  const guestsByTypeCount = computed(() => {
+    const types = ["family", "friend"];
+    const result = types.reduce(
+      (acc: { [key: string]: number }, type: string) => {
+        acc[type] = guests.value.filter((guest) => guest.type === type).length;
+        return acc;
+      },
+      {}
+    );
+    return `${result.family}   /   ${result.friend} `;
+  });
+
+  const totalGuestsAndCompanions = computed(() => {
+    return confirmedCount.value + guestCompanionsCount.value;
+  });
 
   // Actions
   const fetchGuests = async () => {
@@ -121,6 +145,9 @@ export const useGuestsStore = defineStore("guests", () => {
     pendingCount,
     declinedCount,
     dietaryRestrictionsCount,
+    guestsByTypeCount,
+    guestCompanionsCount,
+    totalGuestsAndCompanions,
 
     // Actions
     fetchGuests,

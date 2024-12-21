@@ -10,6 +10,7 @@ import UserQuestion from "@/components/icons/UserQuestion.vue";
 import Users from "@/components/icons/Users.vue";
 import MeatOff from "@/components/icons/MeatOff.vue";
 import UsersGroup from "@/components/icons/UsersGroup.vue";
+import User from "@/components/icons/User.vue";
 
 const guestsStore = useGuestsStore();
 
@@ -21,17 +22,7 @@ const stats = [
   {
     title: "Total de Invitados",
     value: guestsStore.totalGuests,
-    icon: Users,
-  },
-  // {
-  //   title: "Total Acompañantes",
-  //   value: guestsStore.guestCompanionsCount,
-  //   icon: Users,
-  // },
-  {
-    title: "Familia / Amigos ",
-    value: guestsStore.guestsByTypeCount,
-    icon: UsersGroup,
+    icon: User,
   },
   {
     title: "Confirmados",
@@ -44,9 +35,24 @@ const stats = [
     icon: UserQuestion,
   },
   {
+    title: "Total Acompañantes",
+    value: guestsStore.guestCompanionsCount,
+    icon: Users,
+  },
+  {
+    title: "Familia / Amigos ",
+    value: guestsStore.guestsByTypeCount,
+    icon: UsersGroup,
+  },
+  {
     title: "Restricciones Alimentarias",
     value: guestsStore.dietaryRestrictionsCount,
     icon: MeatOff,
+  },
+  {
+    title: "Lista total (Confirmados + Acompañantes)",
+    value: guestsStore.totalGuestsAndCompanions,
+    icon: Users,
   },
 ];
 
