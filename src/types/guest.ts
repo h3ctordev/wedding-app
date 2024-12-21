@@ -12,6 +12,7 @@ export interface Guest {
   companionName?: string;
   dietaryRestrictions?: string;
   additionalNotes?: string;
+  allowedCompanion: boolean;
   createdAt: string;
   updatedAt: string;
 }

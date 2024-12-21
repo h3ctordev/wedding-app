@@ -14,6 +14,7 @@ const emit = defineEmits<{
 const form = ref<RsvpFormData>({
   willAttend: true,
   hasCompanion: props.guest.hasCompanion,
+  allowedCompanion: props.guest.allowedCompanion,
   companionName: "",
   dietaryRestrictions: "",
   additionalNotes: "",
@@ -63,7 +64,10 @@ const handleSubmit = () => {
 
     <template v-if="form.willAttend">
       <!-- Companion -->
-      <div v-if="guest.hasCompanion" class="bg-background-50 p-6 rounded-xl">
+      <div
+        v-if="guest.hasCompanion && guest.allowedCompanion"
+        class="bg-background-50 p-6 rounded-xl"
+      >
         <label class="block text-gray-800 font-medium mb-4 text-center text-lg">
           ¿Vendrás con acompañante?
         </label>
@@ -96,7 +100,7 @@ const handleSubmit = () => {
       </div>
 
       <!-- Companion Name -->
-      <div v-if="form.hasCompanion" class="space-y-2">
+      <div v-if="form.hasCompanion && guest.allowedCompanion" class="space-y-2">
         <label class="block text-gray-700 font-medium text-center">
           Nombre de tu acompañante
         </label>

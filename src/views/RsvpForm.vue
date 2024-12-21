@@ -6,7 +6,7 @@ import type { Guest } from "@/types/guest";
 import RsvpFormComponent from "@/components/rsvp/RsvpForm.vue";
 import RsvpSuccess from "@/components/rsvp/RsvpSuccess.vue";
 import Button from "@/components/common/Button.vue";
-import LinkButton from "@/components/common/LinkButton.vue";
+// import LinkButton from "@/components/common/LinkButton.vue";
 
 const router = useRouter();
 const route = useRoute();
@@ -39,7 +39,7 @@ const handleSubmit = async (data: any) => {
     const status = data.willAttend ? "confirmed" : "declined";
     await guestsStore.updateGuest(guestInfo.value.code, {
       status,
-      companions: data.hasCompanion ? [data.companionName] : [],
+      companions: data.hasCompanion ? data.companionName : null,
       dietaryRestrictions: data.dietaryRestrictions,
       additionalNotes: data.additionalNotes,
     });
