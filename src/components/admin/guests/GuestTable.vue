@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { computed, onMounted } from "vue";
+import { computed, onMounted, ref } from "vue";
 import { useGuestsStore } from "@/stores/guests";
 import { useToast } from "@/composables/useToast";
-import { formatGuestType, formatGuestStatus } from "@/utils/guest";
+import { formatGuestStatus } from "@/utils/guest";
 import type { Guest } from "@/types/guest";
 
 const { addToast } = useToast();
@@ -15,7 +15,10 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   (e: "delete", guest: Guest): void;
+  (e: "share", guest: Guest): void;
 }>();
+
+const hoverEdit = ref(false);
 
 const guestsStore = useGuestsStore();
 
@@ -103,19 +106,84 @@ onMounted(async () => {
             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
               {{ guest.companionName || "-" }}
             </td>
-            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-              <div class="flex space-x-2">
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-accent-500">
+              <div class="flex space-x-1">
                 <button
-                  class="text-accent-600 hover:text-accent-900"
+                  type="button"
+                  class="text-white border border-accent-900 hover:bg-accent-700 hover:text-white focus:ring-2 focus:outline-none focus:ring-accent-300 font-medium rounded-full text-sm p-2 text-center inline-flex items-center dark:border-accent-500 dark:text-accent-500 dark:hover:text-white dark:focus:ring-accent-800 dark:hover:bg-accent-500"
                   @click="$router.push(`/admin/guests/${guest.code}/edit`)"
                 >
-                  Editar
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="icon icon-tabler icons-tabler-outline icon-tabler-file-pencil"
+                  >
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+                    <path
+                      d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"
+                    />
+                    <path d="M10 18l5 -5a1.414 1.414 0 0 0 -2 -2l-5 5v2h2z" />
+                  </svg>
+                  <span class="sr-only">Editar</span>
                 </button>
                 <button
-                  class="text-red-600 hover:text-red-900"
+                  class="text-white border border-accent-700 hover:bg-accent-700 hover:text-white focus:ring-2 focus:outline-none focus:ring-accent-300 font-medium rounded-full text-sm p-2 text-center inline-flex items-center dark:border-accent-500 dark:text-accent-500 dark:hover:text-white dark:focus:ring-accent-800 dark:hover:bg-accent-500"
                   @click="$emit('delete', guest)"
                 >
-                  Eliminar
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="icon icon-tabler icons-tabler-outline icon-tabler-file-x"
+                  >
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+                    <path
+                      d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"
+                    />
+                    <path d="M10 12l4 4m0 -4l-4 4" />
+                  </svg>
+                  <span class="sr-only"> Eliminar </span>
+                </button>
+                <button
+                  class="text-white border border-accent-700 hover:bg-accent-700 hover:text-white focus:ring focus:outline-none focus:ring-accent-300 font-small rounded-full text-sm p-2 text-center inline-flex items-center dark:border-accent-500 dark:text-accent-500 dark:hover:text-white dark:focus:ring-accent-800 dark:hover:bg-accent-500"
+                  @click="$emit('share', guest)"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="icon icon-tabler icons-tabler-outline icon-tabler-file-symlink"
+                  >
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M4 21v-4a3 3 0 0 1 3 -3h5" />
+                    <path d="M9 17l3 -3l-3 -3" />
+                    <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+                    <path
+                      d="M5 11v-6a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2h-9.5"
+                    />
+                  </svg>
+                  <span class="sr-only"> Comparir </span>
                 </button>
               </div>
             </td>

@@ -24,7 +24,7 @@ const form = ref({
   phone: props.guest?.phone || "",
   type: props.guest?.type || "individual",
   maxGuests: props.guest?.maxGuests || 1,
-  hasCompanion: props.guest?.hasCompanion || false,
+  allowedCompanion: props.guest?.allowedCompanion || false,
   dietaryRestrictions: props.guest?.dietaryRestrictions || "",
   additionalNotes: props.guest?.additionalNotes || "",
 });
@@ -44,6 +44,7 @@ const handleSubmit = async () => {
       await guestsStore.addGuest({
         ...form.value,
         status: "pending",
+        allowedCompanion: form.value.allowedCompanion,
       });
       addToast("Invitado agregado correctamente", "success");
     }
@@ -113,22 +114,9 @@ const handleSubmit = async () => {
     <!-- Additional Information -->
     <div class="space-y-4">
       <div>
-        <label class="block text-sm font-medium text-gray-700 mb-1">
-          Máximo de Invitados
-        </label>
-        <input
-          v-model.number="form.maxGuests"
-          type="number"
-          min="1"
-          required
-          class="w-full px-4 py-2 rounded-full border border-gray-300 focus:ring-2 focus:ring-accent-200 focus:border-accent-300"
-        />
-      </div>
-
-      <div>
         <label class="flex items-center space-x-2">
           <input
-            v-model="form.hasCompanion"
+            v-model="form.allowedCompanion"
             type="checkbox"
             class="rounded border-gray-300 text-accent-600 focus:ring-accent-500"
           />

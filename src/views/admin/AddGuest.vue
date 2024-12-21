@@ -1,50 +1,67 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { useRouter } from 'vue-router'
-import { useGuestsStore } from '@/stores/guests'
-import { useToast } from '@/composables/useToast'
-import AdminHeader from '@/components/admin/AdminHeader.vue'
-import AdminBreadcrumbs from '@/components/admin/AdminBreadcrumbs.vue'
-import Button from '@/components/common/Button.vue'
+import { ref } from "vue";
+import { useRouter } from "vue-router";
+import { useGuestsStore } from "@/stores/guests";
+import { useToast } from "@/composables/useToast";
+import AdminHeader from "@/components/admin/AdminHeader.vue";
+import AdminBreadcrumbs from "@/components/admin/AdminBreadcrumbs.vue";
+import Button from "@/components/common/Button.vue";
 
-const router = useRouter()
-const guestsStore = useGuestsStore()
-const { addToast } = useToast()
+const router = useRouter();
+const guestsStore = useGuestsStore();
+const { addToast } = useToast();
 
-const form = ref({
-  name: '',
-  email: '',
-  phone: '',
-  type: 'individual',
+interface GuestForm {
+  name: string;
+  email?: string;
+  phone?: string;
+  type: "individual" | "family" | "friend";
+  maxGuests: number;
+  allowedCompanion: boolean;
+  civilCeremony: boolean;
+  dietaryRestrictions: string;
+  additionalNotes: string;
+}
+
+const form = ref<GuestForm>({
+  name: "",
+  email: "",
+  phone: "",
+  type: "individual",
   maxGuests: 1,
-  hasCompanion: false,
-  dietaryRestrictions: '',
-  additionalNotes: ''
-})
+  allowedCompanion: false,
+  civilCeremony: false,
+  dietaryRestrictions: "",
+  additionalNotes: "",
+});
 
-const isSubmitting = ref(false)
+const isSubmitting = ref(false);
 
 const handleSubmit = async () => {
-  isSubmitting.value = true
-  
+  isSubmitting.value = true;
+
   try {
     await guestsStore.addGuest({
       ...form.value,
-      status: 'pending'
-    })
-    
-    addToast('Invitado agregado correctamente', 'success')
-    router.push('/admin/guests')
+      status: "pending",
+      allowedCompanion: form.value.allowedCompanion,
+      civilCeremony: form.value.civilCeremony,
+      email: form.value.email || "",
+      phone: form.value.phone || "",
+    });
+
+    addToast("Invitado agregado correctamente", "success");
+    router.push("/admin/guests");
   } catch (error) {
-    addToast('Error al agregar invitado', 'error')
+    addToast("Error al agregar invitado", "error");
   } finally {
-    isSubmitting.value = false
+    isSubmitting.value = false;
   }
-}
+};
 
 const handleCancel = () => {
-  router.push('/admin/guests')
-}
+  router.push("/admin/guests");
+};
 </script>
 
 <template>
@@ -59,12 +76,35 @@ const handleCancel = () => {
         </div>
 
         <!-- Form Container -->
-        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 border border-accent-100">
-          <h2 class="text-2xl font-script text-accent-600 mb-6">
-            Agregar Invitado
-          </h2>
-
+        <div
+          class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 border border-accent-100"
+        >
           <form @submit.prevent="handleSubmit" class="space-y-6">
+            <div class="flex flex-row items-center justify-between">
+              <h2 class="text-2xl font-script text-accent-600 mb-6">
+                Agregar Invitado
+              </h2>
+
+              <div class="flex items-center space-x-10">
+                <label class="flex flex-col items-center space-y-7">
+                  <input
+                    v-model="form.civilCeremony"
+                    type="checkbox"
+                    class="rounded border-gray-300 text-accent-600 focus:ring-accent-500"
+                  />
+                  <span class="text-sm text-gray-700">Civil</span>
+                </label>
+                <label class="flex flex-col items-center space-y-7">
+                  <input
+                    v-model="form.allowedCompanion"
+                    type="checkbox"
+                    class="rounded border-gray-300 text-accent-600 focus:ring-accent-500"
+                  />
+                  <span class="text-sm text-gray-700">Permite acompañante</span>
+                </label>
+              </div>
+            </div>
+
             <!-- Basic Information -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
@@ -123,30 +163,6 @@ const handleCancel = () => {
             <div class="space-y-4">
               <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">
-                  Máximo de Invitados
-                </label>
-                <input
-                  v-model.number="form.maxGuests"
-                  type="number"
-                  min="1"
-                  required
-                  class="w-full px-4 py-2 rounded-full border border-gray-300 focus:ring-2 focus:ring-accent-200 focus:border-accent-300"
-                />
-              </div>
-
-              <div>
-                <label class="flex items-center space-x-2">
-                  <input
-                    v-model="form.hasCompanion"
-                    type="checkbox"
-                    class="rounded border-gray-300 text-accent-600 focus:ring-accent-500"
-                  />
-                  <span class="text-sm text-gray-700">Permite acompañante</span>
-                </label>
-              </div>
-
-              <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">
                   Restricciones Alimentarias
                 </label>
                 <textarea
@@ -172,18 +188,10 @@ const handleCancel = () => {
 
             <!-- Form Actions -->
             <div class="flex justify-end space-x-4">
-              <Button
-                type="button"
-                variant="outline"
-                @click="handleCancel"
-              >
+              <Button type="button" variant="outline" @click="handleCancel">
                 Cancelar
               </Button>
-              <Button
-                type="submit"
-                variant="primary"
-                :loading="isSubmitting"
-              >
+              <Button type="submit" variant="primary" :loading="isSubmitting">
                 Guardar
               </Button>
             </div>

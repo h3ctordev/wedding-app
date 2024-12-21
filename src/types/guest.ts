@@ -4,7 +4,9 @@ export interface Guest {
   name: string;
   type: "individual" | "family" | "friend";
   maxGuests: number;
-  hasCompanion: boolean;
+  hasCompanion?: boolean;
+  allowedCompanion: boolean;
+  civilCeremony?: boolean;
   status?: "pending" | "confirmed" | "declined";
   email: string;
   phone: string;
@@ -12,7 +14,6 @@ export interface Guest {
   companionName?: string;
   dietaryRestrictions?: string;
   additionalNotes?: string;
-  allowedCompanion: boolean;
   createdAt: string;
   updatedAt: string;
 }
