@@ -24,11 +24,17 @@ const handleDeleteGuest = (guest: Guest) => {
   showDeleteConfirm.value = true;
 };
 
+const handleShare = (guest: Guest) => {
+  const message = `Compartir invitación de ${guest.name}`;
+  window.open(`https://wa.me/?text=${message}`, "_blank");
+  addToast(message, "success");
+};
+
 const confirmDelete = async () => {
   if (!guestToDelete.value) return;
 
   try {
-    await guestsStore.removeGuest(guestToDelete.value.code);
+    await guestsStore.deleteGuest(guestToDelete.value._id);
     addToast("Invitado eliminado correctamente", "success");
   } catch (error) {
     addToast("Error al eliminar invitado", "error");
@@ -77,6 +83,7 @@ const handleExport = () => {
           :search-query="searchQuery"
           :selected-status="selectedStatus"
           :selected-type="selectedType"
+          @share="handleShare"
           @delete="handleDeleteGuest"
         />
 
