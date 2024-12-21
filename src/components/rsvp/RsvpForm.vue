@@ -1,27 +1,27 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import type { Guest } from '@/types/guest'
-import type { RsvpFormData } from '@/types/rsvp'
+import { ref } from "vue";
+import type { Guest } from "@/types/guest";
+import type { RsvpFormData } from "@/types/rsvp";
 
 const props = defineProps<{
-  guest: Guest
-}>()
+  guest: Guest;
+}>();
 
 const emit = defineEmits<{
-  (e: 'submit', data: RsvpFormData): void
-}>()
+  (e: "submit", data: RsvpFormData): void;
+}>();
 
 const form = ref<RsvpFormData>({
   willAttend: true,
   hasCompanion: props.guest.hasCompanion,
-  companionName: '',
-  dietaryRestrictions: '',
-  additionalNotes: ''
-})
+  companionName: "",
+  dietaryRestrictions: "",
+  additionalNotes: "",
+});
 
 const handleSubmit = () => {
-  emit('submit', form.value)
-}
+  emit("submit", form.value);
+};
 </script>
 
 <template>
@@ -39,7 +39,9 @@ const handleSubmit = () => {
             :value="true"
             class="form-radio text-accent-600 focus:ring-accent-400"
           />
-          <span class="text-gray-700 group-hover:text-accent-600 transition-colors">
+          <span
+            class="text-gray-700 group-hover:text-accent-600 transition-colors"
+          >
             Sí, con mucha alegría
           </span>
         </label>
@@ -50,7 +52,9 @@ const handleSubmit = () => {
             :value="false"
             class="form-radio text-gray-400 focus:ring-gray-300"
           />
-          <span class="text-gray-700 group-hover:text-gray-900 transition-colors">
+          <span
+            class="text-gray-700 group-hover:text-gray-900 transition-colors"
+          >
             Lo siento, no podré asistir
           </span>
         </label>
@@ -71,7 +75,10 @@ const handleSubmit = () => {
               :value="true"
               class="form-radio text-accent-600 focus:ring-accent-400"
             />
-            <span class="text-gray-700 group-hover:text-accent-600 transition-colors">Sí</span>
+            <span
+              class="text-gray-700 group-hover:text-accent-600 transition-colors"
+              >Sí</span
+            >
           </label>
           <label class="flex items-center space-x-3 cursor-pointer group">
             <input
@@ -80,7 +87,10 @@ const handleSubmit = () => {
               :value="false"
               class="form-radio text-gray-400 focus:ring-gray-300"
             />
-            <span class="text-gray-700 group-hover:text-gray-900 transition-colors">No</span>
+            <span
+              class="text-gray-700 group-hover:text-gray-900 transition-colors"
+              >No</span
+            >
           </label>
         </div>
       </div>

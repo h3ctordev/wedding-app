@@ -11,6 +11,7 @@ export const useGuestsStore = defineStore("guests", () => {
 
   // Getters
   const totalGuests = computed(() => guests.value.length);
+  // const guestCompanionsCount = computed(() => guests.value.filter((guest) => guest.companions && guest).length);
   const confirmedCount = computed(
     () => guests.value.filter((guest) => guest.status === "confirmed").length
   );

@@ -23,6 +23,11 @@ const stats = [
     value: guestsStore.totalGuests,
     icon: Users,
   },
+  // {
+  //   title: "Total Acompañantes",
+  //   value: guestsStore.guestCompanionsCount,
+  //   icon: Users,
+  // },
   {
     title: "Familia / Amigos ",
     value: guestsStore.guestsByTypeCount,
