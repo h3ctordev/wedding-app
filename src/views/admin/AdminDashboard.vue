@@ -5,6 +5,13 @@ import AdminHeader from "@/components/admin/AdminHeader.vue";
 import StatsCard from "@/components/admin/StatsCard.vue";
 import ActionCard from "@/components/admin/ActionCard.vue";
 
+import UserCheck from "@/components/icons/UserCheck.vue";
+import UserQuestion from "@/components/icons/UserQuestion.vue";
+import Users from "@/components/icons/Users.vue";
+import MeatOff from "@/components/icons/MeatOff.vue";
+import UsersGroup from "@/components/icons/UsersGroup.vue";
+import User from "@/components/icons/User.vue";
+
 const guestsStore = useGuestsStore();
 
 onBeforeMount(async () => {
@@ -15,22 +22,37 @@ const stats = [
   {
     title: "Total de Invitados",
     value: guestsStore.totalGuests,
-    icon: "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z",
+    icon: User,
   },
   {
     title: "Confirmados",
     value: guestsStore.confirmedCount,
-    icon: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z",
+    icon: UserCheck,
   },
   {
     title: "Pendientes",
     value: guestsStore.pendingCount,
-    icon: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z",
+    icon: UserQuestion,
+  },
+  {
+    title: "Total Acompañantes",
+    value: guestsStore.guestCompanionsCount,
+    icon: Users,
+  },
+  {
+    title: "Familia / Amigos ",
+    value: guestsStore.guestsByTypeCount,
+    icon: UsersGroup,
   },
   {
     title: "Restricciones Alimentarias",
     value: guestsStore.dietaryRestrictionsCount,
-    icon: "M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z",
+    icon: MeatOff,
+  },
+  {
+    title: "Lista total (Confirmados + Acompañantes)",
+    value: guestsStore.totalGuestsAndCompanions,
+    icon: Users,
   },
 ];
 

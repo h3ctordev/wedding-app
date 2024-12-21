@@ -3,12 +3,51 @@ import { ref } from "vue";
 import { useRouter } from "vue-router";
 import CountdownTimer from "../components/CountdownTimer.vue";
 import weddingData from "../mockups/wedding-data.json";
+import { useGuestsStore } from "@/stores/guests";
+import { validateGuestCode } from "@/utils/guest";
+import Button from "@/components/common/Button.vue";
 
 const router = useRouter();
+const guestsStore = useGuestsStore();
+const secretCode = ref("");
+const error = ref("");
+const isLoading = ref(false);
+
+const queryParam = router.currentRoute.value.query.code;
+
+if (queryParam) {
+  secretCode.value = queryParam as string;
+}
+
+const validateCode = async () => {
+  isLoading.value = true;
+  error.value = "";
+
+  try {
+    const code = secretCode.value.toUpperCase();
+
+    if (!validateGuestCode(code)) {
+      error.value = "El código debe tener 6 caracteres alfanuméricos";
+      return;
+    }
+
+    const guest = await guestsStore.findGuestByCode(code);
+    if (guest) {
+      await router.push(`/invitacion/${code}`);
+    } else {
+      error.value =
+        "Código no válido. Por favor, verifica e intenta nuevamente.";
+    }
+  } catch (e) {
+    error.value = "Ha ocurrido un error. Por favor, intenta nuevamente.";
+  } finally {
+    isLoading.value = false;
+  }
+};
 
 const goToSecretCode = () => {
-  router.push("/codigo");
-  return;
+  const element = document.getElementById("code-section");
+  element?.scrollIntoView({ behavior: "smooth" });
 };
 </script>
 
@@ -19,7 +58,15 @@ const goToSecretCode = () => {
       class="relative h-screen flex items-center justify-center bg-cover bg-center"
       :style="{ backgroundImage: `url(${weddingData.couple.mainImage})` }"
     >
-      <div class="absolute inset-0 bg-black/40 z-10"></div>
+      <div class="absolute inset-0 bg-black/40 z-10">
+        <div class="flex justify-center m-12">
+          <img
+            src="@/assets/cony&tito.png"
+            alt="Logo"
+            class="h-24 lg:h-36 w-auto"
+          />
+        </div>
+      </div>
       <div class="relative z-20 text-center text-white px-4">
         <h1 class="text-6xl md:text-8xl font-serif mb-6 font-playfair">
           {{ weddingData.couple.names }}
@@ -43,23 +90,40 @@ const goToSecretCode = () => {
     </section>
 
     <!-- Secret Code Section -->
-    <section id="code-section" class="py-20 bg-background">
-      <div class="max-w-md mx-auto px-4">
-        <h2 class="text-3xl md:text-4xl font-playfair text-center mb-8">
-          Confirma tu Asistencia
-        </h2>
-        <div class="bg-gray-50 p-8 rounded-lg shadow-lg">
-          <p class="text-gray-600 text-center mb-8">
-            Ingresa el código que recibiste en tu invitación para confirmar tu
-            asistencia
-          </p>
-          <router-link
-            to="/codigo"
-            class="block w-full bg-accent-500 text-white text-center py-3 rounded-lg hover:bg-accent-600 transition-colors"
+    <section
+      id="code-section"
+      class="py-20 bg-background flex items-center justify-center"
+    >
+      <div class="max-w-md w-full bg-white rounded-lg shadow-lg p-8">
+        <h2 class="text-3xl font-serif text-center mb-6">Ingresa tu código</h2>
+        <p class="text-gray-600 text-center mb-8">
+          Introduce el código que recibiste en tu invitación para acceder a los
+          detalles del evento
+        </p>
+
+        <form @submit.prevent="validateCode" class="space-y-6">
+          <div>
+            <input
+              v-model="secretCode"
+              type="text"
+              placeholder="Código de invitación"
+              maxlength="6"
+              class="w-full px-4 py-3 rounded-full border border-gray-300 focus:ring-2 focus:ring-accent-200 focus:border-accent-400 outline-none transition-colors uppercase"
+              :class="{ 'border-red-300': error }"
+            />
+            <p v-if="error" class="mt-2 text-red-600 text-sm">{{ error }}</p>
+          </div>
+
+          <Button
+            type="submit"
+            :disabled="isLoading || !secretCode"
+            :loading="isLoading"
+            variant="primary"
+            fullWidth
           >
-            Ingresar Código
-          </router-link>
-        </div>
+            Continuar
+          </Button>
+        </form>
       </div>
     </section>
   </main>

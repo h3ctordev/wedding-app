@@ -2,13 +2,13 @@ import { createRouter, createWebHistory } from "vue-router";
 import { useAuthStore } from "../stores/auth";
 import { useGuestsStore } from "../stores/guests";
 import LandingPage from "../views/LandingPage.vue";
-import SecretCodeForm from "../views/SecretCodeForm.vue";
 import DigitalInvitation from "../views/DigitalInvitation.vue";
 import RsvpForm from "../views/RsvpForm.vue";
 import AdminLogin from "../views/admin/AdminLogin.vue";
 import AdminDashboard from "../views/admin/AdminDashboard.vue";
 import GuestList from "../views/admin/GuestList.vue";
 import AddGuest from "../views/admin/AddGuest.vue";
+import NotFound from "../views/NotFound.vue";
 import type { RouteRecordRaw } from "vue-router";
 
 const routes: RouteRecordRaw[] = [
@@ -16,11 +16,6 @@ const routes: RouteRecordRaw[] = [
     path: "/",
     name: "home",
     component: LandingPage,
-  },
-  {
-    path: "/codigo",
-    name: "secret-code",
-    component: SecretCodeForm,
   },
   {
     path: "/invitacion/:code",
@@ -79,6 +74,7 @@ const routes: RouteRecordRaw[] = [
     component: () => import("../views/admin/WeddingData.vue"),
     meta: { requiresAuth: true },
   },
+  { path: "/:pathMatch(.*)*", name: "not-found", component: NotFound },
 ];
 
 const router = createRouter({

@@ -1,17 +1,21 @@
 export interface Guest {
-  id: string
-  code: string
-  name: string
-  type: 'individual' | 'family' | 'friend'
-  maxGuests: number
-  hasCompanion: boolean
-  status?: 'pending' | 'confirmed' | 'declined'
-  companions?: string[]
-  dietaryRestrictions?: string
-  additionalNotes?: string
-  createdAt: string
-  updatedAt: string
+  id: string;
+  code: string;
+  name: string;
+  type: "individual" | "family" | "friend";
+  maxGuests: number;
+  hasCompanion: boolean;
+  status?: "pending" | "confirmed" | "declined";
+  email: string;
+  phone: string;
+  companions?: string[];
+  companionName?: string;
+  dietaryRestrictions?: string;
+  additionalNotes?: string;
+  allowedCompanion: boolean;
+  createdAt: string;
+  updatedAt: string;
 }
 
-export type GuestStatus = 'pending' | 'confirmed' | 'declined'
-export type GuestType = 'individual' | 'family' | 'friend'
+export type GuestStatus = "pending" | "confirmed" | "declined";
+export type GuestType = "individual" | "family" | "friend";
