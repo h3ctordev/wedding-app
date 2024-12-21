@@ -6,6 +6,7 @@ export interface Guest {
   maxGuests: number;
   hasCompanion?: boolean;
   allowedCompanion: boolean;
+  civilCeremony?: boolean;
   status?: "pending" | "confirmed" | "declined";
   email: string;
   phone: string;

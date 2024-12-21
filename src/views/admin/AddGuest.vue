@@ -11,13 +11,26 @@ const router = useRouter();
 const guestsStore = useGuestsStore();
 const { addToast } = useToast();
 
-const form = ref({
+interface GuestForm {
+  name: string;
+  email?: string;
+  phone?: string;
+  type: "individual" | "family" | "friend";
+  maxGuests: number;
+  allowedCompanion: boolean;
+  civilCeremony: boolean;
+  dietaryRestrictions: string;
+  additionalNotes: string;
+}
+
+const form = ref<GuestForm>({
   name: "",
   email: "",
   phone: "",
   type: "individual",
   maxGuests: 1,
   allowedCompanion: false,
+  civilCeremony: false,
   dietaryRestrictions: "",
   additionalNotes: "",
 });
@@ -32,6 +45,9 @@ const handleSubmit = async () => {
       ...form.value,
       status: "pending",
       allowedCompanion: form.value.allowedCompanion,
+      civilCeremony: form.value.civilCeremony,
+      email: form.value.email || "",
+      phone: form.value.phone || "",
     });
 
     addToast("Invitado agregado correctamente", "success");
@@ -63,11 +79,32 @@ const handleCancel = () => {
         <div
           class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 border border-accent-100"
         >
-          <h2 class="text-2xl font-script text-accent-600 mb-6">
-            Agregar Invitado
-          </h2>
-
           <form @submit.prevent="handleSubmit" class="space-y-6">
+            <div class="flex flex-row items-center justify-between">
+              <h2 class="text-2xl font-script text-accent-600 mb-6">
+                Agregar Invitado
+              </h2>
+
+              <div class="flex items-center space-x-10">
+                <label class="flex flex-col items-center space-y-7">
+                  <input
+                    v-model="form.civilCeremony"
+                    type="checkbox"
+                    class="rounded border-gray-300 text-accent-600 focus:ring-accent-500"
+                  />
+                  <span class="text-sm text-gray-700">Civil</span>
+                </label>
+                <label class="flex flex-col items-center space-y-7">
+                  <input
+                    v-model="form.allowedCompanion"
+                    type="checkbox"
+                    class="rounded border-gray-300 text-accent-600 focus:ring-accent-500"
+                  />
+                  <span class="text-sm text-gray-700">Permite acompañante</span>
+                </label>
+              </div>
+            </div>
+
             <!-- Basic Information -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
@@ -119,16 +156,6 @@ const handleCancel = () => {
                   <option value="family">Familia</option>
                   <option value="friend">Amigo</option>
                 </select>
-              </div>
-              <div>
-                <label class="flex items-center space-x-2">
-                  <input
-                    v-model="form.allowedCompanion"
-                    type="checkbox"
-                    class="rounded border-gray-300 text-accent-600 focus:ring-accent-500"
-                  />
-                  <span class="text-sm text-gray-700">Permite acompañante</span>
-                </label>
               </div>
             </div>
 
