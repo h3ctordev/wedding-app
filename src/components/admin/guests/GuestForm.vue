@@ -24,6 +24,7 @@ const form = ref({
   phone: props.guest?.phone || "",
   type: props.guest?.type || "individual",
   maxGuests: props.guest?.maxGuests || 1,
+  civilCeremony: props.guest?.civilCeremony || false,
   allowedCompanion: props.guest?.allowedCompanion || false,
   dietaryRestrictions: props.guest?.dietaryRestrictions || "",
   additionalNotes: props.guest?.additionalNotes || "",
@@ -61,6 +62,28 @@ const handleSubmit = async () => {
 <template>
   <form @submit.prevent="handleSubmit" class="space-y-6">
     <!-- Basic Information -->
+    <div class="flex flex-row items-center justify-between">
+      <h2 class="text-2xl font-script text-accent-600 mb-6">Editar Invitado</h2>
+
+      <div class="flex items-center space-x-10">
+        <label class="flex flex-col items-center space-y-7">
+          <input
+            v-model="form.civilCeremony"
+            type="checkbox"
+            class="rounded border-gray-300 text-accent-600 focus:ring-accent-500"
+          />
+          <span class="text-sm text-gray-700">Civil</span>
+        </label>
+        <label class="flex flex-col items-center space-y-7">
+          <input
+            v-model="form.allowedCompanion"
+            type="checkbox"
+            class="rounded border-gray-300 text-accent-600 focus:ring-accent-500"
+          />
+          <span class="text-sm text-gray-700">Permite acompañante</span>
+        </label>
+      </div>
+    </div>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <div>
         <label class="block text-sm font-medium text-gray-700 mb-1">
@@ -113,17 +136,6 @@ const handleSubmit = async () => {
 
     <!-- Additional Information -->
     <div class="space-y-4">
-      <div>
-        <label class="flex items-center space-x-2">
-          <input
-            v-model="form.allowedCompanion"
-            type="checkbox"
-            class="rounded border-gray-300 text-accent-600 focus:ring-accent-500"
-          />
-          <span class="text-sm text-gray-700">Permite acompañante</span>
-        </label>
-      </div>
-
       <div>
         <label class="block text-sm font-medium text-gray-700 mb-1">
           Restricciones Alimentarias
