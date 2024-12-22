@@ -83,19 +83,24 @@ const router = createRouter({
 });
 
 router.beforeEach(async (to, from, next) => {
-  const authStore = useAuthStore();
-  const isAuthenticated =
-    authStore.isAuthenticated || localStorage.getItem("authToken");
+  try {
+    const authStore = useAuthStore();
+    const isAuthenticated =
+      authStore.isAuthenticated || localStorage.getItem("authToken");
 
-  if (
-    to.matched.some((record) => record.meta.requiresAuth) &&
-    !isAuthenticated
-  ) {
-    next({ name: "admin" });
-  } else if (to.path === "/admin" && isAuthenticated) {
-    next({ name: "admin-dashboard" });
-  } else {
-    next();
+    if (
+      to.matched.some((record) => record.meta.requiresAuth) &&
+      !isAuthenticated
+    ) {
+      next({ name: "admin" });
+    } else if (to.path === "/admin" && isAuthenticated) {
+      next({ name: "admin-dashboard" });
+    } else {
+      next();
+    }
+  } catch (error) {
+    console.log("Error in router beforeEach", error);
+    console.error(error);
   }
 });
 
