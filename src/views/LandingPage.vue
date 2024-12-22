@@ -107,7 +107,8 @@ const goToSecretCode = () => {
               v-model="secretCode"
               type="text"
               placeholder="Código de invitación"
-              maxlength="6"
+              minlength="6"
+              maxlength="12"
               class="w-full px-4 py-3 rounded-full border border-gray-300 focus:ring-2 focus:ring-accent-200 focus:border-accent-400 outline-none transition-colors uppercase"
               :class="{ 'border-red-300': error }"
             />
