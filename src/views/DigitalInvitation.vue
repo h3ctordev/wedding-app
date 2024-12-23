@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
+import { ref, onMounted, computed } from "vue";
 import { useRouter, useRoute } from "vue-router";
 import { useWeddingStore } from "@/stores/wedding";
 import { useGuestsStore } from "@/stores/guests";
@@ -75,6 +75,58 @@ const scrollToSection = (sectionId: string) => {
   const element = document.getElementById(sectionId);
   element?.scrollIntoView({ behavior: "smooth" });
 };
+
+const ceremonyFormat = computed(() => {
+  if (!weddingData.value) {
+    return {
+      time: "",
+      venue: {
+        name: "",
+        address: "",
+        coordinates: {
+          lat: 0,
+          lng: 0,
+        },
+      },
+    };
+  }
+  return {
+    ...weddingData.value.event.ceremony,
+    venue: {
+      ...weddingData.value.event.ceremony.venue,
+      coordinates: {
+        lat: Number(weddingData.value.event.ceremony.venue.coordinates.lat),
+        lng: Number(weddingData.value.event.ceremony.venue.coordinates.lng),
+      },
+    },
+  };
+});
+
+const receptionFormat = computed(() => {
+  if (!weddingData.value) {
+    return {
+      time: "",
+      venue: {
+        name: "",
+        address: "",
+        coordinates: {
+          lat: 0,
+          lng: 0,
+        },
+      },
+    };
+  }
+  return {
+    ...weddingData.value.event.reception,
+    venue: {
+      ...weddingData.value.event.reception.venue,
+      coordinates: {
+        lat: Number(weddingData.value.event.reception.venue.coordinates.lat),
+        lng: Number(weddingData.value.event.reception.venue.coordinates.lng),
+      },
+    },
+  };
+});
 </script>
 
 <template>
@@ -86,7 +138,7 @@ const scrollToSection = (sectionId: string) => {
       <div class="max-w-6xl mx-auto px-4">
         <div class="flex items-center justify-between h-16">
           <span class="text-xl font-playfair">{{
-            weddingData.couple.names
+            weddingData?.couple?.names
           }}</span>
           <div class="hidden md:flex space-x-4">
             <button
@@ -127,41 +179,62 @@ const scrollToSection = (sectionId: string) => {
     <div class="relative z-10">
       <section id="welcome">
         <Header
-          :names="weddingData.couple.names"
-          :date="weddingData.event.date"
-          :welcome-message="weddingData.couple.welcomeMessage"
-          :invitation-image="weddingData.couple.invitationImage"
+          :names="weddingData?.couple?.names ?? ''"
+          :date="weddingData?.event?.date ?? ''"
+          :welcome-message="weddingData?.couple?.welcomeMessage ?? ''"
+          :invitation-image="weddingData?.couple?.invitationImage ?? ''"
         />
       </section>
 
       <!-- Event Details Section -->
       <section id="details">
-        <EventDetails
-          :ceremony="weddingData.event.ceremony"
-          :reception="weddingData.event.reception"
-        />
+        <EventDetails :ceremony="ceremonyFormat" :reception="receptionFormat" />
       </section>
 
       <!-- Schedule Section -->
       <section id="schedule">
-        <Schedule :schedule="weddingData.event.schedule" />
+        <Schedule :schedule="weddingData?.event?.schedule ?? []" />
       </section>
 
       <!-- Dress Code Section -->
       <section id="dress-code">
-        <DressCode :dress-code="weddingData.event.dressCode" />
+        <DressCode
+          :dress-code="{
+            ...weddingData?.event?.dressCode,
+            styles: weddingData?.event?.dressCode?.styles ?? [],
+            notes: weddingData?.event?.dressCode?.notes ?? [],
+          }"
+        />
       </section>
 
       <!-- Accommodation Section -->
       <section id="accommodation">
-        <Accommodation :hotels="weddingData.event.hotels" />
+        <Accommodation
+          :hotels="
+            weddingData?.event?.hotels.map((hotel) => ({
+              ...hotel,
+              coordinates: {
+                lat: Number(hotel.coordinates.lat),
+                lng: Number(hotel.coordinates.lng),
+              },
+            })) ?? []
+          "
+        />
       </section>
 
       <!-- Gift Registry Section -->
       <section id="gifts">
         <GiftRegistry
-          :gift-list-url="weddingData.event.giftListUrl"
-          :bank-info="weddingData.event.bankInfo"
+          :gift-list-url="weddingData?.event?.giftListUrl ?? ''"
+          :bank-info="
+            weddingData?.event?.bankInfo ?? {
+              bankName: '',
+              accountHolder: '',
+              rut: '',
+              accountType: '',
+              accountNumber: '',
+            }
+          "
         />
       </section>
 
