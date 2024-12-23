@@ -6,6 +6,7 @@ import GuestTable from "@/components/admin/guests/GuestTable.vue";
 import GuestFilters from "@/components/admin/guests/GuestFilters.vue";
 import GuestActions from "@/components/admin/guests/GuestActions.vue";
 import ConfirmDialog from "@/components/common/ConfirmDialog.vue";
+import GuestDetailsModal from "@/components/admin/guests/GuestDetailsModal.vue";
 import { useGuestsStore } from "@/stores/guests";
 import { useToast } from "@/composables/useToast";
 import type { Guest } from "@/types/guest";
@@ -18,6 +19,8 @@ const selectedStatus = ref("all");
 const selectedType = ref("all");
 const showDeleteConfirm = ref(false);
 const guestToDelete = ref<Guest | null>(null);
+const showGuestDetails = ref(false);
+const guestToShow = ref<Guest | null>(null);
 
 const handleDeleteGuest = (guest: Guest) => {
   guestToDelete.value = guest;
@@ -55,6 +58,17 @@ const handleExport = () => {
   URL.revokeObjectURL(url);
   addToast("Lista de invitados exportada correctamente", "success");
 };
+
+const handleShowData = (guest: Guest) => {
+  console.log(guest);
+  guestToShow.value = guest;
+  showGuestDetails.value = true;
+};
+
+const closeGuestDetails = () => {
+  showGuestDetails.value = false;
+  guestToShow.value = null;
+};
 </script>
 
 <template>
@@ -69,7 +83,7 @@ const handleExport = () => {
         </div>
 
         <!-- Actions -->
-        <GuestActions @export="handleExport" />
+        <GuestActions @export="handleExport" @showData="handleShowData" />
 
         <!-- Filters -->
         <GuestFilters
@@ -84,6 +98,7 @@ const handleExport = () => {
           :selected-status="selectedStatus"
           :selected-type="selectedType"
           @share="handleShare"
+          @showData="handleShowData"
           @delete="handleDeleteGuest"
         />
 
@@ -97,5 +112,11 @@ const handleExport = () => {
         />
       </div>
     </main>
+
+    <GuestDetailsModal
+      :show="showGuestDetails"
+      :guest="guestToShow"
+      @close="closeGuestDetails"
+    />
   </div>
 </template>
