@@ -2,7 +2,7 @@
 import TimelineItem from "./TimelineItem.vue";
 import type { TimelineEvent } from "@/types/timeline";
 
-const props = defineProps<{
+defineProps<{
   items: TimelineEvent[];
 }>();
 </script>
@@ -17,7 +17,7 @@ const props = defineProps<{
         :time="item.time"
         :title="item.title"
         :description="item.description"
-        :icon="item.icon"
+        :icon="item.icon ?? ''"
         :is-first="index === 0"
         :is-last="index === items.length - 1"
       />
