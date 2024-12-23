@@ -9,8 +9,6 @@ const props = defineProps<{
   guest: Guest | null;
 }>();
 
-console.log(props.guest);
-
 const emit = defineEmits(["close"]);
 
 const close = () => {

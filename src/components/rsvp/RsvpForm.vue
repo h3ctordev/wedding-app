@@ -13,7 +13,7 @@ const emit = defineEmits<{
 
 const form = ref<RsvpFormData>({
   willAttend: true,
-  hasCompanion: props.guest.hasCompanion,
+  hasCompanion: props.guest.hasCompanion ?? false,
   allowedCompanion: props.guest.allowedCompanion,
   companionName: "",
   dietaryRestrictions: "",

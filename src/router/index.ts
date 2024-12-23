@@ -10,6 +10,7 @@ import GuestList from "../views/admin/GuestList.vue";
 import AddGuest from "../views/admin/AddGuest.vue";
 import NotFound from "../views/NotFound.vue";
 import type { RouteRecordRaw } from "vue-router";
+import { useWeddingStore } from "@/stores/wedding";
 
 const routes: RouteRecordRaw[] = [
   {
@@ -22,6 +23,21 @@ const routes: RouteRecordRaw[] = [
     name: "invitation",
     component: DigitalInvitation,
     props: true,
+    beforeEnter: async (to, from, next) => {
+      try {
+        const guestsStore = useGuestsStore();
+        const weddingStore = useWeddingStore();
+        const code = Array.isArray(to.params.code)
+          ? to.params.code[0]
+          : to.params.code;
+        await guestsStore.findGuestByCode(code);
+        await weddingStore.fetchWeddingData();
+        next();
+      } catch (error) {
+        console.error(error);
+        next({ name: "admin" });
+      }
+    },
   },
   {
     path: "/confirmar/:code",
@@ -99,7 +115,7 @@ router.beforeEach(async (to, from, next) => {
       next();
     }
   } catch (error) {
-    console.log("Error in router beforeEach", error);
+    console.error("Error in router beforeEach", error);
     console.error(error);
   }
 });

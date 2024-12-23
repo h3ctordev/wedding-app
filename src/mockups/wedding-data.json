@@ -76,9 +76,9 @@
         }
       ],
       "notes": [
-        "Se sugiere evitar el color blanco y sus variaciones",
-        "Considerar el clima",
-        "El calzado debe ser cómodo"
+        "Se debe evitar el color blanco y sus variaciones",
+        "No interponerse en el campo visual de los fotógrafos",
+        "Considerar el clima"
       ]
     },
     "hotels": [
@@ -88,8 +88,8 @@
         "phone": "56 9 9369 0096",
         "website": "https://reserva.almacruz.cl/",
         "coordinates": {
-          "lat": -33.4420586,
-          "lng": -70.6475677
+          "lat": "-33.4420586",
+          "lng": "-70.6475677"
         },
         "priceRange": "preguntar por precio especial por ser invitado de la celebración."
       }
