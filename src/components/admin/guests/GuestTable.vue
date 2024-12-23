@@ -13,7 +13,7 @@ const props = defineProps<{
   selectedType: string;
 }>();
 
-const emit = defineEmits<{
+defineEmits<{
   (e: "delete", guest: Guest): void;
   (e: "share", guest: Guest): void;
   (e: "showData", guest: Guest): void;

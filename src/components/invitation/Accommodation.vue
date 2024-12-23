@@ -7,6 +7,7 @@ const props = defineProps<{
     address: string;
     phone: string;
     website: string;
+    mapsCodePlus?: string;
     coordinates: {
       lat: number;
       lng: number;
@@ -25,6 +26,7 @@ interface Hotel {
   address: string;
   phone: string;
   website: string;
+  mapsCodePlus?: string;
   coordinates: Coordinates;
   priceRange: string;
 }
@@ -126,7 +128,11 @@ const goToWhatsappChat = (phone: string): string =>
             :location="{
               name: hotel.name,
               address: hotel.address,
-              coordinates: hotel.coordinates,
+              mapsCodePlus: hotel.mapsCodePlus,
+              coordinates: {
+                lat: Number(hotel.coordinates.lat),
+                lng: Number(hotel.coordinates.lng),
+              },
             }"
           />
         </div>

@@ -26,8 +26,7 @@ const overIcon = ref(false);
 onMounted(async () => {
   const code = route.params.code as string;
   const guest = await guestsStore.findGuestByCode(code);
-  const wedding = await weddingStore.fetchWeddingData();
-  console.log(wedding);
+  await weddingStore.fetchWeddingData();
   if (!guest) {
     router.push("/codigo");
     return;

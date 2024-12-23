@@ -115,7 +115,7 @@ router.beforeEach(async (to, from, next) => {
       next();
     }
   } catch (error) {
-    console.log("Error in router beforeEach", error);
+    console.error("Error in router beforeEach", error);
     console.error(error);
   }
 });
