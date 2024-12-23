@@ -4,6 +4,7 @@ import { useRouter, useRoute } from "vue-router";
 import { useWeddingStore } from "@/stores/wedding";
 import { useGuestsStore } from "@/stores/guests";
 import type { Guest } from "@/types/guest";
+import type { ScheduleItem } from "../types/schedule";
 import Header from "@/components/invitation/Header.vue";
 import EventDetails from "@/components/invitation/EventDetails.vue";
 import Schedule from "@/components/invitation/Schedule.vue";
@@ -11,7 +12,6 @@ import DressCode from "@/components/invitation/DressCode.vue";
 import DressCodeIcon from "@/components/icons/DressCodeIcon.vue";
 import Accommodation from "@/components/invitation/Accommodation.vue";
 import GiftRegistry from "@/components/invitation/GiftRegistry.vue";
-// import weddingData from "@/mockups/wedding-data.json";
 
 const router = useRouter();
 const route = useRoute();
@@ -20,6 +20,9 @@ const weddingStore = useWeddingStore();
 const guestInfo = ref<Guest | null>(null);
 const weddingData = ref(weddingStore.data);
 const activeSection = ref("welcome");
+const scheduleItems = ref<ScheduleItem[]>(
+  weddingData.value?.event.schedule ?? []
+);
 
 const overIcon = ref(false);
 
@@ -192,7 +195,7 @@ const receptionFormat = computed(() => {
 
       <!-- Schedule Section -->
       <section id="schedule">
-        <Schedule :schedule="weddingData?.event?.schedule ?? []" />
+        <Schedule :schedule="scheduleItems" />
       </section>
 
       <!-- Dress Code Section -->
