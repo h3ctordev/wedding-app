@@ -69,105 +69,91 @@
 
         <!-- Bank Transfer -->
         <div
-          class="bg-white/80 backdrop-blur-sm rounded-2xl py-5 px-8 border border-accent-100 text-center md:w-2/3 mx-auto"
+          class="bg-white/50 backdrop-blur-sm rounded-2xl py-5 px-8 border border-accent-100 text-center md:w-2/4 mx-auto"
         >
           <div class="mb-2">
             <div class="flex items-center align-middle justify-between mb-2">
+              <!-- <div class="flex items-center justify-center"> -->
               <svg
-                class="w-8 h-8 mx-3 text-accent-400"
-                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                width="36"
+                height="36"
                 viewBox="0 0 24 24"
+                fill="none"
                 stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="icon icon-tabler icons-tabler-outline icon-tabler-cash-banknote text-accent-400 mt-2"
               >
+                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                <path d="M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
                 <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="1.5"
-                  d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"
+                  d="M3 6m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z"
                 />
+                <path d="M18 12l.01 0" />
+                <path d="M6 12l.01 0" />
               </svg>
-              <h4 class="text-xl font-serif mt-4 mb-2">
+              <h4 class="text-xl font-serif mt-4 mb-2 mx-3">
                 Transferencia Bancaria
               </h4>
+              <!-- </div> -->
+
               <button
-                @click="onExpandBankDetails"
-                class="text-accent-400 hover:text-accent-500 ring-0 focus:ring-1 hover:right-1 ring-accent-700 rounded-full p-1 border border-accent-400"
+                @click="showBankDetails"
+                class="text-accent-400 hover:bg-accent-400 hover:text-white hover:right-1 rounded-full p-1"
               >
                 <svg
-                  v-if="expandBankDetails"
+                  v-if="!showingBankDetails"
                   xmlns="http://www.w3.org/2000/svg"
+                  width="36"
+                  height="36"
                   viewBox="0 0 24 24"
-                  width="18"
-                  height="18"
                   fill="none"
                   stroke="currentColor"
                   stroke-width="2"
                   stroke-linecap="round"
                   stroke-linejoin="round"
-                  class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-compact-down"
+                  class="icon icon-tabler icons-tabler-outline icon-tabler-eye-dollar"
                 >
                   <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                  <path d="M4 11l8 3l8 -3" />
+                  <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+                  <path
+                    d="M13.193 17.924c-.39 .05 -.788 .076 -1.193 .076c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.005 0 5.592 1.394 7.761 4.181"
+                  />
+                  <path
+                    d="M21 15h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5"
+                  />
+                  <path d="M19 21v1m0 -8v1" />
                 </svg>
                 <svg
-                  v-if="!expandBankDetails"
+                  v-if="showingBankDetails"
                   xmlns="http://www.w3.org/2000/svg"
+                  width="36"
+                  height="36"
                   viewBox="0 0 24 24"
-                  width="18"
-                  height="18"
                   fill="none"
                   stroke="currentColor"
                   stroke-width="2"
                   stroke-linecap="round"
                   stroke-linejoin="round"
-                  class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-compact-up"
+                  class="icon icon-tabler icons-tabler-outline icon-tabler-eye-off"
                 >
                   <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                  <path d="M4 13l8 -3l8 3" />
+                  <path d="M10.585 10.587a2 2 0 0 0 2.829 2.828" />
+                  <path
+                    d="M16.681 16.673a8.717 8.717 0 0 1 -4.681 1.327c-3.6 0 -6.6 -2 -9 -6c1.272 -2.12 2.712 -3.678 4.32 -4.674m2.86 -1.146a9.055 9.055 0 0 1 1.82 -.18c3.6 0 6.6 2 9 6c-.666 1.11 -1.379 2.067 -2.138 2.87"
+                  />
+                  <path d="M3 3l18 18" />
                 </svg>
               </button>
             </div>
             <hr class="mb-1" />
             <p class="text-gray-600 mb-1">
               Si prefieres hacer una transferencia, revisa los datos bancarios
+              presionando el <b><em>OJO</em></b> .
             </p>
             <hr class="mb-6" />
-
-            <div class="space-y-4" v-if="expandBankDetails">
-              <Button @click="showBankDetails" variant="primary" fullWidth>
-                <svg
-                  class="w-5 h-5 mr-2"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
-                  />
-                </svg>
-                Ver Datos Bancarios
-              </Button>
-
-              <Button @click="copyBankDetails" variant="outline" fullWidth>
-                <svg
-                  class="w-5 h-5 mr-2"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"
-                  />
-                </svg>
-                Copiar Datos
-              </Button>
-            </div>
           </div>
         </div>
       </div>
