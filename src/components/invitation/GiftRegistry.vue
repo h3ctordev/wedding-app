@@ -30,7 +30,12 @@
             </p>
 
             <div class="space-y-4">
-              <Button @click="openGiftList" variant="primary" fullWidth>
+              <Button
+                @click="openGiftList"
+                variant="primary"
+                fullWidth
+                size="lg"
+              >
                 <svg
                   class="w-5 h-5 mr-2"
                   fill="none"
@@ -47,7 +52,12 @@
                 Ver Lista de Regalos
               </Button>
 
-              <Button @click="shareGiftList" variant="outline" fullWidth>
+              <Button
+                @click="shareGiftList"
+                variant="outline"
+                fullWidth
+                size="lg"
+              >
                 <svg
                   class="w-5 h-5 mr-2"
                   fill="none"
@@ -69,11 +79,10 @@
 
         <!-- Bank Transfer -->
         <div
-          class="bg-white/50 backdrop-blur-sm rounded-2xl py-5 px-8 border border-accent-100 text-center md:w-2/4 mx-auto"
+          class="bg-white/30 backdrop-blur-sm rounded-2xl py-5 px-8 border border-accent-100 text-center md:w-2/4 mx-auto"
         >
           <div class="mb-2">
-            <div class="flex items-center align-middle justify-between mb-2">
-              <!-- <div class="flex items-center justify-center"> -->
+            <div class="flex items-center align-middle justify-center mb-2">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="36"
@@ -97,63 +106,66 @@
               <h4 class="text-xl font-serif mt-4 mb-2 mx-3">
                 Transferencia Bancaria
               </h4>
-              <!-- </div> -->
-
-              <button
-                @click="showBankDetails"
-                class="text-accent-400 hover:bg-accent-400 hover:text-white hover:right-1 rounded-full p-1"
-              >
-                <svg
-                  v-if="!showingBankDetails"
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="36"
-                  height="36"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="icon icon-tabler icons-tabler-outline icon-tabler-eye-dollar"
-                >
-                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                  <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
-                  <path
-                    d="M13.193 17.924c-.39 .05 -.788 .076 -1.193 .076c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.005 0 5.592 1.394 7.761 4.181"
-                  />
-                  <path
-                    d="M21 15h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5"
-                  />
-                  <path d="M19 21v1m0 -8v1" />
-                </svg>
-                <svg
-                  v-if="showingBankDetails"
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="36"
-                  height="36"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="icon icon-tabler icons-tabler-outline icon-tabler-eye-off"
-                >
-                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                  <path d="M10.585 10.587a2 2 0 0 0 2.829 2.828" />
-                  <path
-                    d="M16.681 16.673a8.717 8.717 0 0 1 -4.681 1.327c-3.6 0 -6.6 -2 -9 -6c1.272 -2.12 2.712 -3.678 4.32 -4.674m2.86 -1.146a9.055 9.055 0 0 1 1.82 -.18c3.6 0 6.6 2 9 6c-.666 1.11 -1.379 2.067 -2.138 2.87"
-                  />
-                  <path d="M3 3l18 18" />
-                </svg>
-              </button>
             </div>
-            <hr class="mb-1" />
-            <p class="text-gray-600 mb-1">
+            <p class="text-gray-500 mb-1">
               Si prefieres hacer una transferencia, revisa los datos bancarios
-              presionando el <b><em>OJO</em></b> .
             </p>
-            <hr class="mb-6" />
+          </div>
+          <div class="space-y-4">
+            <Button
+              @click="showBankDetails"
+              variant="outline"
+              size="xs"
+              fullWidth
+              class="p-1"
+            >
+              <svg
+                v-if="!showingBankDetails"
+                xmlns="http://www.w3.org/2000/svg"
+                width="36"
+                height="36"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="icon icon-tabler icons-tabler-outline icon-tabler-eye-dollar"
+              >
+                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+                <path
+                  d="M13.193 17.924c-.39 .05 -.788 .076 -1.193 .076c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.005 0 5.592 1.394 7.761 4.181"
+                />
+                <path
+                  d="M21 15h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5"
+                />
+                <path d="M19 21v1m0 -8v1" />
+              </svg>
+              <svg
+                v-if="showingBankDetails"
+                xmlns="http://www.w3.org/2000/svg"
+                width="36"
+                height="36"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="icon icon-tabler icons-tabler-outline icon-tabler-eye-off"
+              >
+                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                <path d="M10.585 10.587a2 2 0 0 0 2.829 2.828" />
+                <path
+                  d="M16.681 16.673a8.717 8.717 0 0 1 -4.681 1.327c-3.6 0 -6.6 -2 -9 -6c1.272 -2.12 2.712 -3.678 4.32 -4.674m2.86 -1.146a9.055 9.055 0 0 1 1.82 -.18c3.6 0 6.6 2 9 6c-.666 1.11 -1.379 2.067 -2.138 2.87"
+                />
+                <path d="M3 3l18 18" />
+              </svg>
+              <span class="ml-2">
+                {{ showingBankDetails ? "Ocultar Datos" : "Mostrar Datos" }}
+              </span>
+            </Button>
           </div>
         </div>
       </div>
