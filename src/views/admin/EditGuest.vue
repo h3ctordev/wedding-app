@@ -54,10 +54,6 @@ const handleCancel = () => {
         <div
           class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 border border-accent-100"
         >
-          <h2 class="text-2xl font-script text-accent-600 mb-6">
-            Editar Invitado
-          </h2>
-
           <GuestForm
             v-if="guest"
             :guest="guest"

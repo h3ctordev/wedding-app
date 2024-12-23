@@ -65,7 +65,7 @@ const handleSubmit = () => {
     <template v-if="form.willAttend">
       <!-- Companion -->
       <div
-        v-if="guest.hasCompanion && guest.allowedCompanion"
+        v-if="guest.allowedCompanion"
         class="bg-background-50 p-6 rounded-xl"
       >
         <label class="block text-gray-800 font-medium mb-4 text-center text-lg">
