@@ -7,6 +7,7 @@ import type {
 } from "axios";
 import { useToast } from "@/composables/useToast";
 import { useAuthStore } from "@/stores/auth"; // Importa el store de autenticación
+import router from "@/router";
 
 interface ApiConfig {
   baseURL: string;
@@ -82,6 +83,7 @@ class ApiClient {
 
     // Si el token ha expirado, realizar logout
     if (apiError.message === "Token expired" && apiError.status === 401) {
+      console.error("Token expired, logging out");
       const authStore = useAuthStore();
       authStore.logout();
     }

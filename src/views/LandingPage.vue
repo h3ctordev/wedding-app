@@ -92,7 +92,7 @@ const goToSecretCode = () => {
     <!-- Secret Code Section -->
     <section
       id="code-section"
-      class="py-20 bg-background flex items-center justify-center"
+      class="py-20 bg-background flex items-center justify-center px-5"
     >
       <div class="max-w-md w-full bg-white rounded-lg shadow-lg p-8">
         <h2 class="text-3xl font-serif text-center mb-6">Ingresa tu código</h2>

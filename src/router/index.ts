@@ -35,7 +35,7 @@ const routes: RouteRecordRaw[] = [
         next();
       } catch (error) {
         console.error(error);
-        next({ name: "admin" });
+        next({ name: "home" });
       }
     },
   },
