@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@heroicons/vue": "^2.1.1",
+    "@tabler/icons-vue": "^3.26.0",
     "@vueuse/core": "^10.9.0",
     "axios": "^1.7.9",
     "date-fns": "^3.3.1",

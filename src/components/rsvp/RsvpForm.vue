@@ -28,12 +28,14 @@ const handleSubmit = () => {
 <template>
   <form @submit.prevent="handleSubmit" class="space-y-8">
     <!-- Attendance -->
-    <div class="bg-background-50 p-6 rounded-xl">
-      <label class="block text-gray-800 font-medium mb-4 text-center text-lg">
+    <div class="bg-background-50 p-4 rounded-xl">
+      <label
+        class="block text-gray-800 font-medium mb-12 md:mb-4 text-center text-md md:text-lg"
+      >
         ¿Nos acompañarás en este día tan especial?
       </label>
-      <div class="flex justify-center gap-6">
-        <label class="flex items-center space-x-3 cursor-pointer group">
+      <div class="flex justify-center gap-8 text-sm md:text-base">
+        <label class="flex items-center space-x-3 cursor-pointer group my-2">
           <input
             type="radio"
             v-model="form.willAttend"
@@ -46,7 +48,7 @@ const handleSubmit = () => {
             Sí, con mucha alegría
           </span>
         </label>
-        <label class="flex items-center space-x-3 cursor-pointer group">
+        <label class="flex items-center space-x-3 cursor-pointer group my-2">
           <input
             type="radio"
             v-model="form.willAttend"

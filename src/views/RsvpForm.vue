@@ -83,7 +83,9 @@ const returnToInvitation = () => {
         Volver a la invitación
       </Button>
 
-      <div class="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
+      <div
+        class="bg-white rounded-2xl shadow-xl px-6 py-8 border border-gray-100"
+      >
         <template v-if="!submitted">
           <h2 class="text-4xl font-script text-center mb-2">
             Confirma tu Asistencia

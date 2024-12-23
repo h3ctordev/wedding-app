@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import TimelineItem from './TimelineItem.vue'
-import type { TimelineEvent } from '@/types/timeline'
+import TimelineItem from "./TimelineItem.vue";
+import type { TimelineEvent } from "@/types/timeline";
 
-defineProps<{
-  items: TimelineEvent[]
-}>()
+const props = defineProps<{
+  items: TimelineEvent[];
+}>();
 </script>
 
 <template>
@@ -17,6 +17,7 @@ defineProps<{
         :time="item.time"
         :title="item.title"
         :description="item.description"
+        :icon="item.icon"
         :is-first="index === 0"
         :is-last="index === items.length - 1"
       />
