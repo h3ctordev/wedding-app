@@ -38,8 +38,12 @@ const goToWhatsappChat = (phone: string): string =>
 <template>
   <section class="py-16 bg-background-50">
     <div class="max-w-4xl mx-auto px-4 w-full md:w-1/2">
-      <h2 class="text-3xl font-playfair text-center mb-12">Hospedaje</h2>
-
+      <h2 class="text-3xl font-playfair text-center mb-2">Hospedaje</h2>
+      <p class="text-lg text-gray-600 mb-10 text-center">
+        La celebracion sera en <strong>Hotel Almacruz</strong>. Si necssitas
+        hospedaje puedes preguntar por tarifas especiales para los invitados a
+        la celebración.
+      </p>
       <div class="grid gap-6">
         <div
           v-for="hotel in hotels"
@@ -124,7 +128,7 @@ const goToWhatsappChat = (phone: string): string =>
             </p>
           </div>
 
-          <MapIntegration
+          <!-- <MapIntegration
             :location="{
               name: hotel.name,
               address: hotel.address,
@@ -134,7 +138,7 @@ const goToWhatsappChat = (phone: string): string =>
                 lng: Number(hotel.coordinates.lng),
               },
             }"
-          />
+          /> -->
         </div>
       </div>
     </div>
