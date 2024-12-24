@@ -5,6 +5,7 @@ import type { RsvpFormData } from "@/types/rsvp";
 
 const props = defineProps<{
   guest: Guest;
+  permittedEdit: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -12,12 +13,12 @@ const emit = defineEmits<{
 }>();
 
 const form = ref<RsvpFormData>({
-  willAttend: true,
+  willAttend: props.guest.status === "confirmed",
   hasCompanion: props.guest.hasCompanion ?? false,
   allowedCompanion: props.guest.allowedCompanion,
-  companionName: "",
-  dietaryRestrictions: "",
-  additionalNotes: "",
+  companionName: props.guest.companionName ?? "",
+  dietaryRestrictions: props.guest.dietaryRestrictions ?? "",
+  additionalNotes: props.guest.additionalNotes ?? "",
 });
 
 const handleSubmit = () => {
@@ -30,17 +31,18 @@ const handleSubmit = () => {
     <!-- Attendance -->
     <div class="bg-background-50 p-4 rounded-xl">
       <label
-        class="block text-gray-800 font-medium mb-12 md:mb-4 text-center text-md md:text-lg"
+        class="block text-gray-800 font-medium mb-6 text-center text-md md:text-lg"
       >
         ¿Nos acompañarás en este día tan especial?
       </label>
-      <div class="flex justify-center gap-8 text-sm md:text-base">
+      <div class="flex justify-center gap-10 text-sm md:text-base">
         <label class="flex items-center space-x-3 cursor-pointer group my-2">
           <input
             type="radio"
             v-model="form.willAttend"
             :value="true"
             class="form-radio text-accent-600 focus:ring-accent-400"
+            :disabled="!permittedEdit"
           />
           <span
             class="text-gray-700 group-hover:text-accent-600 transition-colors"
@@ -54,6 +56,7 @@ const handleSubmit = () => {
             v-model="form.willAttend"
             :value="false"
             class="form-radio text-gray-400 focus:ring-gray-300"
+            :disabled="!permittedEdit"
           />
           <span
             class="text-gray-700 group-hover:text-gray-900 transition-colors"
@@ -80,6 +83,7 @@ const handleSubmit = () => {
               v-model="form.hasCompanion"
               :value="true"
               class="form-radio text-accent-600 focus:ring-accent-400"
+              :disabled="!permittedEdit"
             />
             <span
               class="text-gray-700 group-hover:text-accent-600 transition-colors"
@@ -92,6 +96,7 @@ const handleSubmit = () => {
               v-model="form.hasCompanion"
               :value="false"
               class="form-radio text-gray-400 focus:ring-gray-300"
+              :disabled="!permittedEdit"
             />
             <span
               class="text-gray-700 group-hover:text-gray-900 transition-colors"
@@ -112,6 +117,7 @@ const handleSubmit = () => {
           required
           class="w-full px-4 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-accent-200 focus:border-accent-300 transition-colors"
           placeholder="Escribe el nombre de tu acompañante"
+          :disabled="!permittedEdit"
         />
       </div>
 
@@ -125,6 +131,7 @@ const handleSubmit = () => {
           rows="3"
           class="w-full px-4 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-accent-200 focus:border-accent-300 transition-colors"
           placeholder="Cuéntanos si tienes alguna alergia o restricción alimentaria"
+          :disabled="!permittedEdit"
         ></textarea>
       </div>
     </template>
@@ -139,12 +146,14 @@ const handleSubmit = () => {
         rows="3"
         class="w-full px-4 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-accent-200 focus:border-accent-300 transition-colors"
         placeholder="¿Algo más que debamos saber?"
+        :disabled="!permittedEdit"
       ></textarea>
     </div>
 
     <!-- Submit Button -->
     <button
       type="submit"
+      :disabled="!permittedEdit"
       class="w-full bg-gradient-to-r from-accent-400 to-accent-500 text-white py-4 rounded-xl font-medium hover:from-accent-500 hover:to-accent-600 transition-colors transform hover:scale-[1.02] transition-transform duration-200 shadow-md hover:shadow-lg"
     >
       Confirmar Asistencia

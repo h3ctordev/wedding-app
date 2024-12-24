@@ -60,7 +60,9 @@ export const useWeddingStore = defineStore("wedding", () => {
 
     try {
       const response = await WeddingService.updateCouple(coupleData);
-      data.value.couple = response.couple;
+      if (data.value) {
+        data.value.couple = response.couple;
+      }
     } catch (err) {
       error.value = "Error updating couple data";
       throw err;

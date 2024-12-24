@@ -209,21 +209,6 @@ const receptionFormat = computed(() => {
         />
       </section>
 
-      <!-- Accommodation Section -->
-      <section id="accommodation">
-        <Accommodation
-          :hotels="
-            weddingData?.event?.hotels.map((hotel) => ({
-              ...hotel,
-              coordinates: {
-                lat: Number(hotel.coordinates.lat),
-                lng: Number(hotel.coordinates.lng),
-              },
-            })) ?? []
-          "
-        />
-      </section>
-
       <!-- Gift Registry Section -->
       <section id="gifts">
         <GiftRegistry
@@ -240,6 +225,21 @@ const receptionFormat = computed(() => {
         />
       </section>
 
+      <!-- Accommodation Section -->
+      <section id="accommodation">
+        <Accommodation
+          :hotels="
+            weddingData?.event?.hotels.map((hotel) => ({
+              ...hotel,
+              coordinates: {
+                lat: Number(hotel.coordinates.lat),
+                lng: Number(hotel.coordinates.lng),
+              },
+            })) ?? []
+          "
+        />
+      </section>
+
       <!-- RSVP Section -->
       <section id="rsvp" class="py-16 bg-white relative">
         <div class="max-w-4xl mx-auto px-4 text-center">
@@ -249,7 +249,7 @@ const receptionFormat = computed(() => {
           >
             <router-link
               :to="`/confirmar/${route.params.code}`"
-              class="block w-full bg-gradient-to-r from-accent-400 to-accent-500 text-white py-3 rounded-lg hover:from-accent-500 hover:to-accent-600 transition-colors transform hover:scale-[1.02] duration-200 shadow-md hover:shadow-lg"
+              class="block w-full bg-gradient-to-r from-accent-400 to-accent-500 text-white py-3 rounded-full hover:from-accent-500 hover:to-accent-600 transition-colors transform hover:scale-[1.02] duration-200 shadow-md hover:shadow-lg"
             >
               Confirmar Asistencia
             </router-link>
