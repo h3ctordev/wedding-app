@@ -123,7 +123,7 @@ const returnToInvitation = () => {
           </h2>
           <p
             v-if="isPermittedToEdit && pendingGuest"
-            class="text-center text-gray-600 font-serif italic"
+            class="text-center text-gray-600 font-serif italic text-md"
           >
             Hola! <strong> {{ guestInfo.name }} </strong>
             Por favor, confirma tu asistencia. Tu presencia hará este día aún
@@ -131,14 +131,18 @@ const returnToInvitation = () => {
           </p>
           <p
             v-else-if="isPermittedToEdit && confirmedGuest"
-            class="text-center text-gray-600 mb-8 font-serif italic"
+            class="text-center text-gray-600 mb-8 font-serif italic text-md"
           >
-            Hola! <strong> {{ guestInfo.name }} </strong> Ya nos confirmate tu
-            asistencia. pero puedes actualizar los datos si quieres. <br />
+            Hola! <strong> {{ guestInfo.name }} </strong>
+            <u> Ya nos confirmate tu asistencia.</u> pero puedes actualizar los
+            datos si necesitas. <br />
             ¡Gracias por acompañarnos!
           </p>
 
-          <p v-else class="text-center text-gray-600 mb-8 font-serif italic">
+          <p
+            v-else
+            class="text-center text-gray-600 mb-8 font-serif italic text-md"
+          >
             Hola! <strong> {{ guestInfo.name }} </strong> Lo sentimos que no
             puedas acompañarnos. <br />
             ¡Gracias por Responder!
@@ -146,8 +150,8 @@ const returnToInvitation = () => {
 
           <RsvpFormComponent
             :guest="guestInfo"
+            :permitted-edit="isPermittedToEdit"
             @submit="handleSubmit"
-            :edit="isPermittedToEdit"
           />
         </template>
 
