@@ -99,7 +99,7 @@ class ApiClient {
       const response = await this.axiosInstance.get<T>(url, config);
       return this.handleResponse(response);
     } catch (error) {
-      console.debug("Error in get request", error);
+      console.error("Error in get request", error);
       throw await this.handleError(error);
     }
   }

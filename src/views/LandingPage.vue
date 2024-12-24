@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import { useRouter } from "vue-router";
 import CountdownTimer from "../components/CountdownTimer.vue";
 import weddingData from "../mockups/wedding-data.json";
 import { useGuestsStore } from "@/stores/guests";
 import { validateGuestCode } from "@/utils/guest";
 import Button from "@/components/common/Button.vue";
+import { useToast } from "@/composables/useToast";
+import { add } from "date-fns";
 
 const router = useRouter();
 const guestsStore = useGuestsStore();
@@ -13,10 +15,13 @@ const secretCode = ref("");
 const error = ref("");
 const isLoading = ref(false);
 
+const { addToast } = useToast();
+
 const queryParam = router.currentRoute.value.query.code;
 
 if (queryParam) {
   secretCode.value = queryParam as string;
+  addToast("El codigo de invitación ha sido prellenado", "info", 20000);
 }
 
 const validateCode = async () => {
@@ -39,7 +44,13 @@ const validateCode = async () => {
         "Código no válido. Por favor, verifica e intenta nuevamente.";
     }
   } catch (e) {
+    router.push("/");
     error.value = "Ha ocurrido un error. Por favor, intenta nuevamente.";
+    addToast(
+      "Verifica si el código corresponden a la invitación",
+      "error",
+      20000
+    );
   } finally {
     isLoading.value = false;
   }
@@ -49,6 +60,9 @@ const goToSecretCode = () => {
   const element = document.getElementById("code-section");
   element?.scrollIntoView({ behavior: "smooth" });
 };
+const isThereCoreQueryParams = computed(
+  () => router.currentRoute?.value?.query?.code
+);
 </script>
 
 <template>
@@ -105,6 +119,7 @@ const goToSecretCode = () => {
           <div>
             <input
               v-model="secretCode"
+              :disabled="isThereCoreQueryParams || isLoading"
               type="text"
               placeholder="Código de invitación"
               minlength="6"
