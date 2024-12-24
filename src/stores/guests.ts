@@ -114,6 +114,24 @@ export const useGuestsStore = defineStore("guests", () => {
     }
   };
 
+  const updateGuestRsvp = async (code: string, guestData: Partial<Guest>) => {
+    isLoading.value = true;
+    error.value = null;
+
+    try {
+      const updatedGuest = await GuestService.updateRsvp(code, guestData);
+      const index = guests.value.findIndex((guest) => guest.code === code);
+      if (index !== -1) {
+        guests.value[index] = updatedGuest;
+      }
+    } catch (err) {
+      error.value = "Error updating guest";
+      throw err;
+    } finally {
+      isLoading.value = false;
+    }
+  };
+
   const updateGuestStatus = async (code: string, status: GuestStatus) => {
     return updateGuest(code, { status });
   };
@@ -156,5 +174,6 @@ export const useGuestsStore = defineStore("guests", () => {
     updateGuest,
     updateGuestStatus,
     deleteGuest,
+    updateGuestRsvp,
   };
 });
