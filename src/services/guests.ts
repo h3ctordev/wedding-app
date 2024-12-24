@@ -35,6 +35,15 @@ export const GuestService = {
     }
   },
 
+  async updateRsvp(code: string, guest: Partial<Guest>): Promise<Guest> {
+    try {
+      const response = await api.patch<Guest>(`/guests/confirm/${code}`, guest);
+      return response.data;
+    } catch (error) {
+      throw error;
+    }
+  },
+
   async delete(code: string): Promise<void> {
     await api.delete(`/guests/${code}`);
   },

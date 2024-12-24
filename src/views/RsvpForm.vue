@@ -37,7 +37,7 @@ const handleSubmit = async (data: any) => {
 
   try {
     const status = data.willAttend ? "confirmed" : "declined";
-    await guestsStore.updateGuest(guestInfo.value.code, {
+    await guestsStore.updateGuestRsvp(guestInfo.value.code, {
       status,
       companions: data.hasCompanion ? data.companionName : null,
       dietaryRestrictions: data.dietaryRestrictions,
