@@ -25,4 +25,6 @@ dist-ssr
 
 .bolt
 .env
-mockups/*
+.env.*
+src/mockups/*
+src/mockups

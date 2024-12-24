@@ -1,16 +1,19 @@
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
+import { ref, onMounted, computed } from "vue";
 import { useRouter, useRoute } from "vue-router";
 import { useGuestsStore } from "@/stores/guests";
+import { useWeddingStore } from "@/stores/wedding";
 import type { Guest } from "@/types/guest";
 import RsvpFormComponent from "@/components/rsvp/RsvpForm.vue";
 import RsvpSuccess from "@/components/rsvp/RsvpSuccess.vue";
 import Button from "@/components/common/Button.vue";
+import { add } from "date-fns";
 // import LinkButton from "@/components/common/LinkButton.vue";
 
 const router = useRouter();
 const route = useRoute();
 const guestsStore = useGuestsStore();
+const weddingStore = useWeddingStore();
 
 const guestInfo = ref<Guest | null>(null);
 const isSubmitting = ref(false);
@@ -20,13 +23,43 @@ const formData = ref<any>(null);
 onMounted(async () => {
   const code = route.params.code as string;
   const guest = await guestsStore.findGuestByCode(code);
-
+  await weddingStore.fetchWeddingData();
   if (!guest) {
     router.push("/codigo");
     return;
   }
 
   guestInfo.value = guest;
+});
+
+const isMoreThan20Days = computed(() => {
+  if (!guestInfo.value) return false;
+
+  const today = new Date();
+
+  return (
+    weddingStore.eventDate &&
+    today >
+      add(weddingStore.eventDate, {
+        days: -Number(import.meta.env.VITE_RSVP_DEADLINE || 20),
+      })
+  );
+});
+
+const confirmedGuest = computed(() => {
+  return guestInfo.value?.status === "confirmed";
+});
+
+// const declinedGuest = computed(() => {
+//   return guestInfo.value?.status === "declined";
+// });
+
+const pendingGuest = computed(() => {
+  return guestInfo.value?.status === "pending";
+});
+
+const isPermittedToEdit = computed(() => {
+  return guestInfo.value?.status !== "declined" && !isMoreThan20Days.value;
 });
 
 const handleSubmit = async (data: any) => {
@@ -38,10 +71,8 @@ const handleSubmit = async (data: any) => {
   try {
     const status = data.willAttend ? "confirmed" : "declined";
     await guestsStore.updateGuestRsvp(guestInfo.value.code, {
+      ...data,
       status,
-      companions: data.hasCompanion ? data.companionName : null,
-      dietaryRestrictions: data.dietaryRestrictions,
-      additionalNotes: data.additionalNotes,
     });
 
     submitted.value = true;
@@ -90,11 +121,34 @@ const returnToInvitation = () => {
           <h2 class="text-4xl font-script text-center mb-2">
             Confirma tu Asistencia
           </h2>
-          <p class="text-center text-gray-600 mb-8 font-serif italic">
-            Tu presencia hará este día aún más especial
+          <p
+            v-if="isPermittedToEdit && pendingGuest"
+            class="text-center text-gray-600 font-serif italic"
+          >
+            Hola! <strong> {{ guestInfo.name }} </strong>
+            Por favor, confirma tu asistencia. Tu presencia hará este día aún
+            más especial
+          </p>
+          <p
+            v-else-if="isPermittedToEdit && confirmedGuest"
+            class="text-center text-gray-600 mb-8 font-serif italic"
+          >
+            Hola! <strong> {{ guestInfo.name }} </strong> Ya nos confirmate tu
+            asistencia. pero puedes actualizar los datos si quieres. <br />
+            ¡Gracias por acompañarnos!
           </p>
 
-          <RsvpFormComponent :guest="guestInfo" @submit="handleSubmit" />
+          <p v-else class="text-center text-gray-600 mb-8 font-serif italic">
+            Hola! <strong> {{ guestInfo.name }} </strong> Lo sentimos que no
+            puedas acompañarnos. <br />
+            ¡Gracias por Responder!
+          </p>
+
+          <RsvpFormComponent
+            :guest="guestInfo"
+            @submit="handleSubmit"
+            :edit="isPermittedToEdit"
+          />
         </template>
 
         <RsvpSuccess v-else :will-attend="formData.willAttend" />

@@ -15,9 +15,9 @@ const form = ref<RsvpFormData>({
   willAttend: true,
   hasCompanion: props.guest.hasCompanion ?? false,
   allowedCompanion: props.guest.allowedCompanion,
-  companionName: "",
-  dietaryRestrictions: "",
-  additionalNotes: "",
+  companionName: props.guest.companionName ?? "",
+  dietaryRestrictions: props.guest.dietaryRestrictions ?? "",
+  additionalNotes: props.guest.additionalNotes ?? "",
 });
 
 const handleSubmit = () => {
@@ -30,11 +30,11 @@ const handleSubmit = () => {
     <!-- Attendance -->
     <div class="bg-background-50 p-4 rounded-xl">
       <label
-        class="block text-gray-800 font-medium mb-12 md:mb-4 text-center text-md md:text-lg"
+        class="block text-gray-800 font-medium mb-6 text-center text-md md:text-lg"
       >
         ¿Nos acompañarás en este día tan especial?
       </label>
-      <div class="flex justify-center gap-8 text-sm md:text-base">
+      <div class="flex justify-center gap-10 text-sm md:text-base">
         <label class="flex items-center space-x-3 cursor-pointer group my-2">
           <input
             type="radio"
