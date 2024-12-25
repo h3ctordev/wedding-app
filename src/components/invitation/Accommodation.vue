@@ -40,7 +40,7 @@ const goToWhatsappChat = (phone: string): string =>
     <div class="max-w-4xl mx-auto px-4 w-full md:w-1/2">
       <h2 class="text-3xl font-playfair text-center mb-2">Hospedaje</h2>
       <p class="text-lg text-gray-600 mb-10 text-center">
-        La celebracion sera en <strong>Hotel Almacruz</strong>. Si necssitas
+        La celebración será en <strong>Hotel Almacruz</strong>. Si necesitas
         hospedaje puedes preguntar por tarifas especiales para los invitados a
         la celebración.
       </p>
