@@ -127,18 +127,6 @@ const goToWhatsappChat = (phone: string): string =>
               Rango de precios: {{ hotel.priceRange }}
             </p>
           </div>
-
-          <!-- <MapIntegration
-            :location="{
-              name: hotel.name,
-              address: hotel.address,
-              mapsCodePlus: hotel.mapsCodePlus,
-              coordinates: {
-                lat: Number(hotel.coordinates.lat),
-                lng: Number(hotel.coordinates.lng),
-              },
-            }"
-          /> -->
         </div>
       </div>
     </div>
