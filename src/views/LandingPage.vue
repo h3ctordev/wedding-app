@@ -1,19 +1,21 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, onMounted, onBeforeMount, ref } from "vue";
 import { useRouter } from "vue-router";
 import CountdownTimer from "../components/CountdownTimer.vue";
-import weddingData from "../mockups/wedding-data.json";
 import { useGuestsStore } from "@/stores/guests";
 import { validateGuestCode } from "@/utils/guest";
 import Button from "@/components/common/Button.vue";
 import { useToast } from "@/composables/useToast";
-import { add } from "date-fns";
+import { useWeddingStore } from "@/stores/wedding";
 
 const router = useRouter();
 const guestsStore = useGuestsStore();
+const weddingStore = useWeddingStore();
+
 const secretCode = ref("");
 const error = ref("");
 const isLoading = ref(false);
+const weddingData = ref({ ...weddingStore.data });
 
 const { addToast } = useToast();
 
@@ -23,6 +25,13 @@ if (queryParam) {
   secretCode.value = queryParam as string;
   addToast("El codigo de invitación ha sido prellenado", "info", 20000);
 }
+
+onBeforeMount(async () => {
+  await weddingStore.fetchWeddingData();
+  if (weddingStore.data) {
+    weddingData.value = weddingStore.data;
+  }
+});
 
 const validateCode = async () => {
   isLoading.value = true;

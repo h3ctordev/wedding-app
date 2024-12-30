@@ -2,7 +2,6 @@ import { defineStore } from "pinia";
 import { ref, computed } from "vue";
 import { WeddingService } from "@/services/wedding";
 import type { WeddingData } from "@/types/wedding";
-// import weddingData from "@/mockups/wedding-data.json";
 
 export const useWeddingStore = defineStore("wedding", () => {
   const data = ref<WeddingData | null>(null);
@@ -30,6 +29,7 @@ export const useWeddingStore = defineStore("wedding", () => {
         "6768d4f13d0013a39fc0eeea"
       );
       const { _id, ...wedding } = response;
+
       data.value = wedding;
     } catch (err) {
       error.value = "Error fetching wedding data";
