@@ -86,7 +86,7 @@ const handleCancel = () => {
               </h2>
 
               <div class="flex items-center space-x-10">
-                <label class="flex flex-col items-center space-y-7">
+                <label class="items-center space-x-2">
                   <input
                     v-model="form.civilCeremony"
                     type="checkbox"
@@ -94,7 +94,7 @@ const handleCancel = () => {
                   />
                   <span class="text-sm text-gray-700">Civil</span>
                 </label>
-                <label class="flex flex-col items-center space-y-7">
+                <label class="items-center space-x-2">
                   <input
                     v-model="form.allowedCompanion"
                     type="checkbox"

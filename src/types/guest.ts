@@ -1,4 +1,5 @@
 export interface Guest {
+  _id?: string;
   id: string;
   code: string;
   name: string;
