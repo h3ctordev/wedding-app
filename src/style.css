@@ -1,14 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Montserrat:wght@300;400;500&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Montserrat:wght@300;400;500&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --color-primary: #565C44;
-  --color-secondary: #A7A997;
-  --color-accent: #A86A42;
-  --color-background: #D8D4C2;
+  --color-primary: #565c44;
+  --color-secondary: #a7a997;
+  --color-accent: #a86a42;
+  --color-background: #d8d4c2;
   scroll-behavior: smooth;
 }
 
@@ -16,15 +16,15 @@
   body {
     @apply antialiased;
     background-color: var(--color-background);
-    font-family: 'Cormorant Garamond', serif;
-    color: #4A4A4A;
+    font-family: "Cormorant Garamond", serif;
+    color: #4a4a4a;
     letter-spacing: 0.025em;
   }
   label {
     @apply h-6 relative inline-block;
   }
 
-  [type="checkbox"] {
+  /* [type="checkbox"] {
     @apply w-11 h-0 cursor-pointer inline-block;
     @apply focus:outline-0 dark:focus:outline-0;
     @apply border-0 dark:border-0;
@@ -51,24 +51,24 @@
 
     @apply disabled:after:bg-opacity-75 disabled:cursor-not-allowed;
     @apply disabled:checked:before:bg-opacity-40;
-  }
+  } */
 }
 
 @layer components {
   .font-playfair {
-    font-family: 'Playfair Display', serif;
+    font-family: "Playfair Display", serif;
   }
 
   .font-script {
-    font-family: 'Great Vibes', cursive;
+    font-family: "Great Vibes", cursive;
   }
 
   .font-serif {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: "Cormorant Garamond", serif;
   }
 
   .font-sans {
-    font-family: 'Montserrat', sans-serif;
+    font-family: "Montserrat", sans-serif;
   }
 
   .btn-calendar {
@@ -137,9 +137,9 @@
 
   .decorative-border::before,
   .decorative-border::after {
-    content: '';
+    content: "";
     @apply absolute w-12 h-12 opacity-20;
-    background-image: url('/images/floral-corner-1.svg');
+    background-image: url("/images/floral-corner-1.svg");
     background-size: contain;
     background-repeat: no-repeat;
   }

@@ -139,7 +139,6 @@ export const useGuestsStore = defineStore("guests", () => {
   const deleteGuest = async (code: string) => {
     isLoading.value = true;
     error.value = null;
-
     try {
       await GuestService.delete(code);
       guests.value = guests.value.filter((guest) => guest.code !== code);

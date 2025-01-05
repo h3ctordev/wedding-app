@@ -37,8 +37,9 @@ const confirmDelete = async () => {
   if (!guestToDelete.value) return;
 
   try {
-    await guestsStore.deleteGuest(guestToDelete.value.id);
+    await guestsStore.deleteGuest(guestToDelete.value._id);
     addToast("Invitado eliminado correctamente", "success");
+    await guestsStore.fetchGuests();
   } catch (error) {
     addToast("Error al eliminar invitado", "error");
   } finally {
