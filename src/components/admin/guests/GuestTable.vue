@@ -109,6 +109,7 @@ onMounted(async () => {
             </td>
             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
               <span
+                v-if="guest.allowedCompanion"
                 class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full"
                 :class="{
                   'bg-green-100 text-green-800':
@@ -118,6 +119,12 @@ onMounted(async () => {
                 }"
               >
                 {{ guest.hasCompanion && guest.allowedCompanion ? "Sí" : "No" }}
+              </span>
+              <span
+                v-else
+                class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800"
+              >
+                No Permitido
               </span>
             </td>
             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
