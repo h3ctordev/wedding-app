@@ -120,21 +120,20 @@ const handleSubmit = () => {
           :disabled="!permittedEdit"
         />
       </div>
-
-      <!-- Dietary Restrictions -->
-      <div class="space-y-2">
-        <label class="block text-gray-700 font-medium text-center">
-          ¿Tienes alguna restricción alimentaria?
-        </label>
-        <textarea
-          v-model="form.dietaryRestrictions"
-          rows="3"
-          class="w-full px-4 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-accent-200 focus:border-accent-300 transition-colors"
-          placeholder="Cuéntanos si tienes alguna alergia o restricción alimentaria"
-          :disabled="!permittedEdit"
-        ></textarea>
-      </div>
     </template>
+    <!-- Dietary Restrictions -->
+    <div class="space-y-2">
+      <label class="block text-gray-700 font-medium text-center">
+        ¿Tienes alguna restricción alimentaria?
+      </label>
+      <textarea
+        v-model="form.dietaryRestrictions"
+        rows="3"
+        class="w-full px-4 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-accent-200 focus:border-accent-300 transition-colors"
+        placeholder="Cuéntanos si tienes alguna alergia o restricción alimentaria"
+        :disabled="!permittedEdit"
+      ></textarea>
+    </div>
 
     <!-- Additional Notes -->
     <div class="space-y-2">

@@ -26,7 +26,7 @@ export const useWeddingStore = defineStore("wedding", () => {
 
     try {
       const response = await WeddingService.getWeddingData(
-        "6768d4f13d0013a39fc0eeea"
+        import.meta.env?.VITE_ID_WEDDING || "6768d4f13d0013a39fc0eeea"
       );
       const { _id, ...wedding } = response;
 
