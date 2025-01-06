@@ -30,12 +30,13 @@ const props = defineProps<{
 }>();
 
 const calendarEvent: CalendarEvent = {
-  title: "Matimonio Cony y Tito",
+  title: "Boda Cony y Tito",
   description: `Ceremonia y Recepción en ${props.ceremony.venue.name}`,
   location: props.ceremony.venue.address,
   startDate: props.ceremony.time,
   endDate: new Date(
-    new Date(props.ceremony.time).getTime() + 6 * 60 * 60 * 1000
+    new Date(props.ceremony.time).getTime() +
+      parseInt(import.meta.env?.VITE_DURATIONS_HOURS || 8) * 60 * 60 * 1000
   ).toISOString(),
 };
 const { ceremony, reception } = props;
