@@ -182,6 +182,7 @@ const receptionFormat = computed(() => {
       <section id="welcome">
         <Header
           :names="weddingData?.couple?.names ?? ''"
+          :guest-name="guestInfo?.name ?? ''"
           :date="weddingData?.event?.date ?? ''"
           :welcome-message="weddingData?.couple?.welcomeMessage ?? ''"
           :invitation-image="weddingData?.couple?.invitationImage ?? ''"

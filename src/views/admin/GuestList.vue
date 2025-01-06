@@ -28,8 +28,14 @@ const handleDeleteGuest = (guest: Guest) => {
 };
 
 const handleShare = (guest: Guest) => {
-  const message = `Compartir invitación de ${guest.name}`;
-  window.open(`https://wa.me/?text=${message}`, "_blank");
+  const link = `${window.location.origin}?code=${guest.code}`;
+  const message = `¡Hola! *${guest.name}*. Queremos invitarte a nuestra boda que será el *25 de abril*. En el siguiente link hay más información y puedes confirmar tu asistencia: ${link}`;
+  if (!guest.phone) window.open(`https://wa.me/?text=${message}`, "_blank");
+  else
+    window.open(
+      `https://wa.me/${guest.phone.replace(/ /g, "").slice(1)}?text=${message}`,
+      "_blank"
+    );
   addToast(message, "success");
 };
 
