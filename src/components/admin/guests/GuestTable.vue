@@ -55,16 +55,17 @@ onMounted(async () => {
             <th
               v-for="header in [
                 'Nombre',
-                'Email',
                 'Teléfono',
                 'Estado',
                 'Ceremonia Civil',
                 'Acompañante',
                 'Nombre Acompañante',
+                'Email',
                 'Acciones',
               ]"
               :key="header"
               class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+              :class="{ 'sticky left-0 bg-white/80': header === 'Nombre' }"
             >
               {{ header }}
             </th>
@@ -72,14 +73,11 @@ onMounted(async () => {
         </thead>
         <tbody class="bg-white/50 divide-y divide-gray-200">
           <tr v-for="guest in filteredGuests" :key="guest.code">
-            <td class="px-6 py-4 whitespace-nowrap">
+            <td class="px-6 py-4 whitespace-nowrap sticky left-0 bg-white">
               <div class="text-sm font-medium text-gray-900">
                 {{ guest.name }}
               </div>
               <div class="text-sm text-gray-500">{{ guest.code }}</div>
-            </td>
-            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-              {{ guest.email || "-" }}
             </td>
             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
               {{ guest.phone || "-" }}
@@ -130,6 +128,10 @@ onMounted(async () => {
             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
               {{ guest.companionName || "-" }}
             </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+              {{ guest.email || "-" }}
+            </td>
+
             <td class="px-6 py-4 whitespace-nowrap text-sm text-accent-500">
               <div class="flex space-x-1">
                 <button
@@ -242,3 +244,24 @@ onMounted(async () => {
     </div>
   </div>
 </template>
+
+<style scoped>
+/* Estilos adicionales para la tabla */
+.table-container {
+  overflow-x: auto;
+}
+
+.table-container th,
+.table-container td {
+  white-space: nowrap;
+}
+
+.table-container th.sticky,
+.table-container td.sticky {
+  position: -webkit-sticky; /* For Safari */
+  position: sticky;
+  left: 0;
+  background-color: #6b7280 !important;
+  z-index: 1;
+}
+</style>

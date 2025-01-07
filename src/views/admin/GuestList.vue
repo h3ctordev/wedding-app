@@ -91,10 +91,9 @@ const closeGuestDetails = () => {
     <main class="py-10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Breadcrumbs -->
-        <div class="mb-6">
+        <div class="mb-6 wid">
           <AdminBreadcrumbs />
         </div>
-
         <!-- Actions -->
         <GuestActions
           @export="handleExport"
