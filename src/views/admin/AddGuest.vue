@@ -14,7 +14,7 @@ const { addToast } = useToast();
 interface GuestForm {
   name: string;
   email?: string;
-  phone?: string;
+  phone: string;
   type: "individual" | "family" | "friend";
   maxGuests: number;
   allowedCompanion: boolean;
@@ -39,7 +39,11 @@ const isSubmitting = ref(false);
 
 const handleSubmit = async () => {
   isSubmitting.value = true;
-
+  if (!form.value.phone) {
+    addToast("El teléfono es obligatorio", "error");
+    isSubmitting.value = false;
+    return;
+  }
   try {
     await guestsStore.addGuest({
       ...form.value,
@@ -47,7 +51,7 @@ const handleSubmit = async () => {
       allowedCompanion: form.value.allowedCompanion,
       civilCeremony: form.value.civilCeremony,
       email: form.value.email || "",
-      phone: form.value.phone || "",
+      phone: form.value.phone.replace(/ /g, ""),
     });
 
     addToast("Invitado agregado correctamente", "success");
@@ -140,7 +144,7 @@ const handleCancel = () => {
                   v-model="form.phone"
                   type="tel"
                   class="w-full px-4 py-2 rounded-full border border-gray-300 focus:ring-2 focus:ring-accent-200 focus:border-accent-300"
-                  placeholder="+56 9 1234 5678"
+                  placeholder="+56912345678"
                 />
               </div>
 
