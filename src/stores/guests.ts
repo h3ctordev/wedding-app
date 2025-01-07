@@ -84,9 +84,11 @@ export const useGuestsStore = defineStore("guests", () => {
   ) => {
     isLoading.value = true;
     error.value = null;
-
+    const phone = guestData.phone.toString().includes("+")
+      ? guestData.phone.toString()
+      : `+${guestData.phone.toString()}`;
     try {
-      const newGuest = await GuestService.create(guestData);
+      const newGuest = await GuestService.create({ ...guestData, phone });
       guests.value.push(newGuest);
     } catch (err) {
       error.value = "Error adding guest";

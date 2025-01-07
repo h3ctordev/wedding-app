@@ -34,11 +34,16 @@ const isSubmitting = ref(false);
 
 const handleSubmit = async () => {
   isSubmitting.value = true;
-
+  if (!form.value.phone) {
+    addToast("El teléfono es obligatorio", "error");
+    isSubmitting.value = false;
+    return;
+  }
   try {
     if (props.isEdit && props.guest) {
       await guestsStore.updateGuest(props.guest.code, {
         ...form.value,
+        phone: form.value.phone.replace(/ /g, ""),
       });
       addToast("Invitado actualizado correctamente", "success");
     } else {
