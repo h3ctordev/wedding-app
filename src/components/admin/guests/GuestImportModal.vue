@@ -164,15 +164,16 @@ const handleFileUpload = (event: Event) => {
   Papa.parse(file, {
     header: true,
     complete: (results) => {
-      console.log(results);
       guests.value = results.data
         .filter((row: any) => row.name && row.phone) // Filter out empty rows
         .map((row: any) => ({
           name: row.name,
           email: row.email,
-          phone: row.phone,
-          civilCeremony: row.civilCeremony === "true",
-          allowedCompanion: row.allowedCompanion === "true",
+          phone: row.phone.includes("+")
+            ? row.phone.replace(/ /g, "")
+            : `+${row.phone.replace(/ /g, "")}`,
+          civilCeremony: row.civilCeremony.toLowerCase() === "true",
+          allowedCompanion: row.allowedCompanion.toLowerCase() === "true",
           type: typeGuest(row.type),
         }));
     },
