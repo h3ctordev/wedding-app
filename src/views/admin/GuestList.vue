@@ -35,7 +35,8 @@ const handleImport = () => {
 
 const handleShare = (guest: Guest) => {
   const link = `${window.location.origin}?code=${guest.code}`;
-  const message = `¡Hola! *${guest.name}*. Queremos invitarte a nuestra boda que será el *25 de abril*. En el siguiente link hay más información y puedes confirmar tu asistencia: ${link}`;
+  const firstName = guest.name.split(" ")[0] || "Estimado/a";
+  const message = `¡Hola! *${firstName}*. Queremos invitarte a nuestra boda que será el *25 de abril*. En el siguiente link hay más información y puedes confirmar tu asistencia: ${link}`;
   if (!guest.phone) window.open(`https://wa.me/?text=${message}`, "_blank");
   else
     window.open(

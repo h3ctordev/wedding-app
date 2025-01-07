@@ -129,6 +129,10 @@ const receptionFormat = computed(() => {
     },
   };
 });
+
+const guestFirstName = computed(() => {
+  return guestInfo.value?.name.split(" ")[0] ?? "Estimado/a";
+});
 </script>
 
 <template>
@@ -182,7 +186,7 @@ const receptionFormat = computed(() => {
       <section id="welcome">
         <Header
           :names="weddingData?.couple?.names ?? ''"
-          :guest-name="guestInfo?.name ?? ''"
+          :guest-name="guestFirstName"
           :date="weddingData?.event?.date ?? ''"
           :welcome-message="weddingData?.couple?.welcomeMessage ?? ''"
           :invitation-image="weddingData?.couple?.invitationImage ?? ''"
