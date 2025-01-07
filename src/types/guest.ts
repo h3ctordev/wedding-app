@@ -9,7 +9,7 @@ export interface Guest {
   allowedCompanion: boolean;
   civilCeremony?: boolean;
   status?: "pending" | "confirmed" | "declined";
-  email: string;
+  email?: string;
   phone: string;
   companions?: string[];
   companionName?: string;
