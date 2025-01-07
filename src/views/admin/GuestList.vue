@@ -3,6 +3,7 @@ import { ref } from "vue";
 import AdminHeader from "@/components/admin/AdminHeader.vue";
 import AdminBreadcrumbs from "@/components/admin/AdminBreadcrumbs.vue";
 import GuestTable from "@/components/admin/guests/GuestTable.vue";
+import GuestImportModal from "@/components/admin/guests/GuestImportModal.vue";
 import GuestFilters from "@/components/admin/guests/GuestFilters.vue";
 import GuestActions from "@/components/admin/guests/GuestActions.vue";
 import ConfirmDialog from "@/components/common/ConfirmDialog.vue";
@@ -21,10 +22,15 @@ const showDeleteConfirm = ref(false);
 const guestToDelete = ref<Guest | null>(null);
 const showGuestDetails = ref(false);
 const guestToShow = ref<Guest | null>(null);
+const showImportModal = ref(false);
 
 const handleDeleteGuest = (guest: Guest) => {
   guestToDelete.value = guest;
   showDeleteConfirm.value = true;
+};
+
+const handleImport = () => {
+  showImportModal.value = true;
 };
 
 const handleShare = (guest: Guest) => {
@@ -89,7 +95,11 @@ const closeGuestDetails = () => {
         </div>
 
         <!-- Actions -->
-        <GuestActions @export="handleExport" @showData="handleShowData" />
+        <GuestActions
+          @export="handleExport"
+          @import="handleImport"
+          @showData="handleShowData"
+        />
 
         <!-- Filters -->
         <GuestFilters
@@ -124,5 +134,6 @@ const closeGuestDetails = () => {
       :guest="guestToShow"
       @close="closeGuestDetails"
     />
+    <GuestImportModal v-if="showImportModal" @close="showImportModal = false" />
   </div>
 </template>
