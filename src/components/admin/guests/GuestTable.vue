@@ -57,10 +57,10 @@ onMounted(async () => {
                 'Nombre',
                 'Teléfono',
                 'Estado',
-                'Ceremonia Civil',
                 'Acompañante',
                 'Nombre Acompañante',
-                'Email',
+                'Civil',
+                // 'Email',
                 'Acciones',
               ]"
               :key="header"
@@ -96,17 +96,6 @@ onMounted(async () => {
             </td>
             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
               <span
-                class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full"
-                :class="{
-                  'bg-green-100 text-green-800': guest.civilCeremony,
-                  'bg-red-100 text-red-800': !guest.civilCeremony,
-                }"
-              >
-                {{ guest.civilCeremony ? "Sí" : "No" }}
-              </span>
-            </td>
-            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-              <span
                 v-if="guest.allowedCompanion"
                 class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full"
                 :class="{
@@ -129,8 +118,19 @@ onMounted(async () => {
               {{ guest.companionName || "-" }}
             </td>
             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-              {{ guest.email || "-" }}
+              <span
+                class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full"
+                :class="{
+                  'bg-green-100 text-green-800': guest.civilCeremony,
+                  'bg-red-100 text-red-800': !guest.civilCeremony,
+                }"
+              >
+                {{ guest.civilCeremony ? "Sí" : "No" }}
+              </span>
             </td>
+            <!-- <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+              {{ guest.email || "-" }}
+            </td> -->
 
             <td class="px-6 py-4 whitespace-nowrap text-sm text-accent-500">
               <div class="flex space-x-1">

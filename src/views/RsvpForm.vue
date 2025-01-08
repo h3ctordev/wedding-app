@@ -86,6 +86,9 @@ const handleSubmit = async (data: any) => {
 const returnToInvitation = () => {
   router.push(`/invitacion/${route.params.code}`);
 };
+const guestName = computed(() => {
+  return guestInfo.value?.name.split(" ")[0] || "Estimado/a";
+});
 </script>
 
 <template>
@@ -125,7 +128,7 @@ const returnToInvitation = () => {
             v-if="isPermittedToEdit && pendingGuest"
             class="text-center text-gray-600 font-serif italic text-md"
           >
-            Hola! <strong> {{ guestInfo.name }} </strong>
+            Hola! <strong> {{ guestName }} </strong>
             Por favor, confirma tu asistencia. Tu presencia hará este día aún
             más especial
           </p>
@@ -133,7 +136,7 @@ const returnToInvitation = () => {
             v-else-if="isPermittedToEdit && confirmedGuest"
             class="text-center text-gray-600 mb-8 font-serif italic text-md"
           >
-            Hola! <strong> {{ guestInfo.name }} </strong>
+            Hola! <strong> {{ guestName }} </strong>
             <u> Ya nos confirmate tu asistencia.</u> pero puedes actualizar los
             datos si necesitas. <br />
             ¡Gracias por acompañarnos!
