@@ -6,13 +6,6 @@ import DailyActivityChart from "../../components/admin/DailyActivityChart.vue";
 import StatsCard from "@/components/admin/StatsCard.vue";
 import ActionCard from "@/components/admin/ActionCard.vue";
 
-// import UserCheck from "@/components/icons/UserCheck.vue";
-// import UserQuestion from "@/components/icons/UserQuestion.vue";
-// import Users from "@/components/icons/Users.vue";
-// import MeatOff from "@/components/icons/MeatOff.vue";
-// import UsersGroup from "@/components/icons/UsersGroup.vue";
-// import User from "@/components/icons/User.vue";
-
 const guestsStore = useGuestsStore();
 
 onBeforeMount(async () => {
@@ -57,8 +50,10 @@ const stats = [
   },
   {
     title: "Lista total",
-    subtitle: "Confirmados, Acompañantes y Novios",
-    value: guestsStore.totalGuestsAndCompanions + 2,
+    subtitle: "Confirmados y Acompañantes + Novios",
+    value: `${guestsStore.totalGuestsAndCompanions} + 2 = ${
+      guestsStore.totalGuestsAndCompanions + 2
+    }`,
     icon: "IconUsers",
   },
 ];
@@ -108,7 +103,7 @@ const pendingDailies = computed(() => ({ date: "2025-08-01", value: 24 })); //gu
             />
           </div>
         </div>
-        <!-- Quick Actions -->
+        <!-- Quick Actions
         <div class="space-y-8 my-8">
           <h2 class="text-2xl font-script text-accent-600">Actividad diaria</h2>
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -118,7 +113,7 @@ const pendingDailies = computed(() => ({ date: "2025-08-01", value: 24 })); //gu
               :pending-data="pendingDailies"
             />
           </div>
-        </div>
+        </div> -->
       </div>
     </main>
   </div>
