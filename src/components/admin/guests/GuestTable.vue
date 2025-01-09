@@ -3,6 +3,13 @@ import { computed, onMounted, ref } from "vue";
 import { useGuestsStore } from "@/stores/guests";
 import { useToast } from "@/composables/useToast";
 import { formatGuestStatus } from "@/utils/guest";
+import {
+  IconSend,
+  IconEye,
+  IconTrash,
+  IconEdit,
+  IconRefreshDot,
+} from "@tabler/icons-vue";
 import type { Guest } from "@/types/guest";
 
 const { addToast } = useToast();
@@ -17,6 +24,7 @@ defineEmits<{
   (e: "delete", guest: Guest): void;
   (e: "share", guest: Guest): void;
   (e: "showData", guest: Guest): void;
+  (e: "reminder", guest: Guest): void;
 }>();
 
 const guestsStore = useGuestsStore();
@@ -60,12 +68,12 @@ onMounted(async () => {
                 'Acompañante',
                 'Nombre Acompañante',
                 'Civil',
-                // 'Email',
+                'Compartir',
                 'Acciones',
               ]"
               :key="header"
               class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
-              :class="{ 'sticky left-0 bg-white/80': header === 'Nombre' }"
+              :class="{ 'sticky left-0 bg-white': header === 'Nombre' }"
             >
               {{ header }}
             </th>
@@ -128,9 +136,24 @@ onMounted(async () => {
                 {{ guest.civilCeremony ? "Sí" : "No" }}
               </span>
             </td>
-            <!-- <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-              {{ guest.email || "-" }}
-            </td> -->
+            <td
+              class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 space-x-3"
+            >
+              <button
+                class="text-white hover:bg-accent-700 hover:text-white focus:outline-none font-medium rounded-full text-sm p-1 text-center inline-flex items-center dark:border-accent-500 dark:text-accent-500 dark:hover:text-white dark:hover:bg-accent-500"
+                @click="$emit('share', guest)"
+              >
+                <IconSend size="20" />
+                <span class="sr-only"> Eviar </span>
+              </button>
+              <button
+                class="text-white hover:bg-accent-700 hover:text-white focus:outline-none font-medium rounded-full text-sm p-1 text-center inline-flex items-center dark:border-accent-500 dark:text-accent-500 dark:hover:text-white dark:hover:bg-accent-500"
+                @click="$emit('reminder', guest)"
+              >
+                <IconRefreshDot size="20" />
+                <span class="sr-only"> Recordar </span>
+              </button>
+            </td>
 
             <td class="px-6 py-4 whitespace-nowrap text-sm text-accent-500">
               <div class="flex space-x-1">
@@ -139,101 +162,21 @@ onMounted(async () => {
                   class="text-white hover:bg-accent-700 hover:text-white focus:outline-none font-medium rounded-full text-sm p-1 text-center inline-flex items-center dark:border-accent-500 dark:text-accent-500 dark:hover:text-white dark:hover:bg-accent-500"
                   @click="$router.push(`/admin/guests/${guest.code}/edit`)"
                 >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="icon icon-tabler icons-tabler-outline icon-tabler-edit"
-                  >
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                    <path
-                      d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1"
-                    />
-                    <path
-                      d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z"
-                    />
-                    <path d="M16 5l3 3" />
-                  </svg>
+                  <IconEdit size="20" />
                   <span class="sr-only">Editar</span>
-                </button>
-                <button
-                  class="text-white hover:bg-accent-700 hover:text-white focus:outline-none font-medium rounded-full text-sm p-1 text-center inline-flex items-center dark:border-accent-500 dark:text-accent-500 dark:hover:text-white dark:hover:bg-accent-500"
-                  @click="$emit('share', guest)"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="icon icon-tabler icons-tabler-outline icon-tabler-share"
-                  >
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                    <path d="M6 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
-                    <path d="M18 6m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
-                    <path d="M18 18m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
-                    <path d="M8.7 10.7l6.6 -3.4" />
-                    <path d="M8.7 13.3l6.6 3.4" />
-                  </svg>
-                  <span class="sr-only"> Comparir </span>
                 </button>
                 <button
                   class="text-white hover:bg-accent-700 hover:text-white focus:outline-none font-medium rounded-full text-sm p-1 text-center inline-flex items-center dark:border-accent-500 dark:text-accent-500 dark:hover:text-white dark:hover:bg-accent-500"
                   @click="$emit('showData', guest)"
                 >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="icon icon-tabler icons-tabler-outline icon-tabler-eye"
-                  >
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                    <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
-                    <path
-                      d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6"
-                    />
-                  </svg>
+                  <IconEye size="20" />
                   <span class="sr-only"> Mostrar </span>
                 </button>
                 <button
                   class="text-white hover:bg-accent-700 hover:text-white focus:outline-none font-medium rounded-full text-sm p-1 text-center inline-flex items-center dark:border-accent-500 dark:text-accent-500 dark:hover:text-white dark:hover:bg-accent-500"
                   @click="$emit('delete', guest)"
                 >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="icon icon-tabler icons-tabler-outline icon-tabler-trash"
-                  >
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                    <path d="M4 7l16 0" />
-                    <path d="M10 11l0 6" />
-                    <path d="M14 11l0 6" />
-                    <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" />
-                    <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" />
-                  </svg>
+                  <IconTrash size="20" />
                   <span class="sr-only"> Eliminar </span>
                 </button>
               </div>

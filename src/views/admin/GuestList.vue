@@ -46,6 +46,19 @@ const handleShare = (guest: Guest) => {
   addToast(message, "success");
 };
 
+const handleReminder = (guest: Guest) => {
+  const link = `${window.location.origin}/confirmar/${guest.code}`;
+  const firstName = guest.name.split(" ")[0] || "Estimado/a";
+  const message = `¡Hola! *${firstName}*. Queremos *_Recordarte_* que nuestra boda que será el *25 de abril*. Y necesitamos que puedas confirmar tu asistencia en: ${link}`;
+  if (!guest.phone) window.open(`https://wa.me/?text=${message}`, "_blank");
+  else
+    window.open(
+      `https://wa.me/${guest.phone.replace(/ /g, "").slice(1)}?text=${message}`,
+      "_blank"
+    );
+  addToast(message, "success");
+};
+
 const confirmDelete = async () => {
   if (!guestToDelete.value) return;
 
@@ -115,6 +128,7 @@ const closeGuestDetails = () => {
           :selected-type="selectedType"
           @share="handleShare"
           @showData="handleShowData"
+          @reminder="handleReminder"
           @delete="handleDeleteGuest"
         />
 
