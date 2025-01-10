@@ -37,7 +37,6 @@ const form = ref({
 
 onMounted(async () => {
   await weddingStore.fetchWeddingData();
-  console.log(weddingStore.data);
   if (weddingStore.data) {
     weddingData.value = {
       couple: {

@@ -2,6 +2,17 @@ import { defineStore } from "pinia";
 import { ref, computed } from "vue";
 import { GuestService } from "@/services/guests";
 import type { Guest, GuestStatus } from "@/types/guest";
+import {
+  fnToLocaleStringDate,
+  generateDateRange,
+  fnToStringDate,
+} from "@/utils/date";
+
+const days = import.meta.env?.VITE_DAYS_RANGE || 7;
+const firstInvitationDate =
+  import.meta.env?.VITE_FIRST_INVITATION_DATE || "2025-01-08";
+
+const dateRange = generateDateRange(days, false);
 
 export const useGuestsStore = defineStore("guests", () => {
   const guests = ref<Guest[]>([]);
@@ -19,15 +30,75 @@ export const useGuestsStore = defineStore("guests", () => {
           guest.allowedCompanion
       ).length
   );
-  const confirmedCount = computed(
-    () => guests.value.filter((guest) => guest.status === "confirmed").length
+  const guestsConfirmed = computed(() =>
+    guests.value.filter((guest) => guest.status === "confirmed")
   );
-  const pendingCount = computed(
-    () => guests.value.filter((guest) => guest.status === "pending").length
+  const guestsPending = computed(() =>
+    guests.value.filter((guest) => guest.status === "pending")
   );
-  const declinedCount = computed(
-    () => guests.value.filter((guest) => guest.status === "declined").length
+  const guestsDeclined = computed(() =>
+    guests.value.filter((guest) => guest.status === "declined")
   );
+
+  const howManyGuestsConfirmedByDay = computed(() => {
+    return dateRange.map((date) => {
+      const confirmedCountByD = guestsConfirmed.value.filter(
+        (guest) =>
+          guest.confirmedAt &&
+          fnToStringDate(new Date(guest.confirmedAt)) ===
+            fnToStringDate(new Date(date))
+      ).length;
+      return {
+        date: fnToStringDate(new Date(date)),
+        value: confirmedCountByD,
+      };
+    });
+  });
+
+  const howManyGuestsDeclinedByDay = computed(() => {
+    return dateRange.map((date) => {
+      const confirmedCountByD = guestsDeclined.value.filter(
+        (guest) =>
+          guest.declinedAt &&
+          fnToStringDate(new Date(guest.declinedAt)) ===
+            fnToStringDate(new Date(date))
+      ).length;
+      return {
+        date: fnToStringDate(new Date(date)),
+        value: confirmedCountByD,
+      };
+    });
+  });
+
+  const howManyGuestsPendingByDay = computed(() => {
+    return dateRange.map((date) => {
+      const pendingCountByD = guestsPending.value.filter(
+        (guest) =>
+          guest.createdAt && new Date(guest.createdAt) <= new Date(date)
+      ).length;
+      return {
+        date: fnToStringDate(new Date(date)),
+        value: pendingCountByD,
+      };
+    });
+  });
+
+  const howManyGuestsTotalByDay = computed(() => {
+    return dateRange.map((date) => {
+      const totalGuestsByD = guests.value.filter(
+        (guest) =>
+          guest.createdAt && new Date(guest.createdAt) <= new Date(date)
+      ).length;
+      return {
+        date: fnToStringDate(new Date(date)),
+        value: totalGuestsByD,
+      };
+    });
+  });
+
+  const confirmedCount = computed(() => guestsConfirmed.value.length);
+  const pendingCount = computed(() => guestsPending.value.length);
+  const declinedCount = computed(() => guestsDeclined.value.length);
   const dietaryRestrictionsCount = computed(
     () => guests.value.filter((guest) => guest.dietaryRestrictions).length
   );
@@ -167,6 +238,13 @@ export const useGuestsStore = defineStore("guests", () => {
     guestsByTypeCount,
     guestCompanionsCount,
     totalGuestsAndCompanions,
+    guestsConfirmed,
+    guestsPending,
+    guestsDeclined,
+    howManyGuestsConfirmedByDay,
+    howManyGuestsDeclinedByDay,
+    howManyGuestsPendingByDay,
+    howManyGuestsTotalByDay,
 
     // Actions
     fetchGuests,
