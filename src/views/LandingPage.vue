@@ -21,11 +21,6 @@ const { addToast } = useToast();
 
 const queryParam = router.currentRoute.value.query.code;
 
-if (queryParam) {
-  secretCode.value = queryParam as string;
-  addToast("El codigo de invitación ha sido prellenado", "info", 20000);
-}
-
 onBeforeMount(async () => {
   await weddingStore.fetchWeddingData();
   if (weddingStore.data) {
@@ -66,8 +61,13 @@ const validateCode = async () => {
 };
 
 const goToSecretCode = () => {
-  const element = document.getElementById("code-section");
-  element?.scrollIntoView({ behavior: "smooth" });
+  if (queryParam) {
+    secretCode.value = queryParam as string;
+    validateCode();
+  } else {
+    const element = document.getElementById("code-section");
+    element?.scrollIntoView({ behavior: "smooth" });
+  }
 };
 const isThereCoreQueryParams = computed(
   () => router.currentRoute?.value?.query?.code
