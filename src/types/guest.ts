@@ -17,6 +17,8 @@ export interface Guest {
   additionalNotes?: string;
   createdAt: string;
   updatedAt: string;
+  confirmedAt?: string;
+  declinedAt?: string;
 }
 
 export type GuestStatus = "pending" | "confirmed" | "declined";

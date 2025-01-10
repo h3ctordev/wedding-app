@@ -1,94 +1,151 @@
 <template>
-  <div class="bg-white rounded-2xl shadow p-6">
-    <BarChart :data="chartData" :options="chartOptions" />
+  <div class="bg-white rounded-2xl shadow p-6 min-h-[400px]">
+    <v-chart :option="chartOptions" autoresize />
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
-import { Bar as BarChart } from "vue-chartjs";
+import { ref, onMounted, watch } from "vue";
+import { generateDateRange, fnToStringDate } from "@/utils/date";
+import { use } from "echarts/core";
+import { CanvasRenderer } from "echarts/renderers";
+import { LineChart, BarChart } from "echarts/charts";
 import {
-  Chart as ChartJS,
-  Title,
-  Tooltip,
-  Legend,
-  BarElement,
-  CategoryScale,
-  LinearScale,
-  Plugin,
-} from "chart.js";
+  GridComponent,
+  TooltipComponent,
+  TitleComponent,
+  LegendComponent,
+} from "echarts/components";
+import VChart from "vue-echarts";
 
-ChartJS.register(
-  Title,
-  Tooltip,
-  Legend,
-  BarElement,
-  CategoryScale,
-  LinearScale
-);
+use([
+  CanvasRenderer,
+  LineChart,
+  BarChart,
+  GridComponent,
+  TooltipComponent,
+  TitleComponent,
+  LegendComponent,
+]);
+
+interface ActivityData {
+  date: string;
+  value: number;
+}
 
 const props = defineProps<{
-  declinedData: Object;
-  confirmedData: Object;
-  pendingData: Object;
+  declinedData: ActivityData[];
+  confirmedData: ActivityData[];
+  pendingData: ActivityData[];
+  totalData: ActivityData[];
+  days: number;
 }>();
 
-const chartData = ref<{
-  labels: string[];
-  datasets: {
-    label: string;
-    backgroundColor: string;
-    data: number[];
-  }[];
-}>({
-  labels: [],
-  datasets: [
+const chartOptions = ref({
+  title: {
+    show: false,
+  },
+  tooltip: {
+    trigger: "axis",
+  },
+  legend: {
+    data: ["Confirmados", "Pendientes", "Rechazados", "Total"],
+  },
+  grid: {
+    left: "3%",
+    right: "4%",
+    bottom: "3%",
+    containLabel: true,
+  },
+  xAxis: {
+    type: "category",
+    boundaryGap: true,
+    data: [] as string[],
+  },
+  yAxis: {
+    type: "value",
+    axisLabel: {
+      formatter: "{value}",
+      interval: 0, // Ensure labels are not too close
+    },
+    splitLine: {
+      show: true,
+      lineStyle: {
+        color: "#e0e0e0",
+      },
+    },
+  },
+  series: [
     {
-      label: "Confirmados",
-      backgroundColor: "#4CAF50",
-      data: [],
+      name: "Total",
+      type: "bar",
+      data: [] as number[],
+      itemStyle: {
+        color: "#2196F3",
+      },
     },
     {
-      label: "Pendientes",
-      backgroundColor: "#FFC107",
-      data: [],
+      name: "Confirmados",
+      type: "line",
+      stack: "Total",
+      areaStyle: {},
+      data: [] as number[],
+      itemStyle: {
+        color: "#4CAF50",
+      },
     },
     {
-      label: "Rechazados",
-      backgroundColor: "#F44336",
-      data: [],
+      name: "Pendientes",
+      type: "line",
+      stack: "Total",
+      areaStyle: {},
+      data: [] as number[],
+      itemStyle: {
+        color: "#FFC107",
+      },
+    },
+    {
+      name: "Rechazados",
+      type: "line",
+      stack: "Total",
+      areaStyle: {},
+      data: [] as number[],
+      itemStyle: {
+        color: "#F44336",
+      },
     },
   ],
 });
 
-const chartOptions = ref({
-  responsive: true,
-  maintainAspectRatio: false,
-  scales: {
-    x: {
-      beginAtZero: true,
-    },
-    y: {
-      beginAtZero: true,
-    },
-  },
-});
+const getDataset = (data: ActivityData[], labels: string[]) =>
+  labels.map((label) => data.find((item) => item.date === label)?.value || 0);
 
 onMounted(() => {
-  // Simular datos de actividad diaria
+  const labels = generateDateRange(props.days, false);
+  const confirmedData = getDataset(props.confirmedData, labels);
+  const pendingData = getDataset(props.pendingData, labels);
+  const declinedData = getDataset(props.declinedData, labels);
+  const totalData = getDataset(props.totalData, labels);
 
-  const labels = [
-    "2025-08-01",
-    "2025-08-02",
-    "2025-08-03",
-    "2025-08-04",
-    "2025-08-05",
-  ];
+  chartOptions.value.xAxis.data = generateDateRange(props.days);
+  chartOptions.value.series[0].data = totalData;
+  chartOptions.value.series[1].data = confirmedData;
+  chartOptions.value.series[2].data = pendingData;
+  chartOptions.value.series[3].data = declinedData;
+});
 
-  chartData.value.labels = labels;
-  chartData.value.datasets[0].data = props.confirmedData;
-  chartData.value.datasets[1].data = props.pendingData;
-  chartData.value.datasets[2].data = props.declinedData;
+watch(props, () => {
+  const labels = generateDateRange(props.days);
+  const confirmedData = props.confirmedData.map((item) => item.value);
+  const pendingData = props.pendingData.map((item) => item.value);
+  const declinedData = props.declinedData.map((item) => item.value);
+  const totalData = props.totalData.map((item) => item.value);
+
+  chartOptions.value.xAxis.data = labels;
+  chartOptions.value.series[0].data = totalData;
+  chartOptions.value.series[1].data = confirmedData;
+  chartOptions.value.series[2].data = pendingData;
+  chartOptions.value.series[3].data = declinedData;
 });
 </script>
 

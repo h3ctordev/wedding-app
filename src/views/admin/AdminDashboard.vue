@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed, onBeforeMount } from "vue";
+import { computed, onBeforeMount, ref } from "vue";
 import { useGuestsStore } from "@/stores/guests";
 import AdminHeader from "@/components/admin/AdminHeader.vue";
 import DailyActivityChart from "../../components/admin/DailyActivityChart.vue";
+import GuestConfirmedDetails from "@/components/admin/guests/GuestConfirmedDetails.vue";
 import StatsCard from "@/components/admin/StatsCard.vue";
 import ActionCard from "@/components/admin/ActionCard.vue";
 
@@ -76,9 +77,12 @@ const actions = [
   },
 ];
 
-const declinedDailies = computed(() => ({ date: "2025-08-01", value: 0 })); //guestsStore.declineDailiesCount
-const confirmedDailies = computed(() => ({ date: "2025-08-01", value: 10 })); //guestsStore.confirmDailiesCount
-const pendingDailies = computed(() => ({ date: "2025-08-01", value: 24 })); //guestsStore.pendingDailiesCount
+const declinedDailies = guestsStore.howManyGuestsDeclinedByDay;
+const confirmedDailies = guestsStore.howManyGuestsConfirmedByDay;
+const pendingDailies = guestsStore.howManyGuestsPendingByDay;
+const totalDailies = guestsStore.howManyGuestsTotalByDay;
+const guestConfirmed = computed(() => guestsStore.guestsConfirmed);
+const days = ref(import.meta.env?.VITE_DAYS_RANGE || 7);
 </script>
 
 <template>
@@ -103,17 +107,27 @@ const pendingDailies = computed(() => ({ date: "2025-08-01", value: 24 })); //gu
             />
           </div>
         </div>
-        <!-- Quick Actions
+
         <div class="space-y-8 my-8">
           <h2 class="text-2xl font-script text-accent-600">Actividad diaria</h2>
-          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="grid grid-cols-1 gap-4">
             <DailyActivityChart
               :declined-data="declinedDailies"
               :confirmed-data="confirmedDailies"
               :pending-data="pendingDailies"
+              :total-data="totalDailies"
+              :days="days"
             />
           </div>
-        </div> -->
+        </div>
+        <div class="space-y-8 my-8">
+          <h2 class="text-2xl font-script text-accent-600">
+            Detalles de Invitados Confirmados
+          </h2>
+          <div class="w-full">
+            <GuestConfirmedDetails :guests="guestConfirmed" />
+          </div>
+        </div>
       </div>
     </main>
   </div>
