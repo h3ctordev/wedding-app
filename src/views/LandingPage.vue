@@ -84,9 +84,9 @@ const isThereCoreQueryParams = computed(
       <div class="absolute inset-0 bg-black/40 z-10">
         <div class="flex justify-center m-12">
           <img
-            src="@/assets/cony&tito.png"
+            src="@/assets/cony&tito_landing.png"
             alt="Logo"
-            class="h-24 lg:h-36 w-auto"
+            class="h-36 lg:h-48 w-auto"
           />
         </div>
       </div>
