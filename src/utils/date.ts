@@ -1,16 +1,14 @@
-export const generateDateRange = (days: number, local: boolean = true) =>
+import moment from "moment-timezone";
+
+const timeZone = import.meta.env?.VITE_TIMEZONE || "America/Santiago";
+
+moment.tz.setDefault(timeZone);
+moment.locale("es");
+
+export const generateDateRange = (
+  days: number,
+  format: string = "YYYY-MM-DD"
+) =>
   Array.from({ length: days }, (_, i) => {
-    const date = new Date();
-    date.setDate(date.getDate() - i);
-    return local ? fnToLocaleStringDate(date) : fnToStringDate(date);
+    return moment().endOf("day").subtract(i, "days").format(format);
   }).reverse();
-
-export const fnToStringDate = (value: Date) =>
-  value.toISOString().split("T")[0];
-
-export const fnToLocaleStringDate = (value: Date) =>
-  value.toLocaleString("es-CL", {
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  });

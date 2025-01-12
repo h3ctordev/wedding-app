@@ -2,17 +2,18 @@ import { defineStore } from "pinia";
 import { ref, computed } from "vue";
 import { GuestService } from "@/services/guests";
 import type { Guest, GuestStatus } from "@/types/guest";
-import {
-  fnToLocaleStringDate,
-  generateDateRange,
-  fnToStringDate,
-} from "@/utils/date";
+import { generateDateRange } from "@/utils/date";
+import moment from "moment-timezone";
 
 const days = import.meta.env?.VITE_DAYS_RANGE || 7;
 const firstInvitationDate =
-  import.meta.env?.VITE_FIRST_INVITATION_DATE || "2025-01-08";
+  import.meta.env?.VITE_FIRST_INVITATION_DATE || "2025-01-06";
+const timeZone = import.meta.env?.VITE_TIMEZONE || "America/Santiago";
 
-const dateRange = generateDateRange(days, false);
+moment.tz.setDefault(timeZone);
+moment.locale("es");
+
+const dateRange = generateDateRange(days);
 
 export const useGuestsStore = defineStore("guests", () => {
   const guests = ref<Guest[]>([]);
@@ -30,6 +31,7 @@ export const useGuestsStore = defineStore("guests", () => {
           guest.allowedCompanion
       ).length
   );
+
   const guestsConfirmed = computed(() =>
     guests.value.filter((guest) => guest.status === "confirmed")
   );
@@ -45,11 +47,10 @@ export const useGuestsStore = defineStore("guests", () => {
       const confirmedCountByD = guestsConfirmed.value.filter(
         (guest) =>
           guest.confirmedAt &&
-          fnToStringDate(new Date(guest.confirmedAt)) ===
-            fnToStringDate(new Date(date))
+          moment(guest.confirmedAt).isSameOrBefore(date, "day")
       ).length;
       return {
-        date: fnToStringDate(new Date(date)),
+        date: moment(date).format("YYYY-MM-DD"),
         value: confirmedCountByD,
       };
     });
@@ -60,11 +61,10 @@ export const useGuestsStore = defineStore("guests", () => {
       const confirmedCountByD = guestsDeclined.value.filter(
         (guest) =>
           guest.declinedAt &&
-          fnToStringDate(new Date(guest.declinedAt)) ===
-            fnToStringDate(new Date(date))
+          moment(guest.declinedAt).isSameOrBefore(date, "day")
       ).length;
       return {
-        date: fnToStringDate(new Date(date)),
+        date: moment(date).format("YYYY-MM-DD"),
         value: confirmedCountByD,
       };
     });
@@ -72,13 +72,28 @@ export const useGuestsStore = defineStore("guests", () => {
 
   const howManyGuestsPendingByDay = computed(() => {
     return dateRange.map((date) => {
-      const pendingCountByD = guestsPending.value.filter(
+      if (moment(date).tz(timeZone).isBefore(firstInvitationDate, "day")) {
+        return {
+          date: moment(date).format("YYYY-MM-DD"),
+          value: 0,
+        };
+      }
+      const pendingCountByD = guests.value.filter((guest) =>
+        moment(guest.createdAt).tz(timeZone).isSameOrBefore(date, "day")
+      ).length;
+      const confirmedCountByD = guestsConfirmed.value.filter(
         (guest) =>
-          guest.createdAt && new Date(guest.createdAt) <= new Date(date)
+          guest.confirmedAt &&
+          moment(guest.confirmedAt).isSameOrBefore(date, "day")
+      ).length;
+      const declinedCountByD = guestsDeclined.value.filter(
+        (guest) =>
+          guest.declinedAt &&
+          moment(guest.declinedAt).isSameOrBefore(date, "day")
       ).length;
       return {
-        date: fnToStringDate(new Date(date)),
-        value: pendingCountByD,
+        date: moment(date).format("YYYY-MM-DD"),
+        value: pendingCountByD - (confirmedCountByD + declinedCountByD),
       };
     });
   });
@@ -87,10 +102,11 @@ export const useGuestsStore = defineStore("guests", () => {
     return dateRange.map((date) => {
       const totalGuestsByD = guests.value.filter(
         (guest) =>
-          guest.createdAt && new Date(guest.createdAt) <= new Date(date)
+          guest.createdAt &&
+          moment(guest.createdAt).tz(timeZone).isSameOrBefore(date, "day")
       ).length;
       return {
-        date: fnToStringDate(new Date(date)),
+        date: moment(date).format("YYYY-MM-DD"),
         value: totalGuestsByD,
       };
     });
