@@ -1,12 +1,13 @@
 <template>
-  <div class="bg-white rounded-2xl shadow p-6 min-h-[400px]">
+  <div class="bg-white rounded-2xl shadow p-6 min-h-[450px]">
     <v-chart :option="chartOptions" autoresize />
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref, onMounted, watch } from "vue";
-import { generateDateRange, fnToStringDate } from "@/utils/date";
+import { generateDateRange } from "@/utils/date";
+import moment from "moment-timezone";
 import { use } from "echarts/core";
 import { CanvasRenderer } from "echarts/renderers";
 import { LineChart, BarChart } from "echarts/charts";
@@ -17,6 +18,11 @@ import {
   LegendComponent,
 } from "echarts/components";
 import VChart from "vue-echarts";
+
+const timezone = import.meta.env?.VITE_APP_TIMEZONE || "America/Santiago";
+
+moment.tz.setDefault(timezone);
+moment.locale("es");
 
 use([
   CanvasRenderer,
@@ -76,6 +82,14 @@ const chartOptions = ref({
     },
   },
   series: [
+    // {
+    //   name: "Total Invitados",
+    //   type: "bar",
+    //   data: [] as number[],
+    //   itemStyle: {
+    //     color: "#5eeb34",
+    //   },
+    // },
     {
       name: "Total",
       type: "bar",
@@ -118,16 +132,20 @@ const chartOptions = ref({
 });
 
 const getDataset = (data: ActivityData[], labels: string[]) =>
-  labels.map((label) => data.find((item) => item.date === label)?.value || 0);
+  labels.map((label) => {
+    const item =
+      data.find((item) => moment(item.date).isSame(label, "day"))?.value || 0;
+    return item;
+  });
 
 onMounted(() => {
-  const labels = generateDateRange(props.days, false);
+  const labels = generateDateRange(props.days);
   const confirmedData = getDataset(props.confirmedData, labels);
   const pendingData = getDataset(props.pendingData, labels);
   const declinedData = getDataset(props.declinedData, labels);
   const totalData = getDataset(props.totalData, labels);
 
-  chartOptions.value.xAxis.data = generateDateRange(props.days);
+  chartOptions.value.xAxis.data = generateDateRange(props.days, "dddd D");
   chartOptions.value.series[0].data = totalData;
   chartOptions.value.series[1].data = confirmedData;
   chartOptions.value.series[2].data = pendingData;
