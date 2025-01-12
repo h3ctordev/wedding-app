@@ -78,11 +78,11 @@ const isThereCoreQueryParams = computed(
   <main class="min-h-screen">
     <!-- Hero Section -->
     <section
-      class="relative h-screen flex items-center justify-center bg-cover bg-center"
+      class="relative h-screen flex items-center justify-center bg-cover bg-center xl:h-[calc(100vh+100px)]"
       :style="{ backgroundImage: `url(${weddingData.couple.mainImage})` }"
     >
       <div class="absolute inset-0 bg-black/40 z-10">
-        <div class="flex justify-center m-12">
+        <div class="flex justify-center m-12 xl:m-5">
           <img
             src="@/assets/cony&tito_landing.png"
             alt="Logo"
