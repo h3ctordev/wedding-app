@@ -67,7 +67,7 @@ const handleSubmit = () => {
       </div>
     </div>
 
-    <template v-if="form.willAttend">
+    <template v-if="guest.allowedCompanion">
       <!-- Companion -->
       <div
         v-if="guest.allowedCompanion"
@@ -83,7 +83,7 @@ const handleSubmit = () => {
               v-model="form.hasCompanion"
               :value="true"
               class="form-radio text-accent-600 focus:ring-accent-400"
-              :disabled="!permittedEdit"
+              :disabled="!permittedEdit || !form.willAttend"
             />
             <span
               class="text-gray-700 group-hover:text-accent-600 transition-colors"
@@ -107,7 +107,7 @@ const handleSubmit = () => {
       </div>
 
       <!-- Companion Name -->
-      <div v-if="form.hasCompanion && guest.allowedCompanion" class="space-y-2">
+      <div v-if="guest.allowedCompanion" class="space-y-2">
         <label class="block text-gray-700 font-medium text-center">
           Nombre de tu acompañante
         </label>
@@ -117,7 +117,7 @@ const handleSubmit = () => {
           required
           class="w-full px-4 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-accent-200 focus:border-accent-300 transition-colors"
           placeholder="Escribe el nombre de tu acompañante"
-          :disabled="!permittedEdit"
+          :disabled="!permittedEdit || !form.willAttend"
         />
       </div>
     </template>
@@ -131,7 +131,7 @@ const handleSubmit = () => {
         rows="3"
         class="w-full px-4 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-accent-200 focus:border-accent-300 transition-colors"
         placeholder="Cuéntanos si tienes alguna alergia o restricción alimentaria"
-        :disabled="!permittedEdit"
+        :disabled="!permittedEdit || !form.willAttend"
       ></textarea>
     </div>
 
@@ -145,14 +145,14 @@ const handleSubmit = () => {
         rows="3"
         class="w-full px-4 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-accent-200 focus:border-accent-300 transition-colors"
         placeholder="¿Algo más que debamos saber?"
-        :disabled="!permittedEdit"
+        :disabled="!permittedEdit || !form.willAttend"
       ></textarea>
     </div>
 
     <!-- Submit Button -->
     <button
       type="submit"
-      :disabled="!permittedEdit"
+      :disabled="!permittedEdit || !form.willAttend"
       class="w-full bg-gradient-to-r from-accent-400 to-accent-500 text-white py-4 rounded-xl font-medium hover:from-accent-500 hover:to-accent-600 transition-colors transform hover:scale-[1.02] transition-transform duration-200 shadow-md hover:shadow-lg"
     >
       Confirmar Asistencia

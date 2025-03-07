@@ -126,7 +126,7 @@ const guestName = computed(() => {
           </h2>
           <p
             v-if="isPermittedToEdit && pendingGuest"
-            class="text-center text-gray-600 font-serif italic text-md"
+            class="text-center text-gray-600 font-serif italic text-lg mb-4"
           >
             Hola! <strong> {{ guestName }} </strong>
             Por favor, confirma tu asistencia. Tu presencia hará este día aún
@@ -151,6 +151,15 @@ const guestName = computed(() => {
             ¡Gracias por Responder!
           </p>
 
+          <template v-if="!guestInfo.allowedCompanion">
+            <label
+              class="block text-gray-800 font-medium mb-6 text-center text-lg md:text-lg"
+            >
+              <hr />
+              Recuerda que esta invitación es solo para ti.
+              <hr />
+            </label>
+          </template>
           <RsvpFormComponent
             :guest="guestInfo"
             :permitted-edit="isPermittedToEdit"
