@@ -20,6 +20,7 @@ const weddingData = ref({ ...weddingStore.data });
 const { addToast } = useToast();
 
 const queryParam = router.currentRoute.value.query.code;
+secretCode.value = queryParam as string;
 
 onBeforeMount(async () => {
   await weddingStore.fetchWeddingData();
@@ -107,7 +108,7 @@ const isThereCoreQueryParams = computed(
           @click="goToSecretCode"
           class="bg-background/20 backdrop-blur-sm text-white px-8 py-3 rounded-full text-lg font-medium hover:bg-background/30 transition-colors border border-background/50"
         >
-          Confirmar Asistencia
+          Ir a la Invitación
         </button>
       </div>
     </section>
@@ -141,12 +142,12 @@ const isThereCoreQueryParams = computed(
 
           <Button
             type="submit"
-            :disabled="isLoading || !secretCode"
+            :disabled="isLoading"
             :loading="isLoading"
             variant="primary"
             fullWidth
           >
-            Continuar
+            Ir a la Invitación
           </Button>
         </form>
       </div>
