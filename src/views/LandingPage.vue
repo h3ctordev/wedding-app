@@ -121,8 +121,8 @@ const isThereCoreQueryParams = computed(
       <div class="max-w-md w-full bg-white rounded-lg shadow-lg p-8">
         <h2 class="text-3xl font-serif text-center mb-6">Ingresa tu código</h2>
         <p class="text-gray-600 text-center mb-8">
-          Introduce el código que recibiste en tu invitación para acceder a los
-          detalles del evento
+          Introduce el código que recibiste o has click "Ir a la Invitación"
+          para acceder a los detalles del evento
         </p>
 
         <form @submit.prevent="validateCode" class="space-y-6">

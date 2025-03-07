@@ -124,7 +124,10 @@ const goToWhatsappChat = (phone: string): string =>
             </div>
 
             <p class="text-sm text-gray-500">
-              Rango de precios: {{ hotel.priceRange }}
+              Escribe al correo de Elizabeth Valenzuela
+              <a href="mailto:evalenzuela@almacruz.cl"
+                >evalenzuela@almacruz.cl</a
+              >, para coordinar tu reserva con precio especial.
             </p>
           </div>
         </div>
