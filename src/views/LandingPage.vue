@@ -113,6 +113,56 @@ const isThereCoreQueryParams = computed(
       </div>
     </section>
 
+    <section
+      id="gift-section"
+      class="py-20 bg-background flex items-center justify-center px-5"
+    >
+      <div class="max-w-md w-full bg-white rounded-lg shadow-lg p-8">
+        <h2 class="text-3xl font-serif text-center mb-6">
+          Nuestra Lista de Novios
+        </h2>
+        <p class="text-gray-600 text-center mb-8">
+          Ingresa a nuestra lista de novios y regalos.
+        </p>
+        <div class="flex justify-center">
+          <a
+            href="https://milistadenovios.cl/lista/conytito"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-6 py-3 text-base bg-gradient-to-r from-accent-400 to-accent-500 text-white hover:from-accent-500 hover:to-accent-600 focus:ring-accent-400 inline-flex items-center justify-center font-medium transition-all duration-200 rounded-full shadow-sm hover:shadow focus:outline-none focus:ring-2 focus:ring-offset-2"
+          >
+            Ver Lista de Novios 🎁
+          </a>
+        </div>
+      </div>
+    </section>
+    <section
+      id="gift-section"
+      class="py-20 bg-background flex items-center justify-center px-5"
+    >
+      <div class="max-w-md w-full bg-white rounded-lg shadow-lg p-8">
+        <h2 class="text-3xl font-serif text-center mb-6">
+          ¡Queremos ver la boda desde tu perspectiva!
+        </h2>
+        <p class="text-gray-600 text-center mb-8">
+          Comparte tus mejores momentos con nosotros haciendo clic en el botón y
+          subiendo tus fotos. Es como una cámara desechable digital, ¡pero
+          mejor!
+          <br />
+          <strong>Tienes 25 fotos, Ocupalas sabiamente</strong>
+        </p>
+        <div class="flex justify-center">
+          <a
+            href="https://pov.camera/qr/499CBDAA-0049-416C-AAEE-EF36BE45D050"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-6 py-3 text-base bg-gradient-to-r from-accent-400 to-accent-500 text-white hover:from-accent-500 hover:to-accent-600 focus:ring-accent-400 inline-flex items-center justify-center font-medium transition-all duration-200 rounded-full shadow-sm hover:shadow focus:outline-none focus:ring-2 focus:ring-offset-2"
+          >
+            Ir a la Cámara 📸
+          </a>
+        </div>
+      </div>
+    </section>
     <!-- Secret Code Section -->
     <section
       id="code-section"
