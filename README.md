@@ -180,7 +180,7 @@ VITE_API_TIMEOUT=30000
 
 ## 📞 Contacto
  
-Email - h3ctordev@gmail.com  
+Email - contacto@hectordev.cl
 Proyecto: [https://github.com/h3ctordev/wedding-app](https://github.com/h3ctordev/wedding-app)
 
 ---
